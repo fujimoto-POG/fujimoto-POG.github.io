@@ -1,0 +1,44 @@
+name: POG確定出走情報更新
+
+on:
+  schedule:
+    - cron: '0 22 * * 4'  # 木曜 22:00 UTC = 金曜 7:00 JST
+    - cron: '0 22 * * 5'  # 金曜 22:00 UTC = 土曜 7:00 JST
+    - cron: '0 22 * * 6'  # 土曜 22:00 UTC = 日曜 7:00 JST
+  workflow_dispatch:
+
+jobs:
+  update-entries:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python をセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 確定出走情報を更新
+        run: python update_entries.py
+
+      - name: 変更確認
+        id: changes
+        run: |
+          if git diff --quiet pog-data.json; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 変更をコミット・プッシュ
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Actions"
+          git add pog-data.json
+          git commit -m "🏇 確定出走情報を更新 ($(TZ='Asia/Tokyo' date +'%Y-%m-%d'))"
+          git push

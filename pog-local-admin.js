@@ -253,13 +253,45 @@ window.fetch = async function(url, options) {
     return await newsApplyDownload(upcoming, updates, 'PATが未設定のため、更新済みファイルをダウンロードします。GitHubリポジトリのルートにある pog-data.json を置き換えてください。');
   }
 
-  // 確定出馬表の自動取得（サーバーなしでは動作しない → ChatGPT機能で代替）
+  // 確定出走情報の更新 → GitHub Actionsで実行
   if (urlStr.includes('/api/pog/entries/preview')) {
-    return makeJson({
-      errors: ['JRAの出馬表の自動取得にはサーバーが必要なため、このボタンは使用できません。', '「近況・出走予定を更新」セクションのChatGPT機能で確定出走馬（status: "確定"）も入力できます。'],
-      items: [],
-      allowApply: false
-    });
+    const pat = getSavedPat();
+    if (!pat) {
+      return makeJson({
+        errors: ['PATが未設定です。「手動で今すぐ更新する」の欄にGitHub PATを入力してから再度押してください。'],
+        items: [], allowApply: false
+      });
+    }
+    try {
+      const triggerUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/update-entries.yml/dispatches`;
+      const resp = await originalFetch(triggerUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${pat}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+        body: JSON.stringify({ ref: 'main' })
+      });
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({}));
+        const msg = err.message || `HTTP ${resp.status}`;
+        if (resp.status === 401 || msg.includes('Bad credentials')) {
+          return makeJson({ errors: ['PATが無効か期限切れです。GitHubで新しいPATを作成してください。'], items: [], allowApply: false });
+        }
+        if (resp.status === 403 || msg.includes('Resource not accessible')) {
+          return makeJson({ errors: ['PATにworkflowスコープが必要です。GitHubのPAT設定で追加してください。'], items: [], allowApply: false });
+        }
+        throw new Error(msg);
+      }
+      return makeJson({
+        errors: [], items: [], allowApply: false,
+        detail: '✅ NetKeibaで出走情報を確認しています。1〜2分後にページを再読み込みすると確定出走馬が表示されます。'
+      });
+    } catch (e) {
+      return makeJson({ errors: [`エラー: ${e.message}`], items: [], allowApply: false });
+    }
   }
 
   // その他の管理APIは未対応（GitHub Actionsで自動実行）
