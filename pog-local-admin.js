@@ -456,6 +456,7 @@ async function setupGitHubActionsPanel() {
 
   const panel = document.createElement('section');
   panel.id = 'pog-github-actions-panel';
+  panel.className = 'pog-update-results';
   entriesSection.parentNode.insertBefore(panel, entriesSection);
 
   async function getCheckedAt() {
