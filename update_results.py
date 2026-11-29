@@ -3,7 +3,7 @@ import json
 import re
 import sys
 import time
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime, timezone
 from pathlib import Path
 import urllib.request
 import urllib.error
@@ -205,6 +205,7 @@ def main():
 
     if new_results:
         pog_data['results'] = new_results + pog_data.get('results', [])
+        pog_data['resultAppliedAt'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
         print(f"\n{len(new_results)}件の新しい成績を追加しました")
     else:
         print("\n新しい成績はありませんでした")
