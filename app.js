@@ -605,62 +605,56 @@ function showUpdateAnimation(){
  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:9998;cursor:pointer;';
  document.body.appendChild(cv);
  const ctx=cv.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);
- const DOT=Math.max(2,Math.min(5,Math.floor(Math.min(W,H)/90)));
- const COLS=['','#8B5B2F','#3B1A00','#FFF8E0'];
- // Horse pixel art: 12w x 10h, 2 frames of gallop (facing left)
+ // NES ダービースタリオン風 馬ドット絵: 12w x 10h, 2フレーム
+ // 0=透明, 1=栗毛(#C86428), 2=ダーク(#2A0A00), 3=白(#FFF8E0)
+ const COLS=['','#C86428','#2A0A00','#FFF8E0'];
  const HORSE=[
-  ['002200000000','011222000000','012111200000','022111112000','211111111200','111111111100','011111111000','002002002002','002002002002','022002202002'],
-  ['002200000000','011222000000','012111200000','022111112000','211111111200','111111111100','011111111000','000002220000','000002220000','000022202200'],
+  ['002200000000','021122000000','213112000000','021111220000','011111112000','211111111000','011111112000','020200000020','020200000020','022000000022'],
+  ['002200000000','021122000000','213112000000','021111220000','011111112000','211111111000','011111112000','000022200000','000022200000','000022200000'],
  ];
  function drawHorse(x,y,f,sz){
-  HORSE[f&1].forEach((row,ry)=>{
-   [...row].forEach((c,rx)=>{
-    if(c==='0')return;
-    ctx.fillStyle=COLS[+c];
-    ctx.fillRect(x+rx*sz,y+ry*sz,sz,sz);
-   });
-  });
+  HORSE[f&1].forEach((row,ry)=>{[...row].forEach((c,rx)=>{if(c==='0')return;ctx.fillStyle=COLS[+c];ctx.fillRect(x+rx*sz,y+ry*sz,sz,sz);});});
  }
- function rrect(x,y,w,h,r){
-  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
-  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
-  ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
-  ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
- }
- const GY=H*0.65;
- const herd=Array.from({length:6},(_,i)=>({
-  x:W+80+i*210,y:GY-(9*DOT)+Math.round((i%3-1)*DOT*2),
-  v:2.5+(i%4)*0.8,f:i%2,t:0,d:DOT+(i%3>1?1:0),
- }));
- let alive=true,ma=0;
+ // 24頭を画面全体の高さに均等配置
+ const N=24;
+ const herd=Array.from({length:N},(_,i)=>{
+  const d=2+(i%2);
+  return {x:W+60+(i%8)*Math.max(W/6,80),y:Math.round(((i+0.5)/N)*(H-d*10)),v:1.5+(i%7)*0.25,f:i%2,t:i*3,d};
+ });
+ // キラキラパーティクル（金色）
+ const sparks=Array.from({length:25},(_,i)=>({x:Math.random()*W,y:Math.random()*H,life:Math.random()*50,ml:35+Math.floor(Math.random()*30)}));
+ const start=Date.now();
+ const msgSpd=Math.max(2.5,Math.min(7,W/110));
+ let msgX=null,alive=true;
  function tick(){
   if(!alive)return;
-  ctx.fillStyle='#162C20';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='rgba(255,255,255,0.35)';
-  for(let i=0;i<40;i++)ctx.fillRect((i*137)%W,(i*83)%(GY*.9),1,1);
-  ctx.fillStyle='#1E4A2A';ctx.fillRect(0,GY,W,H-GY);
-  ctx.fillStyle='#2A6A3A';
-  for(let gx=0;gx<W;gx+=28)ctx.fillRect(gx,GY,18,2);
-  herd.forEach(h=>{
-   h.x-=h.v;h.t++;
-   if(h.t%8===0)h.f^=1;
-   drawHorse(Math.round(h.x),Math.round(h.y),h.f,h.d);
+  const elapsed=Date.now()-start;
+  // 残像効果
+  ctx.fillStyle='rgba(8,20,10,0.88)';ctx.fillRect(0,0,W,H);
+  sparks.forEach(s=>{
+   s.life++;if(s.life>s.ml){s.life=0;s.x=W+Math.random()*80;s.y=Math.random()*H;}
+   else s.x-=1.5;
+   const a=Math.sin(s.life/s.ml*Math.PI)*0.6;
+   ctx.fillStyle=`rgba(255,220,120,${a.toFixed(2)})`;ctx.fillRect(Math.round(s.x),Math.round(s.y),2,2);
   });
-  if(herd[0].x<W*0.6)ma=Math.min(1,ma+0.03);
-  if(ma>0){
-   const cx=W/2,cy=H/2,bw=Math.min(500,W-32),bh=130;
-   ctx.save();ctx.globalAlpha=ma;
-   ctx.fillStyle='rgba(5,20,10,0.72)';rrect(cx-bw/2,cy-bh/2,bw,bh,14);ctx.fill();
-   ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.fillStyle='#FFFDF0';ctx.font=`bold ${Math.min(30,W/12)}px sans-serif`;
-   ctx.fillText('🏇 データ確定！',cx,cy-18);
-   ctx.fillStyle='#80EEA0';ctx.font=`${Math.min(17,W/20)}px sans-serif`;
-   ctx.fillText(stamp.coveredThrough?(stamp.coveredThrough.replaceAll('-','/')+' の成績を更新しました'):'成績を更新しました',cx,cy+14);
-   ctx.fillStyle='rgba(255,255,255,0.45)';ctx.font=`${Math.min(13,W/28)}px sans-serif`;
-   ctx.fillText('タップして閉じる',cx,cy+46);
+  herd.forEach(h=>{h.x-=h.v;h.t++;if(h.t%8===0)h.f^=1;drawHorse(Math.round(h.x),Math.round(h.y),h.f,h.d);});
+  // 3秒後にメッセージが右から左へ流れる
+  if(elapsed>=3000&&msgX===null)msgX=W+60;
+  if(msgX!==null){
+   msgX-=msgSpd;
+   const fz=Math.min(H*0.1,W*0.09,46);
+   ctx.save();
+   ctx.textBaseline='middle';ctx.textAlign='left';
+   ctx.shadowColor='#88FF44';ctx.shadowBlur=18;
+   ctx.fillStyle='#FFFDE0';ctx.font=`bold ${fz}px sans-serif`;
+   ctx.fillText('🏇 データ確定！',msgX,H/2-fz*0.65);
+   ctx.fillStyle='#80FFAA';ctx.shadowBlur=10;ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
+   ctx.fillText((stamp.coveredThrough||'').replaceAll('-','/')+' の成績を更新しました',msgX,H/2+fz*0.5);
+   ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font=`${Math.round(fz*0.35)}px sans-serif`;
+   ctx.fillText('タップして閉じる',msgX,H/2+fz*1.35);
    ctx.restore();
   }
-  if(herd.every(h=>h.x<-200)){alive=false;cv.remove();}
+  if((msgX!==null&&msgX<-(W+100))||(herd.every(h=>h.x<-250)&&elapsed>9000)){alive=false;cv.remove();}
   else requestAnimationFrame(tick);
  }
  cv.addEventListener('click',()=>{alive=false;cv.remove();});
