@@ -117,7 +117,7 @@ def result_key(horse_name, date_str, race_id):
     return f"{horse_name}|{formatted_date}|{venue_name(race_id)}|{int(race_id[10:12])}"
 
 def main():
-    base_dir = Path(__file__).parent.parent
+    base_dir = Path(__file__).parent
     seed_js_path = base_dir / 'seed.js'
     pog_data_path = base_dir / 'pog-data.json'
 
