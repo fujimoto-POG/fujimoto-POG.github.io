@@ -326,7 +326,7 @@ form?.addEventListener('submit',ev=>{
 render();
 
 function safeSharedSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;}catch{return false;}}
-function isJraRaceCard(value){try{const u=new URL(value);return isOfficialResult(value)&&(/\/JRADB\/accessD\.html$/i.test(u.pathname)||/\/keiba\/rpdf\/pdf\/[^/]+\.pdf$/i.test(u.pathname));}catch{return false;}}
+function isJraRaceCard(value){try{const u=new URL(value);if(isOfficialResult(value)&&(/\/JRADB\/accessD\.html$/i.test(u.pathname)||/\/keiba\/rpdf\/pdf\/[^/]+\.pdf$/i.test(u.pathname)))return true;return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.hostname==='race.netkeiba.com'&&u.pathname==='/race/shutuba.html';}catch{return false;}}
 function applyRosterCorrections(roster,corrections){
  if(!Array.isArray(corrections))return roster;
  const originals=new Map(roster.map(row=>[row.slotId,row])),selected=new Map(),ambiguous=new Set();
