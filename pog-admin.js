@@ -48,7 +48,6 @@ function init({nextSeason=false,canCheckNextHorseNames=false,beforeSeason=false,
  else window.POG_CAN_UPDATE=true;
  rosterControls({canManageParticipants,nextSeason,canCheckNextHorseNames});
  let busy=false;const syncs=[];const lock=v=>{busy=v;panel.setAttribute('aria-busy',String(v));syncs.forEach(f=>f());};
- initBacklog(panel,quick,()=>busy,lock,syncs,{auto:!beforeSeason,currentBoard});
  initEntries(panel,()=>busy,lock,syncs);
  initPaste(panel,()=>busy,lock,syncs);
  const reload=button('最新の表示に読み直す');reload.addEventListener('click',()=>window.location.reload());panel.append(reload);
