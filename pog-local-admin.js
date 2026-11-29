@@ -687,10 +687,7 @@ if (isAuthenticated()) {
   const toolsPanel = document.getElementById('admin-tools');
   if (toolsPanel) toolsPanel.hidden = false;
 
-  window.addEventListener('pog-editor-ready', () => {
-    setTimeout(setupGitHubActionsPanel, 100);
-  });
-  setTimeout(setupGitHubActionsPanel, 1500);
+  window.addEventListener('pog-editor-ready', setupGitHubActionsPanel);
 } else {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setupLoginForm);
