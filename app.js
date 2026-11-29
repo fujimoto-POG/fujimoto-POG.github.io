@@ -529,6 +529,7 @@ async function loadSharedResults(){
   }
   stamp.coveredSince=validDate(body.coveredSince)?body.coveredSince:null;
   stamp.coveredThrough=validDate(body.coveredThrough)?body.coveredThrough:null;
+  if(validDate(body.resultsReviewedAt)){stamp.resultsReviewedAt=body.resultsReviewedAt;stamp.reviewedRecent=typeof body.reviewedRecent==='string'?body.reviewedRecent:'';}
   stamp.resultDaysPending=Number.isInteger(body.resultDaysPending)&&body.resultDaysPending>=0?body.resultDaysPending:null;
   sharedLoadState='ready';
   loadDevice();

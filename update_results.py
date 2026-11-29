@@ -206,6 +206,12 @@ def main():
     if new_results:
         pog_data['results'] = new_results + pog_data.get('results', [])
         pog_data['resultAppliedAt'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+        # 直近開催の確認フィールドを自動更新
+        pog_data['resultsReviewedAt'] = end_date.isoformat()
+        if start_date == end_date:
+            pog_data['reviewedRecent'] = f"{start_date.month}/{start_date.day}のJRAレース"
+        else:
+            pog_data['reviewedRecent'] = f"{start_date.month}/{start_date.day}〜{end_date.month}/{end_date.day}のJRAレース"
         print(f"\n{len(new_results)}件の新しい成績を追加しました")
     else:
         print("\n新しい成績はありませんでした")
