@@ -152,7 +152,8 @@ function resultFreshness(){
  const seenBadge=stamp.coveredThrough&&getSeenUpdate()===(stamp.resultPublishedAt||stamp.coveredThrough)?' <span class="badge entry-confirmed">更新済み</span>':'';
  const updated=updatedAt+seenBadge;
  const latest=[...new Set(sharedRoster.map(h=>h.name))].flatMap(horseHistory).reduce((max,r)=>max<r.date?r.date:max,'');
- return '<div><strong>成績の更新日時</strong> '+updated+'</div>'+(validDate(stamp.resultsReviewedAt)?'<div><strong>直近開催の確認</strong> '+stamp.resultsReviewedAt.replaceAll('-','/')+'（'+esc(stamp.reviewedRecent)+'）</div>':'')+(latest?'<div><strong>直近の掲載レース</strong> <time datetime="'+esc(latest)+'">'+esc(latest.replaceAll('-','/'))+' 開催</time></div>':'');
+ const entriesUpdated=validDate(stamp.entriesCheckedAt)?'<time datetime="'+esc(stamp.entriesCheckedAt)+'">'+esc(stamp.entriesCheckedAt.replaceAll('-','/'))+'</time>':'未確認';
+ return '<div><strong>成績の更新日時</strong> '+updated+'</div>'+'<div><strong>近況・出走予定更新</strong> '+entriesUpdated+'</div>';
 }
 function rosterCards(){
  let items=rows.filter(h=>(!who||who===h.owner)&&(!q||[h.name,h.owner,h.sire,h.dam,nameInfo.get(h.owner+'|'+h.name)?.formerName||''].some(x=>x.normalize('NFKC').toLowerCase().includes(q.trim().normalize('NFKC').toLowerCase()))));

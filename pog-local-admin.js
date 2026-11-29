@@ -439,7 +439,13 @@ async function setupGitHubActionsPanel() {
   const panel = document.createElement('div');
   panel.id = 'pog-github-actions-panel';
   panel.style.cssText = 'margin:1em 0; padding:1em; border:1px solid #ddd; border-radius:6px; background:#f9f9f9;';
-  container.insertBefore(panel, container.firstChild);
+  // detailsパネル内の「出走馬の確定情報を更新」の前に挿入
+  const entriesSection = container.querySelector('.pog-update-entries');
+  if (entriesSection && entriesSection.parentNode) {
+    entriesSection.parentNode.insertBefore(panel, entriesSection);
+  } else {
+    container.insertBefore(panel, container.firstChild);
+  }
 
   async function getCheckedAt() {
     try {
