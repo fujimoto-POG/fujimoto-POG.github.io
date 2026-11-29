@@ -599,7 +599,7 @@ function showLogin(){
   pogUser=owner;ov.remove();render();
  });
 }
-function showUpdateAnimation(){
+function showUpdateAnimation(opts={}){
  const W=innerWidth,H=innerHeight;
  const cv=document.createElement('canvas');
  cv.width=Math.round(W*devicePixelRatio);cv.height=Math.round(H*devicePixelRatio);
@@ -617,7 +617,8 @@ function showUpdateAnimation(){
   const PERIOD=IW+4,N_ROWS=Math.ceil(H/IH)+2;
   const SPD=W/2000; // 1秒で画面半分
   const HORSE_END=2000,MSG_DELAY=2300; // 馬群2秒→暗転→文字
-  const dateStr=(stamp.coveredThrough||'').replaceAll('-','/');
+  const dateStr=opts.date||(stamp.coveredThrough||'').replaceAll('-','/');
+  const subText=opts.subText||(dateStr+' の成績を更新しました');
   const start=Date.now();
   let phase=0,lastT=start;
   let msgX=null,msgTarget=null,msgArrived=false,msgArriveT=0,msgMx=null;
@@ -642,7 +643,7 @@ function showUpdateAnimation(){
      ctx.font=`bold ${fz}px sans-serif`;
      const w1=ctx.measureText('🏇 データ確定！').width;
      ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
-     const w2=ctx.measureText(dateStr+' の成績を更新しました').width;
+     const w2=ctx.measureText(subText).width;
      msgMx=Math.max(w1,w2);msgTarget=Math.max(16,(W-msgMx)/2);
     }
     if(!msgArrived){msgX-=SPD*dt;if(msgX<=msgTarget){msgX=msgTarget;msgArrived=true;msgArriveT=now;}}
@@ -652,7 +653,7 @@ function showUpdateAnimation(){
     ctx.fillStyle='#FFFDE0';ctx.font=`bold ${fz}px sans-serif`;
     ctx.fillText('🏇 データ確定！',msgX,H/2-fz*0.65);
     ctx.fillStyle='#80FFAA';ctx.shadowBlur=10;ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
-    ctx.fillText(dateStr+' の成績を更新しました',msgX,H/2+fz*0.5);
+    ctx.fillText(subText,msgX,H/2+fz*0.5);
     ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font=`${Math.round(fz*0.35)}px sans-serif`;
     ctx.textAlign='center';ctx.fillText('タップして閉じる',msgX+msgMx/2,H/2+fz*1.4);
     if(msgArrived&&now-msgArriveT>8000){alive=false;cv.remove();return;}
@@ -663,6 +664,7 @@ function showUpdateAnimation(){
  };
  img.src='./horse-jockey.webp';
 }
+window.showUpdateAnimation=showUpdateAnimation;
 startSharedLoad();
 showLogin();
 if(!isArchive()){

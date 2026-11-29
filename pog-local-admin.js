@@ -262,6 +262,11 @@ window.fetch = async function(url, options) {
         await githubPutFile(pat, 'pog-data.json', JSON.stringify(data), file.sha, `🏇 近況・出走予定を更新 (${today})`);
 
         const applied = upcoming.length + updates.length;
+        const todaySlash = today.replaceAll('-', '/');
+        setTimeout(() => window.showUpdateAnimation?.({
+          date: todaySlash,
+          subText: todaySlash + ' の近況・出走予定を更新しました'
+        }), 500);
         setTimeout(() => {
           if (confirm(`${applied}件を公開しました！ページを再読み込みして最新の情報を表示しますか？`)) {
             window.location.reload();
@@ -369,6 +374,12 @@ async function newsApplyDownload(upcoming, updates, notice) {
 
     const todayDl = new Date().toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
     data.entriesCheckedAt = todayDl;
+
+    const todayDlSlash = todayDl.replaceAll('-', '/');
+    setTimeout(() => window.showUpdateAnimation?.({
+      date: todayDlSlash,
+      subText: todayDlSlash + ' の近況・出走予定を更新しました'
+    }), 500);
 
     const content = JSON.stringify(data);
     setTimeout(() => {
