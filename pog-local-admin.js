@@ -140,6 +140,7 @@ window.fetch = async function(url, options) {
     const knownNames = new Set(roster.filter(h => h.name && !h.provisionalName).map(h => h.name));
     const dateRe = /^\d{4}-\d{2}-\d{2}$/;
     const validKinds = new Set(['injury', 'rest', 'retired', 'deregistered', 'returned']);
+    const validStatuses = new Set(['予定', '確定']);
 
     const items = [];
     const errors = [];
@@ -150,8 +151,9 @@ window.fetch = async function(url, options) {
       if (!item.name) { errors.push('出走予定に馬名がありません'); continue; }
       if (knownNames.size > 0 && !knownNames.has(item.name)) { errors.push(`「${item.name}」は指名馬一覧にない馬名です`); continue; }
       if (!item.date || !dateRe.test(item.date)) { errors.push(`${item.name}：日付の形式が正しくありません（YYYY-MM-DD形式で指定）`); continue; }
-      validUpcoming.push(item);
-      items.push({ name: item.name, date: item.date, race: item.race || '', status: '予定', source: item.source || '' });
+      const status = validStatuses.has(item.status) ? item.status : '予定';
+      validUpcoming.push({ ...item, status });
+      items.push({ name: item.name, date: item.date, race: item.race || '', status, source: item.source || '' });
     }
 
     for (const item of rawUpdates) {
@@ -195,11 +197,14 @@ window.fetch = async function(url, options) {
         const file = await githubGetFile(pat, 'pog-data.json');
         const data = file.json;
 
-        // upcomingをマージ（予定のみ更新・確定は上書きしない）
+        // upcomingをマージ（確定は馬名で上書き、予定は既存の予定のみ上書き・確定は守る）
         const existUp = Array.isArray(data.upcoming) ? [...data.upcoming] : [];
         for (const item of upcoming) {
-          const idx = existUp.findIndex(e => e.name === item.name && e.status === '予定');
-          const entry = { name: item.name, date: item.date, race: item.race || '', status: '予定', source: item.source || '' };
+          const isConfirmed = item.status === '確定';
+          const idx = isConfirmed
+            ? existUp.findIndex(e => e.name === item.name)
+            : existUp.findIndex(e => e.name === item.name && e.status === '予定');
+          const entry = { name: item.name, date: item.date, race: item.race || '', status: item.status, source: item.source || '' };
           if (idx >= 0) existUp[idx] = entry;
           else existUp.push(entry);
         }
@@ -248,6 +253,15 @@ window.fetch = async function(url, options) {
     return await newsApplyDownload(upcoming, updates, 'PATが未設定のため、更新済みファイルをダウンロードします。GitHubリポジトリのルートにある pog-data.json を置き換えてください。');
   }
 
+  // 確定出馬表の自動取得（サーバーなしでは動作しない → ChatGPT機能で代替）
+  if (urlStr.includes('/api/pog/entries/preview')) {
+    return makeJson({
+      errors: ['JRAの出馬表の自動取得にはサーバーが必要なため、このボタンは使用できません。', '「近況・出走予定を更新」セクションのChatGPT機能で確定出走馬（status: "確定"）も入力できます。'],
+      items: [],
+      allowApply: false
+    });
+  }
+
   // その他の管理APIは未対応（GitHub Actionsで自動実行）
   if (urlStr.includes('/api/pog/') && !urlStr.includes('pog-data.json')) {
     return makeJson({
@@ -266,8 +280,11 @@ async function newsApplyDownload(upcoming, updates, notice) {
 
     const existUp = Array.isArray(data.upcoming) ? [...data.upcoming] : [];
     for (const item of upcoming) {
-      const idx = existUp.findIndex(e => e.name === item.name && e.status === '予定');
-      const entry = { name: item.name, date: item.date, race: item.race || '', status: '予定', source: item.source || '' };
+      const isConfirmed = item.status === '確定';
+      const idx = isConfirmed
+        ? existUp.findIndex(e => e.name === item.name)
+        : existUp.findIndex(e => e.name === item.name && e.status === '予定');
+      const entry = { name: item.name, date: item.date, race: item.race || '', status: item.status, source: item.source || '' };
       if (idx >= 0) existUp[idx] = entry; else existUp.push(entry);
     }
     existUp.sort((a, b) => a.date.localeCompare(b.date));
