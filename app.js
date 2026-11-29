@@ -295,8 +295,8 @@ document.addEventListener('click',ev=>{
  if(b.dataset.rosterCorrection){const h=rows.find(x=>x.id===b.dataset.rosterCorrection);if(h&&canCorrect(h))window.POG_OPEN_ROSTER_CORRECTION(h.owner,h.name);return;}
  if(b.id==='published'){cachedLocal=rows;rows=sanitize(seed);local=false;who=q='';render();}
  if(b.id==='return-local'&&cachedLocal){rows=cachedLocal;cachedLocal=null;local=true;who=q='';render();}
- if(b.dataset.tab){tab=b.dataset.tab;render();document.querySelector('[data-tab="'+tab+'"]').focus({preventScroll:true});}
- if(b.dataset.gotoTab){tab=b.dataset.gotoTab;render();document.querySelector('[data-tab="'+tab+'"]')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});}
+ if(b.dataset.tab){tab=b.dataset.tab;$('#admin-tools').open=false;render();document.querySelector('[data-tab="'+tab+'"]').focus({preventScroll:true});}
+ if(b.dataset.gotoTab){tab=b.dataset.gotoTab;$('#admin-tools').open=false;render();document.querySelector('[data-tab="'+tab+'"]')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});}
  if(b.hasAttribute('data-add'))openEdit();
  if(b.id==='device-edit'&&$('#device-horse')?.value)openEdit($('#device-horse').value);
  if(b.id==='close')dlg?.close();
