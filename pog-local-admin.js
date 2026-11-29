@@ -396,7 +396,7 @@ async function getWorkflowRuns(token) {
 }
 
 // GitHub Actions管理パネルを挿入
-function setupGitHubActionsPanel() {
+async function setupGitHubActionsPanel() {
   const container = document.getElementById('organizer-update');
   if (!container) return;
   if (document.getElementById('pog-github-actions-panel')) return;
@@ -404,95 +404,167 @@ function setupGitHubActionsPanel() {
   const panel = document.createElement('div');
   panel.id = 'pog-github-actions-panel';
   panel.style.cssText = 'margin:1em 0; padding:1em; border:1px solid #ddd; border-radius:6px; background:#f9f9f9;';
-
-  panel.innerHTML = `
-    <h4 style="margin:0 0 0.5em">🤖 JRA成績の自動更新</h4>
-    <p style="margin:0 0 0.75em; font-size:0.9em; color:#555;">
-      毎週月・火曜日の朝8時にGitHub Actionsが自動でNetKeibaから成績を取得し、更新します。
-    </p>
-    <div id="pog-ga-status" style="margin-bottom:0.75em; font-size:0.9em;"></div>
-    <div id="pog-ga-token-section">
-      <details>
-        <summary style="cursor:pointer; font-size:0.9em; color:#0066cc;">手動で今すぐ更新する</summary>
-        <div style="margin-top:0.75em;">
-          <p style="font-size:0.85em; color:#666; margin:0 0 0.5em;">
-            GitHubのPersonal Access Token（PAT）を入力すると今すぐ実行できます。<br>
-            PATは <strong>workflow</strong> スコープ（または Fine-grained で Actions: write）が必要です。<br>
-            近況・出走予定の公開にも使う場合は <strong>repo</strong>（または Contents: write）も必要です。<br>
-            <a href="https://github.com/settings/tokens" target="_blank" rel="noopener" style="color:#0066cc;">GitHubのトークン設定 →</a>
-          </p>
-          <label style="display:block; margin-bottom:0.5em; font-size:0.9em;">
-            GitHub PAT
-            <input type="password" id="pog-ga-token-input"
-              placeholder="ghp_xxxx..."
-              style="display:block; width:100%; padding:0.4em; margin-top:0.25em; box-sizing:border-box; border:1px solid #ccc; border-radius:4px; font-family:monospace; font-size:0.85em;">
-          </label>
-          <button type="button" id="pog-ga-trigger-btn" class="pog-admin-link"
-            style="padding:0.4em 1em; cursor:pointer; font-size:0.9em;">
-            今すぐ更新を実行
-          </button>
-          <span id="pog-ga-trigger-msg" style="margin-left:0.75em; font-size:0.85em; display:inline-block; margin-top:0.4em;"></span>
-        </div>
-      </details>
-    </div>
-    <p style="margin:0.5em 0 0; font-size:0.8em;">
-      <a href="https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/actions" target="_blank" rel="noopener">
-        GitHub Actionsの実行履歴を確認 →
-      </a>
-    </p>
-  `;
-
   container.insertBefore(panel, container.firstChild);
 
-  const savedToken = getSavedPat();
-  const tokenInput = panel.querySelector('#pog-ga-token-input');
-  if (savedToken) tokenInput.value = savedToken;
+  async function getCheckedAt() {
+    try {
+      const r = await originalFetch('./pog-data.json', { cache: 'no-store' });
+      const d = await r.json();
+      return d.checkedAt || '';
+    } catch { return ''; }
+  }
 
-  const statusEl = panel.querySelector('#pog-ga-status');
-  async function updateStatus() {
-    const token = tokenInput.value.trim() || savedToken;
-    const run = await getWorkflowRuns(token || null);
-    if (run) {
-      const updatedAt = new Date(run.updated_at).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-      const statusLabel = run.status === 'completed'
-        ? (run.conclusion === 'success' ? '✅ 成功' : `❌ ${run.conclusion}`)
-        : `⏳ ${run.status}`;
-      statusEl.textContent = `最終実行: ${updatedAt} — ${statusLabel}`;
-    } else {
-      try {
-        const r = await originalFetch('./pog-data.json', { cache: 'no-store' });
-        const d = await r.json();
-        if (d.checkedAt) statusEl.textContent = `最終更新: ${d.checkedAt}`;
-      } catch { statusEl.textContent = ''; }
+  function daysSince(dateStr) {
+    if (!dateStr) return 999;
+    try {
+      const last = new Date(dateStr + 'T00:00:00+09:00');
+      const todayJst = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+      todayJst.setHours(0, 0, 0, 0);
+      return Math.floor((todayJst - last) / 86400000);
+    } catch { return 999; }
+  }
+
+  async function triggerResults(pat) {
+    const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/update-results.yml/dispatches`;
+    const resp = await originalFetch(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${pat}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      body: JSON.stringify({ ref: 'main' })
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      const msg = err.message || `HTTP ${resp.status}`;
+      if (resp.status === 401 || msg.includes('Bad credentials')) throw new Error('PATが無効か期限切れです。GitHubで新しいPATを作成してください。');
+      if (resp.status === 403 || msg.includes('Resource not accessible')) throw new Error('PATにworkflowスコープが必要です。GitHubのPAT設定で追加してください。');
+      throw new Error(msg);
     }
   }
-  updateStatus();
 
-  const triggerBtn = panel.querySelector('#pog-ga-trigger-btn');
-  const triggerMsg = panel.querySelector('#pog-ga-trigger-msg');
-  triggerBtn.addEventListener('click', async () => {
-    const token = tokenInput.value.trim();
-    if (!token) {
-      triggerMsg.style.color = 'red';
-      triggerMsg.textContent = 'PATを入力してください';
-      return;
+  async function render() {
+    const savedPat = getSavedPat();
+    const checkedAt = await getCheckedAt();
+    const days = daysSince(checkedAt);
+    const needsUpdate = days > 0;
+
+    let statusHtml;
+    if (needsUpdate) {
+      const label = days === 1 ? '昨日' : `${days}日前`;
+      statusHtml = `<div style="padding:0.6em 0.75em; border-radius:4px; margin-bottom:0.75em; font-size:0.9em;
+        color:#856404; background:#fff3cd; border-left:4px solid #ffc107;">
+        ⚠️ 最終確認が${label}（${checkedAt || '不明'}）です。JRA成績が未更新の可能性があります。
+      </div>`;
+    } else {
+      statusHtml = `<div style="padding:0.6em 0.75em; border-radius:4px; margin-bottom:0.75em; font-size:0.9em;
+        color:#155724; background:#d4edda; border-left:4px solid #28a745;">
+        ✅ 成績は最新です（最終確認：${checkedAt || '不明'}）
+      </div>`;
     }
-    triggerBtn.disabled = true;
-    triggerMsg.style.color = '#555';
-    triggerMsg.textContent = '実行中…';
-    try {
-      await triggerGitHubActions(token);
-      try { localStorage.setItem('pog-github-pat', token); } catch {}
-      triggerMsg.style.color = 'green';
-      triggerMsg.textContent = '✅ 開始しました。数分後にGitHub Actionsで確認してください。';
-      setTimeout(updateStatus, 5000);
-    } catch (e) {
-      triggerMsg.style.color = 'red';
-      triggerMsg.textContent = `エラー: ${e.message}`;
-    } finally {
-      triggerBtn.disabled = false;
+
+    let actionHtml;
+    if (savedPat) {
+      // PATあり：ボタンを直接表示
+      actionHtml = `
+        <div style="margin-bottom:0.5em;">
+          <button type="button" id="pog-ga-trigger-btn" class="pog-admin-link"
+            style="padding:0.5em 1.2em; cursor:pointer; font-size:0.95em; font-weight:bold;">
+            ${needsUpdate ? '今すぐ成績を確認する' : '成績を再確認する'}
+          </button>
+          <span id="pog-ga-trigger-msg" style="display:inline-block; margin-left:0.75em; font-size:0.85em;"></span>
+        </div>`;
+    } else {
+      // PATなし：入力欄を表示（詳細タグで隠さない）
+      actionHtml = `
+        <div style="margin-bottom:0.5em;">
+          <p style="font-size:0.85em; color:#666; margin:0 0 0.4em;">
+            GitHub PAT（workflowスコープ）を入力すると今すぐ実行できます。
+            <a href="https://github.com/settings/tokens" target="_blank" rel="noopener" style="color:#0066cc;">トークン設定 →</a>
+          </p>
+          <div style="display:flex; gap:0.5em; align-items:center; flex-wrap:wrap;">
+            <input type="password" id="pog-ga-token-input" placeholder="ghp_xxxx…"
+              style="flex:1; min-width:160px; padding:0.4em; border:1px solid #ccc; border-radius:4px; font-family:monospace; font-size:0.85em;">
+            <button type="button" id="pog-ga-trigger-btn" class="pog-admin-link"
+              style="padding:0.4em 1em; cursor:pointer; font-size:0.9em; white-space:nowrap;">
+              成績を確認する
+            </button>
+          </div>
+          <span id="pog-ga-trigger-msg" style="display:block; margin-top:0.4em; font-size:0.85em;"></span>
+        </div>`;
     }
-  });
+
+    panel.innerHTML = `
+      <h4 style="margin:0 0 0.5em">🤖 JRA競走成績の更新</h4>
+      ${statusHtml}
+      ${actionHtml}
+      <p style="margin:0.4em 0 0; font-size:0.8em; color:#666;">
+        毎週土・日・月・火曜の朝7時に自動更新します。 ·
+        <a href="https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/actions" target="_blank" rel="noopener" style="color:#0066cc;">
+          実行履歴を確認 →
+        </a>
+      </p>`;
+
+    const triggerBtn = panel.querySelector('#pog-ga-trigger-btn');
+    const triggerMsg = panel.querySelector('#pog-ga-trigger-msg');
+    const tokenInput = panel.querySelector('#pog-ga-token-input');
+
+    triggerBtn.addEventListener('click', async () => {
+      const pat = savedPat || (tokenInput ? tokenInput.value.trim() : '');
+      if (!pat) {
+        triggerMsg.style.color = 'red';
+        triggerMsg.textContent = 'PATを入力してください。';
+        return;
+      }
+      triggerBtn.disabled = true;
+      triggerMsg.style.color = '#555';
+      triggerMsg.textContent = '実行中…';
+      try {
+        await triggerResults(pat);
+        if (tokenInput && tokenInput.value.trim()) {
+          try { localStorage.setItem('pog-github-pat', tokenInput.value.trim()); } catch {}
+        }
+        triggerMsg.style.color = '#555';
+        triggerMsg.textContent = '⏳ NetKeibaから成績を確認中です（1〜2分かかります）…';
+
+        // 完了をポーリング（20秒ごと、最大5分）
+        let attempts = 0;
+        const maxAttempts = 15;
+        const poll = setInterval(async () => {
+          attempts++;
+          try {
+            const run = await getWorkflowRuns(pat);
+            if (run && run.status === 'completed') {
+              clearInterval(poll);
+              if (run.conclusion === 'success') {
+                triggerMsg.style.color = 'green';
+                triggerMsg.innerHTML = '✅ 更新完了！ <button type="button" id="pog-reload-btn" style="padding:0.2em 0.7em; cursor:pointer; border:1px solid #28a745; border-radius:4px; background:#d4edda; color:#155724; font-size:0.9em;">リロードして確認</button>';
+                const reloadBtn = panel.querySelector('#pog-reload-btn');
+                if (reloadBtn) reloadBtn.addEventListener('click', () => location.reload());
+              } else {
+                triggerMsg.style.color = 'red';
+                triggerMsg.innerHTML = `❌ 更新が失敗しました（${run.conclusion}）。<a href="https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/actions" target="_blank" rel="noopener" style="color:#0066cc;">実行履歴を確認 →</a>`;
+                triggerBtn.disabled = false;
+              }
+            } else if (attempts >= maxAttempts) {
+              clearInterval(poll);
+              triggerMsg.style.color = '#856404';
+              triggerMsg.innerHTML = `⏳ まだ実行中の可能性があります。<a href="https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/actions" target="_blank" rel="noopener" style="color:#0066cc;">実行履歴を確認 →</a>`;
+              triggerBtn.disabled = false;
+            }
+          } catch { /* ポーリングエラーは無視 */ }
+        }, 20000);
+      } catch (e) {
+        triggerMsg.style.color = 'red';
+        triggerMsg.textContent = `❌ エラー: ${e.message}`;
+        triggerBtn.disabled = false;
+      }
+    });
+  }
+
+  render();
 }
 
 // ログインフォームのセットアップ
