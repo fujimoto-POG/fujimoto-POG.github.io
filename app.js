@@ -114,9 +114,10 @@ function persist(next){
   rows=clean;cachedLocal=null;local=true;return true;
 }
 const isOfficialResult=source=>{try{const u=new URL(source);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['jra.go.jp','www.jra.go.jp','jra.jp','www.jra.jp','app.jra.jp','sp.jra.jp'].includes(u.hostname)}catch{return false}};
+const isValidResultSource=source=>{if(isOfficialResult(source))return true;try{const u=new URL(source);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['db.netkeiba.com','race.sp.netkeiba.com','race.netkeiba.com'].includes(u.hostname)}catch{return false}};
 function horseHistory(name){
  const raw=Object.hasOwn(histories,name)?histories[name]:[];
- const valid=Array.isArray(raw)?raw.filter(r=>r&&validDate(r.date)&&r.race&&/^[1-9]\d?着$/.test(r.finish)&&isOfficialResult(r.source)):[];
+ const valid=Array.isArray(raw)?raw.filter(r=>r&&validDate(r.date)&&r.race&&/^[1-9]\d?着$/.test(r.finish)&&isValidResultSource(r.source)):[];
  // A JRA racehorse races at most once per day. Don't count conflicting archived records.
  const dates=new Map();
  for(const r of valid){if(!dates.has(r.date))dates.set(r.date,r);else if(dates.get(r.date)?.finish!==r.finish)dates.set(r.date,null);}
@@ -220,7 +221,7 @@ function raceResults(){
   items.sort((a,b)=>compare(a.race,b.race)||parseInt(a.finish,10)-parseInt(b.finish,10)||compare(a.name,b.name));
   return '<section class="result-day"><h3><time datetime="'+date+'">'+day+'</time></h3><ul class="result-list">'+items.map(r=>{
    const medal=r.finish==='1着'?' finish-win':(/^[23]着$/.test(r.finish)?' finish-place':'');
-   return '<li class="panel result-row"><div class="result-main"><p class="result-horse"><strong'+(isSharedPick(r.name)?' class="shared-pick-name"':'')+'>'+esc(r.name)+'</strong>'+sharedPickMark(r.name)+'</p>'+resultOwners(r.name,sharedRoster)+'<p class="result-race">'+esc(r.race)+'</p>'+raceCommentLink(r)+'<div class="result-links">' +ext(r.source,'JRA公式結果')+netkeibaHorseLink(r.name)+'</div></div><div class="race-outcome result-outcome">'+popularityBadge(r.popularity)+'<strong class="finish'+medal+'">'+esc(r.finish)+'</strong></div></li>';
+   return '<li class="panel result-row"><div class="result-main"><p class="result-horse"><strong'+(isSharedPick(r.name)?' class="shared-pick-name"':'')+'>'+esc(r.name)+'</strong>'+sharedPickMark(r.name)+'</p>'+resultOwners(r.name,sharedRoster)+'<p class="result-race">'+esc(r.race)+'</p>'+raceCommentLink(r)+'<div class="result-links">' +ext(r.source,isOfficialResult(r.source)?'JRA公式結果':'レース結果')+netkeibaHorseLink(r.name)+'</div></div><div class="race-outcome result-outcome">'+popularityBadge(r.popularity)+'<strong class="finish'+medal+'">'+esc(r.finish)+'</strong></div></li>';
   }).join('')+'</ul></section>';
  };
  const older=ordered.slice(5);
@@ -459,7 +460,7 @@ async function loadSharedResults(){
   for(const k of Object.keys(histories))delete histories[k];
   if(!newScope)Object.assign(histories,baseHistories);
   for(const x of body.results){
-   if(!x||!validDate(x.date)||!names.has(x.name)||(currentBoard&&x.date>today())||(!seasonDateAllowed(x.date)||(!newScope&&registeredNames.has(x.name)&&(x.date<seasonStart||x.date>seasonEnd)))||typeof x.race!=='string'||!Number.isInteger(x.place)||x.place<1||x.place>20||!Number.isSafeInteger(x.pointChange)||x.pointChange<0||!isOfficialResult(x.resultSource))continue;
+   if(!x||!validDate(x.date)||!names.has(x.name)||(currentBoard&&x.date>today())||(!seasonDateAllowed(x.date)||(!newScope&&registeredNames.has(x.name)&&(x.date<seasonStart||x.date>seasonEnd)))||typeof x.race!=='string'||!Number.isInteger(x.place)||x.place<1||x.place>20||!Number.isSafeInteger(x.pointChange)||x.pointChange<0||!isValidResultSource(x.resultSource))continue;
    const start=x.name+'|'+x.date;
    if(seen.has(x.key)||starts.has(start))continue;
    seen.add(x.key);starts.add(start);
