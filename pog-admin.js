@@ -84,6 +84,8 @@ function initBacklog(panel,quick,isBusy,lock,syncs,{auto=true,currentBoard=false
   running=true;notice='';sync();msg.textContent='未確認の日付を確認しています…';
   try{
    const b=await api('/api/pog/backlog'),days=[...new Set((Array.isArray(b.days)?b.days:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)))].sort();
+   if(b.triggered===true){msg.textContent='⏳ NetKeibaから成績を確認中です（1〜2分かかります）…';running=false;sync();window.POG_POLL_RESULTS_WORKFLOW?.(ok=>{msg.textContent=ok===true?'✅ 更新完了！「最新の表示に読み直す」を押してください。':ok===false?'❌ 更新に失敗しました。実行履歴を確認してください。':'⏳ まだ実行中の可能性があります。しばらく後にリロードしてください。';});return;}
+   if(b.triggered===false&&b.detail){msg.textContent=b.detail;running=false;sync();return;}
    for(const r of errors())if(!days.includes(r.date)){r.state='unchanged';r.detail='ほかの更新で確認済みになりました。';}
    const selected=(retryOnly?errors().map(r=>r.date).filter(d=>days.includes(d)):days.filter(d=>!records.has(d))).slice(0,4);
    started=!!days.length;render();

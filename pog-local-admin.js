@@ -104,9 +104,44 @@ window.fetch = async function(url, options) {
     }
   }
 
-  // JRAの競走成績バックログ → GitHub Actionsで自動更新
+  // JRAの競走成績バックログ → 未更新日があればGitHub Actionsをトリガー
   if (urlStr.includes('/api/pog/backlog') && !urlStr.includes('preview') && !urlStr.includes('apply')) {
-    return makeJson({ days: [] });
+    try {
+      const r = await originalFetch('./pog-data.json', { cache: 'no-store' });
+      const data = await r.json();
+      const checkedAt = data.checkedAt || '';
+      // 昨日（JST）までの未確認日数を計算
+      const todayJst = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+      todayJst.setHours(0, 0, 0, 0);
+      const yesterdayJst = new Date(todayJst);
+      yesterdayJst.setDate(yesterdayJst.getDate() - 1);
+      const lastChecked = checkedAt ? new Date(checkedAt + 'T00:00:00+09:00') : null;
+      const hasPending = !lastChecked || lastChecked < todayJst;
+      if (!hasPending) return makeJson({ days: [] });
+      // 未確認日があればGitHub Actionsをトリガー
+      const pat = getSavedPat();
+      if (!pat) {
+        return makeJson({ days: [], triggered: false, detail: 'PATが未設定のため、JRA成績の更新を開始できません。上の「JRA競走成績の更新」欄からPATを入力してください。' });
+      }
+      const triggerUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/update-results.yml/dispatches`;
+      const resp = await originalFetch(triggerUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${pat}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+        body: JSON.stringify({ ref: 'main' })
+      });
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({}));
+        return makeJson({ days: [], triggered: false, detail: `GitHub Actionsの起動に失敗しました：${err.message || `HTTP ${resp.status}`}` });
+      }
+      return makeJson({ days: [], triggered: true });
+    } catch (e) {
+      return makeJson({ days: [] });
+    }
   }
 
   // 近況・出走予定のプレビュー（ChatGPT貼り付け）
@@ -566,6 +601,27 @@ async function setupGitHubActionsPanel() {
 
   render();
 }
+
+// pog-admin.jsから呼び出せる成績ワークフロー完了ポーリング
+// onDone(true)=成功, onDone(false)=失敗, onDone(null)=タイムアウト
+window.POG_POLL_RESULTS_WORKFLOW = function(onDone) {
+  const pat = getSavedPat();
+  let attempts = 0;
+  const maxAttempts = 15;
+  const poll = setInterval(async () => {
+    attempts++;
+    try {
+      const run = await getWorkflowRuns(pat || null);
+      if (run && run.status === 'completed') {
+        clearInterval(poll);
+        onDone(run.conclusion === 'success');
+      } else if (attempts >= maxAttempts) {
+        clearInterval(poll);
+        onDone(null);
+      }
+    } catch { /* ignore */ }
+  }, 20000);
+};
 
 // ログインフォームのセットアップ
 function setupLoginForm() {
