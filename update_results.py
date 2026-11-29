@@ -56,7 +56,8 @@ def get_pog_horses(seed_js_path):
     return {h['name']: h for h in horses}
 
 def get_race_ids_for_date(date_str):
-    url = f"https://race.netkeiba.com/top/race_list.html?kaisai_date={date_str}"
+    # SP版はJavaScript不要で静的HTMLにrace_idが含まれる
+    url = f"https://race.sp.netkeiba.com/?pid=race_list&kaisai_date={date_str}"
     html = fetch(url)
     if not html:
         return []
@@ -64,22 +65,33 @@ def get_race_ids_for_date(date_str):
     return list(dict.fromkeys(race_ids))
 
 def get_race_results(race_id):
-    url = f"https://db.netkeiba.com/race/{race_id}/"
+    # SP版: 静的HTMLで結果を取得できる（db版はJSレンダリング必要）
+    url = f"https://race.sp.netkeiba.com/?pid=race_result&race_id={race_id}"
     html = fetch(url)
     if not html:
-        return None, []
+        return None, None, []
 
-    race_name_match = re.search(r'<h1[^>]*class="[^"]*RaceName[^"]*"[^>]*>([^<]+)</h1>', html)
-    if not race_name_match:
-        race_name_match = re.search(r'<h1[^>]*>([^<]+)</h1>', html)
-    race_name = clean_html(race_name_match.group(1)) if race_name_match else ''
+    # タイトルから日付を抽出 (例: "京都２歳Ｓ | 2026年11月28日 京都11R ...")
+    race_date = None
+    date_match = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日', html)
+    if date_match:
+        y, m, d = date_match.groups()
+        race_date = f"{y}{int(m):02d}{int(d):02d}"
 
+    # タイトルからレース名を抽出
+    race_name = ''
+    title_match = re.search(r'<title>([^|<]+)', html)
+    if title_match:
+        raw = title_match.group(1).strip()
+        race_name = re.sub(r'\s*結果・払戻\s*', '', raw).strip()
+
+    # ResultRefundテーブル（着順表）を解析
     table_match = re.search(
-        r'<table[^>]*class="[^"]*race_table_01[^"]*"[^>]*>(.*?)</table>',
+        r'<table[^>]*class="[^"]*ResultRefund[^"]*"[^>]*>(.*?)</table>',
         html, re.DOTALL
     )
     if not table_match:
-        return race_name, []
+        return race_name, race_date, []
 
     table_html = table_match.group(1)
     rows = re.findall(r'<tr[^>]*>(.*?)</tr>', table_html, re.DOTALL)
@@ -87,27 +99,27 @@ def get_race_results(race_id):
     results = []
     for row in rows[1:]:
         cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.DOTALL)
-        if len(cells) < 25:
+        if len(cells) < 4:
             continue
-        place_text = clean_html(cells[0])
+        # cells[0]="1 着" (clean_htmlがタグをスペース置換のため)
+        place_text = clean_html(cells[0]).replace('着', '').strip()
         if not place_text.isdigit():
             continue
         place = int(place_text)
-        horse_name = clean_html(cells[3])
+        # Horse_Name divがあればそれを使用、なければ最初の単語
+        name_div = re.search(r'<div[^>]*class="[^"]*Horse_Name[^"]*"[^>]*>(.*?)</div>', cells[3], re.DOTALL)
+        horse_name = clean_html(name_div.group(1)).strip() if name_div else clean_html(cells[3]).split()[0]
         if not horse_name:
             continue
-        try:
-            popularity = int(clean_html(cells[17]))
-        except (ValueError, IndexError):
-            popularity = 0
-        try:
-            prize_text = clean_html(cells[24]).replace(',', '')
-            prize_yen = int(float(prize_text) * 10000) if prize_text else 0
-        except (ValueError, IndexError):
-            prize_yen = 0
-        results.append({'place': place, 'name': horse_name, 'popularity': popularity, 'prize': prize_yen})
+        popularity = 0
+        if len(cells) >= 6:
+            pop_text = clean_html(cells[5])
+            pop_match = re.search(r'(\d+)人気', pop_text)
+            if pop_match:
+                popularity = int(pop_match.group(1))
+        results.append({'place': place, 'name': horse_name, 'popularity': popularity, 'prize': 0})
 
-    return race_name, results
+    return race_name, race_date, results
 
 def venue_name(race_id):
     return VENUE_MAP.get(race_id[4:6], race_id[4:6])
@@ -152,9 +164,13 @@ def main():
             print(f"{date_str}: {len(race_ids)}レース")
 
         for race_id in race_ids:
-            race_name, results = get_race_results(race_id)
+            race_name, race_date, results = get_race_results(race_id)
             if not results:
                 time.sleep(0.5)
+                continue
+            # SP版は複数日分のIDを返すため、実際のレース日付と一致するもののみ処理
+            if race_date and race_date != date_str:
+                time.sleep(0.3)
                 continue
 
             formatted_date = current.strftime('%Y-%m-%d')
