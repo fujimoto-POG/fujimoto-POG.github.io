@@ -606,10 +606,16 @@ function showUpdateAnimation(){
  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:9998;cursor:pointer;';
  document.body.appendChild(cv);
  const ctx=cv.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);
- // 🐎絵文字のサイズを計測
+ // 🐎絵文字を左向きに反転したスプライトを作成
  const SZ=Math.round(Math.min(H/7,W/4,72));
  ctx.font=`${SZ}px serif`;
  const EW=Math.ceil(ctx.measureText('🐎').width);
+ const EH=Math.round(SZ*1.2);
+ // オフスクリーンcanvasで絵文字を描いて水平反転コピー
+ const src=document.createElement('canvas');src.width=EW;src.height=EH;
+ const sc=src.getContext('2d');sc.font=`${SZ}px serif`;sc.textBaseline='top';sc.fillText('🐎',0,0);
+ const spr=document.createElement('canvas');spr.width=EW;spr.height=EH;
+ const sp=spr.getContext('2d');sp.translate(EW,0);sp.scale(-1,1);sp.drawImage(src,0,0);
  const PERIOD=EW+6,ROW_H=Math.round(SZ*0.9);
  const N_ROWS=Math.ceil(H/ROW_H)+2;
  const SPD=W/2000; // 速度: 1秒で画面半分
@@ -624,22 +630,15 @@ function showUpdateAnimation(){
   lastT=now;
   phase+=SPD*dt;
   ctx.fillStyle='#0A1A0D';ctx.fillRect(0,0,W,H);
-  // 馬群フェーズ: 2.5秒まで🐎を画面いっぱいに（左向きに反転して描画）
+  // 馬群フェーズ: 2.5秒まで左向き🐎スプライトを画面いっぱいに
   if(elapsed<HORSE_END){
-   ctx.save();
-   ctx.transform(-1,0,0,1,W,0); // 水平反転（馬が左向きに）
-   ctx.font=`${SZ}px serif`;ctx.textBaseline='top';
    for(let r=0;r<N_ROWS;r++){
     const y=(r-1)*ROW_H;
     const xOff=r%2===0?0:PERIOD/2;
     const x0=W+xOff-phase;
     const kMin=Math.ceil((-EW-x0)/PERIOD),kMax=Math.floor((W+EW-x0)/PERIOD);
-    for(let k=kMin;k<=kMax;k++){
-     const hx=Math.round(x0+k*PERIOD);
-     ctx.fillText('🐎',W-hx-EW,y);
-    }
+    for(let k=kMin;k<=kMax;k++)ctx.drawImage(spr,Math.round(x0+k*PERIOD),y);
    }
-   ctx.restore();
   }
   // 3秒後にメッセージが右から流れてきて中央で停止
   if(elapsed>=MSG_DELAY&&msgX===null)msgX=W+100;
