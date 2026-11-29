@@ -168,7 +168,7 @@ function standings(){
  const canRank=!noPicksYet&&sums.length>1&&sums.every(s=>!s.missing&&!s.pending);
  if(canRank)sums.sort((a,b)=>b.total-a.total);
  let place=0,last;
- return '<div class="heading"><h2>参加者の順位</h2></div>'+
+ return '<div class="heading"><h2>参加者と参加者の順位</h2></div>'+
  (validDate(stamp.coveredSince)&&validDate(stamp.coveredThrough)?'<p class="sub muted">更新機能で確認・反映済み：'+dateText(stamp.coveredSince)+'〜'+dateText(stamp.coveredThrough)+(stamp.resultDaysPending>0?'。未確認・未反映の日もあります。':'。')+'</p>':isNextSeason()?'<p class="sub muted">新シーズンのポイントは0から集計します。'+(validDate(stamp.seasonStart)?esc(stamp.seasonStart)+'以降の成績が対象です。':'')+'</p>':'<p class="sub muted">更新機能の確認対象は11/16以降です。</p>')+'<p class="notice">'+(noPicksYet?(rows.length?(notStarted?'対象の開催前なので、順位はまだありません。':validDate(stamp.seasonStart)?'反映済みの成績はまだありません。':'成績が反映されると、順位に表示されます。'):'指名馬が未登録のため、順位はまだありません。'):canRank?(hasVerifiedResult&&!validDate(stamp.coveredThrough)?'確認できた成績で集計した暫定順位です。':'登録済みのポイントで集計した暫定順位です。'):'未確認の点数がある間は、順位をつけずに確認できた分の合計だけを表示します。')+'</p>'+
  (sums.length?sums.map(s=>{if(s.total!==last){place=sums.indexOf(s)+1;last=s.total}return '<article class="panel ranked-panel'+ownerClass(s.n)+'"><div class="rankline"><span class="rank">'+(canRank?place+'位':'—')+'</span><div><h3>'+ownerBadge(s.n)+'</h3><small>'+s.size+'頭'+(s.missing?'・'+s.missing+'頭の点数が未確認':'')+(!local&&(s.pending||historyPendingOwners.has(s.n))?'・過去分確認中':'')+'</small></div><strong>'+fmt.format(s.total)+' P</strong></div></article>'}).join(''):'<div class="panel empty">まだ参加者がいません。</div>')+(isNextSeason()?'':'<p class="sub muted">スクショのポイントを基準に、確認できた分は'+ext(stamp.rules,'JRA-VANの換算ルール')+'で補いました。11/15以前の掲載ポイントは基準日不明のスクショなどを含む暫定値で、全期間を照合済みではありません。</p>');
 }
@@ -270,7 +270,7 @@ function render(){
  }
  renderDevice();
  $('#results-freshness').innerHTML=sharedLoadState==='ready'?resultFreshness():'';
- $('#stats').innerHTML=sharedLoadState==='ready'||(local&&tab!=='results')?'<span class="stat"><strong>'+participants().length+'</strong>人登録</span><span class="stat"><strong>'+rows.length+'</strong>件の指名</span><span class="stat"><strong>'+new Set(upcoming().map(h=>h.name+'|'+h.date)).size+'</strong>頭の次走情報</span>':'';
+ $('#stats').innerHTML=sharedLoadState==='ready'||(local&&tab!=='results')?'<button type="button" class="stat stat-link" data-goto-tab="standings"><strong>'+participants().length+'</strong>人登録</button><button type="button" class="stat stat-link" data-goto-tab="roster"><strong>'+rows.length+'</strong>件の指名</button><button type="button" class="stat stat-link" data-goto-tab="entries"><strong>'+new Set(upcoming().map(h=>h.name+'|'+h.date)).size+'</strong>頭の次走情報</button>':'';
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
  if(sharedLoadState!=='ready'){
   out.innerHTML='<p class="notice">'+(sharedLoadState==='failed'?'共有の一覧を読み込めませんでした。<button type="button" class="plain" id="retry-shared">再読み込み</button>':'共有の一覧を確認しています…')+(cachedLocal?'<button type="button" class="plain" id="return-local">端末版へ戻る</button>':'')+'</p>';
@@ -296,6 +296,7 @@ document.addEventListener('click',ev=>{
  if(b.id==='published'){cachedLocal=rows;rows=sanitize(seed);local=false;who=q='';render();}
  if(b.id==='return-local'&&cachedLocal){rows=cachedLocal;cachedLocal=null;local=true;who=q='';render();}
  if(b.dataset.tab){tab=b.dataset.tab;render();document.querySelector('[data-tab="'+tab+'"]').focus({preventScroll:true});}
+ if(b.dataset.gotoTab){tab=b.dataset.gotoTab;render();document.querySelector('[data-tab="'+tab+'"]')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});}
  if(b.hasAttribute('data-add'))openEdit();
  if(b.id==='device-edit'&&$('#device-horse')?.value)openEdit($('#device-horse').value);
  if(b.id==='close')dlg?.close();
