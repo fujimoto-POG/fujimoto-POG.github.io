@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
 
       - name: POG結果を更新
-        run: python scripts/update_results.py
+        run: python update_results.py
 
       - name: 変更確認
         id: changes
