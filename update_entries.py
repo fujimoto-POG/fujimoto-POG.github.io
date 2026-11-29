@@ -59,7 +59,8 @@ def get_pog_horses(seed_js_path):
     return {h['name']: h for h in horses}
 
 def get_race_ids_for_date(date_str):
-    url = f"https://race.netkeiba.com/top/race_list.html?kaisai_date={date_str}"
+    # SP版は静的HTMLにrace_idが含まれる（PC版はJSレンダリング必要で取得不可）
+    url = f"https://race.sp.netkeiba.com/?pid=race_list&kaisai_date={date_str}"
     html = fetch(url)
     if not html:
         return []
@@ -67,47 +68,60 @@ def get_race_ids_for_date(date_str):
     return list(dict.fromkeys(race_ids))
 
 def get_shutuba_entries(race_id):
-    """出馬表から馬名とレース名を取得"""
-    url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
-    html = fetch(url)
-    if not html:
-        return None, []
+    """出馬表から馬名・レース名・レース日付を取得（SP版優先、PC版フォールバック）"""
+    venue_code = race_id[4:6]
+    race_num = int(race_id[10:12])
+    venue = VENUE_MAP.get(venue_code, '')
+    default_race_name = f"{venue}{race_num}R"
 
-    # レース名を複数パターンで取得
+    # SP版を試す（静的HTML）
+    sp_url = f"https://race.sp.netkeiba.com/?pid=race_shutuba&race_id={race_id}"
+    html = fetch(sp_url)
+
+    race_date = None
     race_name = ''
-    for pattern in [
-        r'<h1[^>]*class="[^"]*RaceName[^"]*"[^>]*>(.*?)</h1>',
-        r'<div[^>]*class="[^"]*RaceName[^"]*"[^>]*>(.*?)</div>',
-        r'<title>([^|<]+)',
-    ]:
-        m = re.search(pattern, html, re.DOTALL)
-        if m:
-            name = clean_html(m.group(1))
-            if name and 'netkeiba' not in name.lower() and len(name) > 1:
-                race_name = name
-                break
-
-    if not race_name:
-        venue_code = race_id[4:6]
-        race_num = int(race_id[10:12])
-        venue = VENUE_MAP.get(venue_code, '')
-        race_name = f"{venue}{race_num}R"
-
-    # 馬名を出馬表テーブルから取得（複数パターン）
     horse_names = []
 
-    # パターン1: HorseName クラス内のリンクテキスト
-    for m in re.finditer(r'class="[^"]*HorseName[^"]*"[^>]*>(.*?)</(?:span|td|div)>', html, re.DOTALL):
-        name = clean_html(m.group(1)).strip()
-        if name and len(name) >= 2:
-            horse_names.append(name)
+    if html:
+        # 日付を抽出
+        date_m = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日', html)
+        if date_m:
+            y, m, d = date_m.groups()
+            race_date = f"{y}{int(m):02d}{int(d):02d}"
 
-    # パターン2: horse IDへのリンクテキスト（カタカナのみ）
+        # レース名をタイトルから取得
+        title_m = re.search(r'<title>([^|<]+)', html)
+        if title_m:
+            raw = title_m.group(1).strip()
+            raw = re.sub(r'\s*出馬表\s*', '', raw).strip()
+            if raw and 'netkeiba' not in raw.lower():
+                race_name = raw
+
+        # 馬名: HorseNameクラスのdivから取得
+        for m in re.finditer(r'class="[^"]*Horse_Name[^"]*"[^>]*>(.*?)</div>', html, re.DOTALL):
+            name = clean_html(m.group(1)).strip()
+            if name and len(name) >= 2:
+                horse_names.append(name)
+
+    # SP版で馬名が取れなければPC版を試す
     if not horse_names:
-        for m in re.finditer(r'href="[^"]*(?:/horse/|horse_id=)\d+[^"]*"[^>]*>([ァ-ヺ]{2,})</a>', html):
-            horse_names.append(m.group(1).strip())
+        pc_url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
+        html_pc = fetch(pc_url)
+        if html_pc:
+            if not race_date:
+                date_m = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日', html_pc)
+                if date_m:
+                    y, m, d = date_m.groups()
+                    race_date = f"{y}{int(m):02d}{int(d):02d}"
+            for m in re.finditer(r'class="[^"]*HorseName[^"]*"[^>]*>(.*?)</(?:span|td|div)>', html_pc, re.DOTALL):
+                name = clean_html(m.group(1)).strip()
+                if name and len(name) >= 2:
+                    horse_names.append(name)
+            if not horse_names:
+                for m in re.finditer(r'href="[^"]*(?:/horse/|horse_id=)\d+[^"]*"[^>]*>([ァ-ヺ]{2,})</a>', html_pc):
+                    horse_names.append(m.group(1).strip())
 
-    return race_name, list(dict.fromkeys(horse_names))
+    return race_name or default_race_name, race_date, list(dict.fromkeys(horse_names))
 
 def main():
     base_dir = Path(__file__).parent
@@ -134,20 +148,25 @@ def main():
         print(f"{race_date}: {len(race_ids)}レース", flush=True)
 
         for race_id in race_ids:
-            race_name, horse_names = get_shutuba_entries(race_id)
+            race_name, actual_date, horse_names = get_shutuba_entries(race_id)
             time.sleep(0.3)
+
+            # SP版race_listは複数日分を返すので、日付が一致するもののみ処理
+            if actual_date and actual_date != date_str:
+                continue
 
             for name in horse_names:
                 if name in pog_horses:
+                    formatted_date = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
                     source = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
                     confirmed[name] = {
                         'name': name,
-                        'date': race_date,
+                        'date': formatted_date,
                         'race': race_name or race_id,
                         'status': '確定',
                         'source': source,
                     }
-                    print(f"  確定: {name} → {race_date} {race_name}")
+                    print(f"  確定: {name} → {formatted_date} {race_name}")
 
     if not confirmed:
         print("対象期間に確定出走馬なし")
