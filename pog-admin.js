@@ -57,20 +57,16 @@ function init({nextSeason=false,canCheckNextHorseNames=false,beforeSeason=false,
 function initBacklog(panel,quick,isBusy,lock,syncs,{auto=true,currentBoard=false}={}){
  const section=el('section',null,'pog-update-results'),title=el('h3','競走成績を更新');title.tabIndex=-1;section.append(title,el('p','レース後に、JRAで確定した着順やポイントを更新します。新しい成績は自動で探し、確認してから反映します。'));
  const checkLabel='JRAの競走成績を確認';
- const check=button(checkLabel),retry=button('確認できなかった日を再確認'),apply=button('OK・競走成績を更新'),show=button('成績の内容を見る'),msg=message(),summary=message(),out=el('div'),actions=el('div',null,'pog-admin-actions');
- actions.append(check,retry);section.append(actions,msg,out);panel.append(section);quick.classList.add('pog-update-results');quick.append(summary,apply,show);
- const records=new Map();let running=false,publishing=false,started=false,notice='';
+ const check=button(checkLabel),retry=button('確認できなかった日を再確認'),apply=button('OK・競走成績を更新'),msg=message(),out=el('div'),actions=el('div',null,'pog-admin-actions');
+ actions.append(check,retry);section.append(actions,msg,out,apply);panel.append(section);quick.hidden=true;
+ const records=new Map();let running=false,started=false,notice='';
  const ready=()=>[...records.values()].filter(x=>x.state==='ready'&&x.token),errors=()=>[...records.values()].filter(x=>x.state==='error');
  const sync=()=>{
-  const batch=ready(),locked=running||isBusy(),count=batch.reduce((n,x)=>n+(x.data.proposals?.length||0),0);
+  const batch=ready(),locked=running||isBusy();
   check.disabled=locked||!!batch.length;check.textContent=started?'続きの未反映日を確認':checkLabel;
   retry.hidden=!errors().length;retry.disabled=locked||!!batch.length;apply.hidden=!batch.length;apply.disabled=locked||!batch.length;
-  const showNotice=!!(publishing||(!running&&batch.length)||notice);
-  quick.hidden=!showNotice;show.disabled=publishing;
-  summary.textContent=publishing?'JRA成績を公開しています…':batch.length?`新しいJRA成績が${count}件あります。更新しますか？`:notice;
  };
  syncs.push(sync);
- show.addEventListener('click',()=>{toolsPanel.open=true;panel.open=true;section.scrollIntoView?.({block:'nearest'});title.focus();});
  const render=()=>{
   out.replaceChildren();for(const r of records.values()){
    const box=el('div',null,'pog-admin-coverage'),label=r.state==='done'?'反映済み':r.state==='error'?'未完了・再確認が必要':r.data?resultStatus(r.data):'確認中';
@@ -101,14 +97,14 @@ function initBacklog(panel,quick,isBusy,lock,syncs,{auto=true,currentBoard=false
     render();
    }
    const remaining=days.filter(d=>!records.has(d)).length;
-   msg.textContent=ready().length?'上の「OK・競走成績を更新」で反映します。':errors().length?'確認できなかった日は反映していません。必要なら再確認してください。':remaining?'まだ未確認の日があります。続きの確認へ進めます。':'公開する新しい成績はありません。';
+   msg.textContent=ready().length?'「OK・競走成績を更新」で反映します。':errors().length?'確認できなかった日は反映していません。必要なら再確認してください。':remaining?'まだ未確認の日があります。続きの確認へ進めます。':'公開する新しい成績はありません。';
   }catch(e){msg.textContent=`成績の一覧を確認できませんでした：${e.message} 公開内容は変えていません。`;}
   finally{running=false;sync();}
  }
  check.addEventListener('click',()=>run());retry.addEventListener('click',()=>run(true));
  apply.addEventListener('click',async()=>{
   if(running||isBusy())return;const batch=ready();if(!batch.length)return;
-  publishing=true;lock(true);let count=0,needsRetry=false;
+  lock(true);let count=0,needsRetry=false;
   try{
    for(const r of batch){
     try{const d=await api('/api/pog/apply',{token:r.token});r.state='done';r.detail='確認した成績を反映しました。';count+=d.applied||0;}
@@ -118,7 +114,7 @@ function initBacklog(panel,quick,isBusy,lock,syncs,{auto=true,currentBoard=false
    announce();
    notice=needsRetry?(count?`JRA成績を${count}件公開しました。一部は再確認が必要です。`:'成績の反映を確認できませんでした。内容を見て再確認してください。'):count?`JRA成績を${count}件公開しました。`:'すでに最新の成績が反映されています。';
    msg.textContent=notice;
-  }finally{publishing=false;lock(false);}
+  }finally{lock(false);}
  });
  sync();if(auto)void run();else msg.textContent=currentBoard?'今の対象期間には、確認できる開催結果がまだありません。':'対象の開催前です。開催後にJRA成績を確認できます。';
 }
