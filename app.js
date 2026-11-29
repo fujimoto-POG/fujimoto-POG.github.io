@@ -150,7 +150,12 @@ function resultFreshness(){
  return '<div><strong>成績の更新日時</strong> '+updated+'</div>'+(validDate(stamp.resultsReviewedAt)?'<div><strong>直近開催の確認</strong> '+dateText(stamp.resultsReviewedAt)+'（'+esc(stamp.reviewedRecent)+'）</div>':'')+(latest?'<div><strong>直近の掲載レース</strong> <time datetime="'+esc(latest)+'">'+esc(latest.replaceAll('-','/'))+' 開催</time></div>':'');
 }
 function rosterCards(){
- const items=rows.filter(h=>(!who||who===h.owner)&&(!q||[h.name,h.owner,h.sire,h.dam,nameInfo.get(h.owner+'|'+h.name)?.formerName||''].some(x=>x.normalize('NFKC').toLowerCase().includes(q.trim().normalize('NFKC').toLowerCase()))));
+ let items=rows.filter(h=>(!who||who===h.owner)&&(!q||[h.name,h.owner,h.sire,h.dam,nameInfo.get(h.owner+'|'+h.name)?.formerName||''].some(x=>x.normalize('NFKC').toLowerCase().includes(q.trim().normalize('NFKC').toLowerCase()))));
+ if(pogUser&&!who){
+  const ownerTotals=new Map();
+  participants().forEach(owner=>{const total=rows.filter(h=>h.owner===owner).reduce((s,h)=>s+(h.points??0),0);ownerTotals.set(owner,total);});
+  items=[...items].sort((a,b)=>{const au=a.owner===pogUser?0:1,bu=b.owner===pogUser?0:1;if(au!==bu)return au-bu;if(a.owner===b.owner)return 0;return(ownerTotals.get(b.owner)??0)-(ownerTotals.get(a.owner)??0);});
+ }
  return items.length?items.map(h=>'<article class="card horse-card'+ownerClass(h.owner)+'"><div class="card-top"><div>'+ownerBadge(h.owner)+horseHeading(h)+'</div>'+(h.provisionalName?'<span class="badge">'+(isNextSeason()?'仮馬名':'仮表示')+'</span>':pendingCorrection(h)?'<span class="badge">成績確認中</span>':'<span class="num">'+points(h.points)+'</span>')+'</div>'+
  nameEvidence(h)+historyFor(h)+(h.provisionalName?'<p>ポイント：'+points(h.points)+'</p>':'')+
  (pendingCorrection(h)&&h.points>0?'<p>確認できた分：'+points(h.points)+'</p>':'')+
@@ -558,7 +563,36 @@ async function loadSharedResults(){
 function startSharedLoad(){return window.POG_BOARD_READY=loadSharedResults();}
 window.addEventListener('pog-shared-updated',startSharedLoad);
 window.addEventListener('pog-editor-ready',()=>{loadDevice();render();});
+// --- User login ---
+const POG_LOGIN_KEY='pog_login_v1',POG_LOGIN_PASS='dahama';
+let pogUser=(()=>{try{const d=JSON.parse(localStorage.getItem(POG_LOGIN_KEY)||'null');return ownerPalette.includes(d?.owner)?d.owner:'';}catch{return '';}})();
+function showLogin(){
+ if(pogUser||isArchive())return;
+ const ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:9999;';
+ const inp='display:block;width:100%;box-sizing:border-box;padding:.45rem .6rem;border:1px solid #ccc;border-radius:6px;font-size:1rem;margin-top:.3rem;background:#f8f8f8;';
+ ov.innerHTML='<div style="background:#fff;border-radius:14px;padding:1.75rem 1.5rem;max-width:340px;width:90%;box-sizing:border-box;color:#111;">'
+  +'<h2 style="margin:0 0 .5rem;font-size:1.1rem;font-weight:600;">みんなのPOGにログイン</h2>'
+  +'<p style="margin:0 0 1.25rem;font-size:.85rem;color:#555;">JRA POG登録名とパスワードを入力してください。</p>'
+  +'<form id="pog-lf">'
+  +'<label style="display:block;font-size:.85rem;margin-bottom:.85rem;">登録名<br><input name="owner" autocomplete="username" placeholder="例：ふじえもん" style="'+inp+'"></label>'
+  +'<label style="display:block;font-size:.85rem;margin-bottom:.5rem;">パスワード<br><input name="pass" type="password" autocomplete="current-password" style="'+inp+'"></label>'
+  +'<p id="pog-le" style="color:#c00;font-size:.83rem;margin:.4rem 0 .75rem;min-height:1.1rem;"></p>'
+  +'<button type="submit" style="width:100%;padding:.6rem;background:#1a6e3c;color:#fff;border:none;border-radius:7px;font-size:1rem;cursor:pointer;font-weight:500;">ログイン</button>'
+  +'</form></div>';
+ document.body.appendChild(ov);
+ document.getElementById('pog-lf').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const fd=new FormData(ev.target),owner=fd.get('owner').trim(),pass=fd.get('pass');
+  const err=document.getElementById('pog-le');
+  if(!ownerPalette.includes(owner)){err.textContent='登録名が見つかりません。';return;}
+  if(pass!==POG_LOGIN_PASS){err.textContent='パスワードが違います。';return;}
+  try{localStorage.setItem(POG_LOGIN_KEY,JSON.stringify({owner}));}catch{}
+  pogUser=owner;ov.remove();render();
+ });
+}
 startSharedLoad();
+showLogin();
 if(!isArchive()){
  const redrawOnNewDay=()=>{if(document.visibilityState!=='hidden'&&renderedDay!==today())render();};
  window.addEventListener('pageshow',redrawOnNewDay);
