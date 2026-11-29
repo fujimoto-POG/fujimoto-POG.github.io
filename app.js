@@ -16,6 +16,9 @@ window.POG_SEASON_HELPERS=Object.freeze({id:seasonId,following:followingSeason,l
 const isNextSeason=()=>!!shownSeason&&shownSeason!==previousSeason;
 const seedPointsThrough='2026-11-15';
 const baseStamp=window.POG_UPDATE||{},stamp={}, baseHistories=window.POG_HISTORIES||{}, histories={};
+const UPDATE_SEEN_KEY='pog_seen_v1';
+const getSeenUpdate=()=>{try{return localStorage.getItem(UPDATE_SEEN_KEY)||'';}catch{return '';}};
+const setSeenUpdate=v=>{try{localStorage.setItem(UPDATE_SEEN_KEY,v);}catch{}}
 let sharedFetchRevision=0;
 let sharedLoadState='loading';
 const ownerPalette=['ふじえもん','コージマン','だーはまww','うのやん','武yan','みっつんペーパー','しとだ','カノン3476'];
@@ -145,7 +148,9 @@ function resultFreshness(){
  const published=stamp.resultPublishedAt;
  const precise=validStamp(published);
  const toJst=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
- const updated=precise?'<time datetime="'+esc(published)+'">'+esc(toJst.format(new Date(published)))+'（日本時間）</time>':validDate(stamp.checkedAt)?'<time datetime="'+esc(stamp.checkedAt)+'">'+esc(stamp.checkedAt.replaceAll('-','/'))+'</time>':'未確認';
+ const updatedAt=precise?'<time datetime="'+esc(published)+'">'+esc(toJst.format(new Date(published)))+'（日本時間）</time>':validDate(stamp.checkedAt)?'<time datetime="'+esc(stamp.checkedAt)+'">'+esc(stamp.checkedAt.replaceAll('-','/'))+'</time>':'未確認';
+ const seenBadge=stamp.coveredThrough&&getSeenUpdate()===(stamp.resultPublishedAt||stamp.coveredThrough)?' <span class="badge entry-confirmed">更新済み</span>':'';
+ const updated=updatedAt+seenBadge;
  const latest=[...new Set(sharedRoster.map(h=>h.name))].flatMap(horseHistory).reduce((max,r)=>max<r.date?r.date:max,'');
  return '<div><strong>成績の更新日時</strong> '+updated+'</div>'+(validDate(stamp.resultsReviewedAt)?'<div><strong>直近開催の確認</strong> '+dateText(stamp.resultsReviewedAt)+'（'+esc(stamp.reviewedRecent)+'）</div>':'')+(latest?'<div><strong>直近の掲載レース</strong> <time datetime="'+esc(latest)+'">'+esc(latest.replaceAll('-','/'))+' 開催</time></div>':'');
 }
@@ -553,6 +558,8 @@ async function loadSharedResults(){
   if(!local){rows=sanitize(seed);if(who&&!participants().includes(who))who='';render();}
   else if(rename.size){rows=sanitize(migrateNames(rows));render();}
   else render();
+  const _uk=stamp.resultPublishedAt||stamp.coveredThrough||'';
+  if(_uk&&!isArchive()&&getSeenUpdate()!==_uk){setSeenUpdate(_uk);setTimeout(showUpdateAnimation,500);}
   return true;
  }catch{
   if(revision===sharedFetchRevision&&sharedLoadState!=='ready'){sharedLoadState='failed';render();}
@@ -590,6 +597,74 @@ function showLogin(){
   try{localStorage.setItem(POG_LOGIN_KEY,JSON.stringify({owner}));}catch{}
   pogUser=owner;ov.remove();render();
  });
+}
+function showUpdateAnimation(){
+ const W=innerWidth,H=innerHeight;
+ const cv=document.createElement('canvas');
+ cv.width=Math.round(W*devicePixelRatio);cv.height=Math.round(H*devicePixelRatio);
+ cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:9998;cursor:pointer;';
+ document.body.appendChild(cv);
+ const ctx=cv.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);
+ const DOT=Math.max(2,Math.min(5,Math.floor(Math.min(W,H)/90)));
+ const COLS=['','#8B5B2F','#3B1A00','#FFF8E0'];
+ // Horse pixel art: 12w x 10h, 2 frames of gallop (facing left)
+ const HORSE=[
+  ['002200000000','011222000000','012111200000','022111112000','211111111200','111111111100','011111111000','002002002002','002002002002','022002202002'],
+  ['002200000000','011222000000','012111200000','022111112000','211111111200','111111111100','011111111000','000002220000','000002220000','000022202200'],
+ ];
+ function drawHorse(x,y,f,sz){
+  HORSE[f&1].forEach((row,ry)=>{
+   [...row].forEach((c,rx)=>{
+    if(c==='0')return;
+    ctx.fillStyle=COLS[+c];
+    ctx.fillRect(x+rx*sz,y+ry*sz,sz,sz);
+   });
+  });
+ }
+ function rrect(x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+ }
+ const GY=H*0.65;
+ const herd=Array.from({length:6},(_,i)=>({
+  x:W+80+i*210,y:GY-(9*DOT)+Math.round((i%3-1)*DOT*2),
+  v:2.5+(i%4)*0.8,f:i%2,t:0,d:DOT+(i%3>1?1:0),
+ }));
+ let alive=true,ma=0;
+ function tick(){
+  if(!alive)return;
+  ctx.fillStyle='#162C20';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,0.35)';
+  for(let i=0;i<40;i++)ctx.fillRect((i*137)%W,(i*83)%(GY*.9),1,1);
+  ctx.fillStyle='#1E4A2A';ctx.fillRect(0,GY,W,H-GY);
+  ctx.fillStyle='#2A6A3A';
+  for(let gx=0;gx<W;gx+=28)ctx.fillRect(gx,GY,18,2);
+  herd.forEach(h=>{
+   h.x-=h.v;h.t++;
+   if(h.t%8===0)h.f^=1;
+   drawHorse(Math.round(h.x),Math.round(h.y),h.f,h.d);
+  });
+  if(herd[0].x<W*0.6)ma=Math.min(1,ma+0.03);
+  if(ma>0){
+   const cx=W/2,cy=H/2,bw=Math.min(500,W-32),bh=130;
+   ctx.save();ctx.globalAlpha=ma;
+   ctx.fillStyle='rgba(5,20,10,0.72)';rrect(cx-bw/2,cy-bh/2,bw,bh,14);ctx.fill();
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillStyle='#FFFDF0';ctx.font=`bold ${Math.min(30,W/12)}px sans-serif`;
+   ctx.fillText('🏇 データ確定！',cx,cy-18);
+   ctx.fillStyle='#80EEA0';ctx.font=`${Math.min(17,W/20)}px sans-serif`;
+   ctx.fillText(stamp.coveredThrough?(stamp.coveredThrough.replaceAll('-','/')+' の成績を更新しました'):'成績を更新しました',cx,cy+14);
+   ctx.fillStyle='rgba(255,255,255,0.45)';ctx.font=`${Math.min(13,W/28)}px sans-serif`;
+   ctx.fillText('タップして閉じる',cx,cy+46);
+   ctx.restore();
+  }
+  if(herd.every(h=>h.x<-200)){alive=false;cv.remove();}
+  else requestAnimationFrame(tick);
+ }
+ cv.addEventListener('click',()=>{alive=false;cv.remove();});
+ requestAnimationFrame(tick);
 }
 startSharedLoad();
 showLogin();
