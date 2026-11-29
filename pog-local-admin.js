@@ -10,6 +10,9 @@ const GITHUB_OWNER = 'fujimoto-pog';
 const GITHUB_REPO = 'fujimoto-POG.github.io';
 const GITHUB_WORKFLOW = 'update-results.yml';
 
+// 近況・出走予定プレビューの一時データ
+let newsPreviewData = null;
+
 async function sha256(message) {
   const msgBuffer = new TextEncoder().encode(message);
   const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
@@ -17,41 +20,289 @@ async function sha256(message) {
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-const isAuthenticated = () => sessionStorage.getItem('pog-admin-auth') === 'true';
+// localStorageで認証状態を管理（ブラウザを閉じても維持）
+const isAuthenticated = () => {
+  try { return localStorage.getItem('pog-admin-auth') === 'true'; } catch { return false; }
+};
 
+// JSON応答ヘルパー
+function makeJson(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { 'Content-Type': 'application/json' }
+  });
+}
+
+// GitHub APIでファイルを取得（base64デコード付き）
+async function githubGetFile(pat, path) {
+  const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`;
+  const resp = await originalFetch(url, {
+    headers: {
+      'Authorization': `Bearer ${pat}`,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    }
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new Error(err.message || `HTTP ${resp.status}`);
+  }
+  const data = await resp.json();
+  // UTF-8 base64デコード
+  const bytes = Uint8Array.from(atob(data.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+  const text = new TextDecoder('utf-8').decode(bytes);
+  return { sha: data.sha, text, json: JSON.parse(text) };
+}
+
+// GitHub APIでファイルをコミット（UTF-8 base64エンコード）
+async function githubPutFile(pat, path, content, sha, message) {
+  const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`;
+  const bytes = new TextEncoder().encode(content);
+  let binary = '';
+  bytes.forEach(b => binary += String.fromCharCode(b));
+  const encoded = btoa(binary);
+
+  const resp = await originalFetch(url, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${pat}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+    body: JSON.stringify({ message, content: encoded, sha })
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new Error(err.message || `HTTP ${resp.status}`);
+  }
+  return true;
+}
+
+// 保存済みPATを取得
+function getSavedPat() {
+  try { return localStorage.getItem('pog-github-pat') || ''; } catch { return ''; }
+}
+
+// fetchをオーバーライドしてAPIコールをローカルで処理
 const originalFetch = window.fetch.bind(window);
 window.fetch = async function(url, options) {
   const urlStr = typeof url === 'string' ? url : url.toString();
 
+  // 認証状態の確認
   if (urlStr.includes('/api/pog/status')) {
     if (isAuthenticated()) {
-      return new Response(JSON.stringify({
+      return makeJson({
         canUpdate: true,
         signedIn: true,
         currentBoard: true,
         canManageParticipants: false,
         canCheckNextHorseNames: false
-      }), {status: 200, headers: {'Content-Type': 'application/json'}});
+      });
     } else {
-      return new Response(JSON.stringify({signedIn: false}),
-        {status: 200, headers: {'Content-Type': 'application/json'}});
+      return makeJson({ signedIn: false });
     }
   }
 
+  // JRAの競走成績バックログ → GitHub Actionsで自動更新
   if (urlStr.includes('/api/pog/backlog') && !urlStr.includes('preview') && !urlStr.includes('apply')) {
-    return new Response(JSON.stringify({days: []}),
-      {status: 200, headers: {'Content-Type': 'application/json'}});
+    return makeJson({ days: [] });
   }
 
+  // 近況・出走予定のプレビュー（ChatGPT貼り付け）
+  if (urlStr.includes('/api/pog/news/preview')) {
+    const reqBody = (() => { try { return options?.body ? JSON.parse(options.body) : {}; } catch { return {}; } })();
+    const text = (reqBody.text || '').trim();
+
+    if (!text) {
+      return makeJson({ errors: ['調査結果を貼り付けてください'], items: [], allowApply: false });
+    }
+
+    // ChatGPTのコードブロック ```json ... ``` からJSONを取り出す
+    let jsonText = text;
+    const blockMatch = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+    if (blockMatch) jsonText = blockMatch[1].trim();
+
+    let parsed;
+    try { parsed = JSON.parse(jsonText); }
+    catch {
+      return makeJson({
+        errors: ['JSONの形式が正しくありません。ChatGPTの回答にあるコードブロックの「コピー」ボタンを使って貼り付けてください。'],
+        items: [], allowApply: false
+      });
+    }
+
+    const rawUpcoming = Array.isArray(parsed.upcoming) ? parsed.upcoming : [];
+    const rawUpdates = Array.isArray(parsed.updates) ? parsed.updates : [];
+
+    // 指名馬一覧で馬名を検証
+    const roster = window.POG_SHARED_ROSTER || [];
+    const knownNames = new Set(roster.filter(h => h.name && !h.provisionalName).map(h => h.name));
+    const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+    const validKinds = new Set(['injury', 'rest', 'retired', 'deregistered', 'returned']);
+
+    const items = [];
+    const errors = [];
+    const validUpcoming = [];
+    const validUpdates = [];
+
+    for (const item of rawUpcoming) {
+      if (!item.name) { errors.push('出走予定に馬名がありません'); continue; }
+      if (knownNames.size > 0 && !knownNames.has(item.name)) { errors.push(`「${item.name}」は指名馬一覧にない馬名です`); continue; }
+      if (!item.date || !dateRe.test(item.date)) { errors.push(`${item.name}：日付の形式が正しくありません（YYYY-MM-DD形式で指定）`); continue; }
+      validUpcoming.push(item);
+      items.push({ name: item.name, date: item.date, race: item.race || '', status: '予定', source: item.source || '' });
+    }
+
+    for (const item of rawUpdates) {
+      if (!item.name) { errors.push('近況に馬名がありません'); continue; }
+      if (knownNames.size > 0 && !knownNames.has(item.name)) { errors.push(`「${item.name}」は指名馬一覧にない馬名です`); continue; }
+      if (!validKinds.has(item.kind)) { errors.push(`${item.name}：近況区分「${item.kind}」は無効です（injury / rest / retired / deregistered / returned のいずれか）`); continue; }
+      if (!item.date || !dateRe.test(item.date)) { errors.push(`${item.name}：日付の形式が正しくありません`); continue; }
+      validUpdates.push(item);
+      items.push({ name: item.name, kind: item.kind, date: item.date, detail: item.detail || '', sourceLabel: item.sourceLabel || '', source: item.source || '' });
+    }
+
+    const hasItems = (validUpcoming.length + validUpdates.length) > 0;
+    const token = hasItems ? Date.now().toString(36) : null;
+    if (token) newsPreviewData = { token, upcoming: validUpcoming, updates: validUpdates };
+
+    return makeJson({
+      token,
+      allowApply: !!token && errors.length === 0,
+      items,
+      errors,
+      detail: items.length === 0 ? '公開する新しい変更はありません。' : ''
+    });
+  }
+
+  // 近況・出走予定の公開
+  if (urlStr.includes('/api/pog/news/apply')) {
+    const reqBody = (() => { try { return options?.body ? JSON.parse(options.body) : {}; } catch { return {}; } })();
+
+    if (!newsPreviewData || newsPreviewData.token !== reqBody.token) {
+      return makeJson({ error: 'セッションが切れました。もう一度「確認」を押してください。' }, 400);
+    }
+
+    const { upcoming, updates } = newsPreviewData;
+    newsPreviewData = null;
+
+    const pat = getSavedPat();
+
+    if (pat) {
+      // GitHub APIでpog-data.jsonを更新
+      try {
+        const file = await githubGetFile(pat, 'pog-data.json');
+        const data = file.json;
+
+        // upcomingをマージ（予定のみ更新・確定は上書きしない）
+        const existUp = Array.isArray(data.upcoming) ? [...data.upcoming] : [];
+        for (const item of upcoming) {
+          const idx = existUp.findIndex(e => e.name === item.name && e.status === '予定');
+          const entry = { name: item.name, date: item.date, race: item.race || '', status: '予定', source: item.source || '' };
+          if (idx >= 0) existUp[idx] = entry;
+          else existUp.push(entry);
+        }
+        existUp.sort((a, b) => a.date.localeCompare(b.date));
+
+        // updatesをマージ
+        const existUpdates = Array.isArray(data.updates) ? [...data.updates] : [];
+        for (const item of updates) {
+          const idx = existUpdates.findIndex(e => e.name === item.name);
+          const entry = { name: item.name, kind: item.kind, date: item.date, detail: item.detail || '', source: item.source || '', sourceLabel: item.sourceLabel || '' };
+          if (idx >= 0) existUpdates[idx] = entry;
+          else existUpdates.push(entry);
+        }
+
+        data.upcoming = existUp;
+        data.updates = existUpdates;
+
+        const today = new Date().toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
+        await githubPutFile(pat, 'pog-data.json', JSON.stringify(data), file.sha, `🏇 近況・出走予定を更新 (${today})`);
+
+        const applied = upcoming.length + updates.length;
+        setTimeout(() => {
+          if (confirm(`${applied}件を公開しました！ページを再読み込みして最新の情報を表示しますか？`)) {
+            window.location.reload();
+          }
+        }, 500);
+
+        return makeJson({ applied });
+
+      } catch (e) {
+        const msg = e.message || '';
+        let detail = '';
+        if (msg.includes('Bad credentials') || msg.includes('401')) {
+          detail = 'PATが無効か期限切れです。管理パネルのPAT欄に新しいPATを入力してください。';
+        } else if (msg.includes('Resource not accessible') || msg.includes('403')) {
+          detail = 'PATに「repo」または「Contents: 書き込み」の権限が必要です。GitHubのPAT設定を確認してください。';
+        } else {
+          detail = `GitHub APIエラー: ${msg}`;
+        }
+        console.warn('GitHub API commit failed:', e.message, '→ ダウンロードにフォールバック');
+        return await newsApplyDownload(upcoming, updates, detail);
+      }
+    }
+
+    // PAT未設定 → ファイルダウンロード
+    return await newsApplyDownload(upcoming, updates, 'PATが未設定のため、更新済みファイルをダウンロードします。GitHubリポジトリのルートにある pog-data.json を置き換えてください。');
+  }
+
+  // その他の管理APIは未対応（GitHub Actionsで自動実行）
   if (urlStr.includes('/api/pog/') && !urlStr.includes('pog-data.json')) {
-    return new Response(JSON.stringify({
+    return makeJson({
       error: 'この操作はGitHub Actionsで自動実行されます。'
-    }), {status: 503, headers: {'Content-Type': 'application/json'}});
+    }, 503);
   }
 
   return originalFetch(url, options);
 };
 
+// 更新済みpog-data.jsonをダウンロードするフォールバック
+async function newsApplyDownload(upcoming, updates, notice) {
+  try {
+    const r = await originalFetch('./pog-data.json', { cache: 'no-store' });
+    const data = await r.json();
+
+    const existUp = Array.isArray(data.upcoming) ? [...data.upcoming] : [];
+    for (const item of upcoming) {
+      const idx = existUp.findIndex(e => e.name === item.name && e.status === '予定');
+      const entry = { name: item.name, date: item.date, race: item.race || '', status: '予定', source: item.source || '' };
+      if (idx >= 0) existUp[idx] = entry; else existUp.push(entry);
+    }
+    existUp.sort((a, b) => a.date.localeCompare(b.date));
+
+    const existUpdates = Array.isArray(data.updates) ? [...data.updates] : [];
+    for (const item of updates) {
+      const idx = existUpdates.findIndex(e => e.name === item.name);
+      const entry = { name: item.name, kind: item.kind, date: item.date, detail: item.detail || '', source: item.source || '', sourceLabel: item.sourceLabel || '' };
+      if (idx >= 0) existUpdates[idx] = entry; else existUpdates.push(entry);
+    }
+
+    data.upcoming = existUp;
+    data.updates = existUpdates;
+
+    const content = JSON.stringify(data);
+    setTimeout(() => {
+      const blob = new Blob([content], { type: 'application/json' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = 'pog-data.json';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(blobUrl); }, 1000);
+    }, 0);
+
+    const applied = upcoming.length + updates.length;
+    return makeJson({ applied, detail: notice || 'pog-data.jsonをダウンロードしました。' });
+  } catch (e) {
+    return makeJson({ error: '公開できませんでした: ' + e.message }, 500);
+  }
+}
+
+// GitHub Actions手動トリガー
 async function triggerGitHubActions(token) {
   const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/${GITHUB_WORKFLOW}/dispatches`;
   const resp = await originalFetch(url, {
@@ -62,15 +313,26 @@ async function triggerGitHubActions(token) {
       'Content-Type': 'application/json',
       'X-GitHub-Api-Version': '2022-11-28',
     },
-    body: JSON.stringify({ref: 'main'}),
+    body: JSON.stringify({ ref: 'main' }),
   });
   if (!resp.ok) {
     const body = await resp.json().catch(() => ({}));
-    throw new Error(body.message || `HTTP ${resp.status}`);
+    const msg = body.message || `HTTP ${resp.status}`;
+    if (msg.includes('Bad credentials') || resp.status === 401) {
+      throw new Error('PATが無効か期限切れです。GitHubで新しいPATを作成してください。');
+    }
+    if (msg.includes('Resource not accessible') || resp.status === 403) {
+      throw new Error('PATに「workflow」の権限が不足しています。GitHubのPAT設定でworkflowスコープを追加してください。');
+    }
+    if (resp.status === 404) {
+      throw new Error('ワークフローが見つかりません。GitHub Actionsのタブで「POG結果自動更新」が表示されているか確認してください。');
+    }
+    throw new Error(msg);
   }
   return true;
 }
 
+// GitHub Actions実行状況を取得
 async function getWorkflowRuns(token) {
   const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/${GITHUB_WORKFLOW}/runs?per_page=1`;
   const headers = {
@@ -78,12 +340,13 @@ async function getWorkflowRuns(token) {
     'X-GitHub-Api-Version': '2022-11-28',
   };
   if (token) headers['Authorization'] = `Bearer ${token}`;
-  const resp = await originalFetch(url, {headers});
+  const resp = await originalFetch(url, { headers });
   if (!resp.ok) return null;
   const data = await resp.json();
   return data.workflow_runs?.[0] || null;
 }
 
+// GitHub Actions管理パネルを挿入
 function setupGitHubActionsPanel() {
   const container = document.getElementById('organizer-update');
   if (!container) return;
@@ -104,8 +367,10 @@ function setupGitHubActionsPanel() {
         <summary style="cursor:pointer; font-size:0.9em; color:#0066cc;">手動で今すぐ更新する</summary>
         <div style="margin-top:0.75em;">
           <p style="font-size:0.85em; color:#666; margin:0 0 0.5em;">
-            GitHubのPersonal Access Token (PAT) を入力すると、今すぐ更新を実行できます。<br>
-            PATはブラウザのみに保存され、外部には送信しません。
+            GitHubのPersonal Access Token（PAT）を入力すると今すぐ実行できます。<br>
+            PATは <strong>workflow</strong> スコープ（または Fine-grained で Actions: write）が必要です。<br>
+            近況・出走予定の公開にも使う場合は <strong>repo</strong>（または Contents: write）も必要です。<br>
+            <a href="https://github.com/settings/tokens" target="_blank" rel="noopener" style="color:#0066cc;">GitHubのトークン設定 →</a>
           </p>
           <label style="display:block; margin-bottom:0.5em; font-size:0.9em;">
             GitHub PAT
@@ -117,7 +382,7 @@ function setupGitHubActionsPanel() {
             style="padding:0.4em 1em; cursor:pointer; font-size:0.9em;">
             今すぐ更新を実行
           </button>
-          <span id="pog-ga-trigger-msg" style="margin-left:0.75em; font-size:0.85em;"></span>
+          <span id="pog-ga-trigger-msg" style="margin-left:0.75em; font-size:0.85em; display:inline-block; margin-top:0.4em;"></span>
         </div>
       </details>
     </div>
@@ -130,9 +395,7 @@ function setupGitHubActionsPanel() {
 
   container.insertBefore(panel, container.firstChild);
 
-  const savedToken = (() => {
-    try { return localStorage.getItem('pog-github-pat') || ''; } catch { return ''; }
-  })();
+  const savedToken = getSavedPat();
   const tokenInput = panel.querySelector('#pog-ga-token-input');
   if (savedToken) tokenInput.value = savedToken;
 
@@ -141,14 +404,14 @@ function setupGitHubActionsPanel() {
     const token = tokenInput.value.trim() || savedToken;
     const run = await getWorkflowRuns(token || null);
     if (run) {
-      const updatedAt = new Date(run.updated_at).toLocaleString('ja-JP', {timeZone: 'Asia/Tokyo'});
+      const updatedAt = new Date(run.updated_at).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
       const statusLabel = run.status === 'completed'
         ? (run.conclusion === 'success' ? '✅ 成功' : `❌ ${run.conclusion}`)
         : `⏳ ${run.status}`;
       statusEl.textContent = `最終実行: ${updatedAt} — ${statusLabel}`;
     } else {
       try {
-        const r = await originalFetch('./pog-data.json', {cache: 'no-store'});
+        const r = await originalFetch('./pog-data.json', { cache: 'no-store' });
         const d = await r.json();
         if (d.checkedAt) statusEl.textContent = `最終更新: ${d.checkedAt}`;
       } catch { statusEl.textContent = ''; }
@@ -183,6 +446,7 @@ function setupGitHubActionsPanel() {
   });
 }
 
+// ログインフォームのセットアップ
 function setupLoginForm() {
   const signinEl = document.getElementById('organizer-signin');
   if (!signinEl) return;
@@ -226,7 +490,8 @@ function setupLoginForm() {
     const hash = await sha256(password);
 
     if (hash === ADMIN_PASSWORD_HASH) {
-      sessionStorage.setItem('pog-admin-auth', 'true');
+      // localStorageに保存してリロード（次回以降パスワード不要）
+      try { localStorage.setItem('pog-admin-auth', 'true'); } catch {}
       window.location.reload();
     } else {
       errorMsg.style.display = 'block';
@@ -234,6 +499,7 @@ function setupLoginForm() {
   });
 }
 
+// 認証済みの場合は管理パネルを表示 & GitHub Actionsパネルを挿入
 if (isAuthenticated()) {
   const toolsPanel = document.getElementById('admin-tools');
   if (toolsPanel) toolsPanel.hidden = false;
