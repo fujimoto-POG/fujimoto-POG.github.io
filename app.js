@@ -605,57 +605,67 @@ function showUpdateAnimation(){
  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:9998;cursor:pointer;';
  document.body.appendChild(cv);
  const ctx=cv.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);
- // NES ダービースタリオン風 馬ドット絵: 12w x 10h, 2フレーム
+ ctx.imageSmoothingEnabled=false;
+ // NES ダービースタリオン風 馬ドット絵: 12w × 10h, 2フレーム
  // 0=透明, 1=栗毛(#C86428), 2=ダーク(#2A0A00), 3=白(#FFF8E0)
  const COLS=['','#C86428','#2A0A00','#FFF8E0'];
  const HORSE=[
   ['002200000000','021122000000','213112000000','021111220000','011111112000','211111111000','011111112000','020200000020','020200000020','022000000022'],
   ['002200000000','021122000000','213112000000','021111220000','011111112000','211111111000','011111112000','000022200000','000022200000','000022200000'],
  ];
- function drawHorse(x,y,f,sz){
-  HORSE[f&1].forEach((row,ry)=>{[...row].forEach((c,rx)=>{if(c==='0')return;ctx.fillStyle=COLS[+c];ctx.fillRect(x+rx*sz,y+ry*sz,sz,sz);});});
- }
- // 24頭を画面全体の高さに均等配置
- const N=24;
- const herd=Array.from({length:N},(_,i)=>{
-  const d=2+(i%2);
-  return {x:W+60+(i%8)*Math.max(W/6,80),y:Math.round(((i+0.5)/N)*(H-d*10)),v:1.5+(i%7)*0.25,f:i%2,t:i*3,d};
+ // 馬スプライトをオフスクリーンcanvasに事前描画（高速drawImage用）
+ const DOT=3,HW=12*DOT,HH=10*DOT,HALF_H=Math.round(HH/2),GAP=4,PERIOD=HW+GAP;
+ const hSpr=HORSE.map(rows=>{
+  const hc=document.createElement('canvas');hc.width=HW;hc.height=HH;
+  const hctx=hc.getContext('2d');
+  rows.forEach((row,ry)=>[...row].forEach((c,rx)=>{if(c==='0')return;hctx.fillStyle=COLS[+c];hctx.fillRect(rx*DOT,ry*DOT,DOT,DOT);}));
+  return hc;
  });
- // キラキラパーティクル（金色）
- const sparks=Array.from({length:25},(_,i)=>({x:Math.random()*W,y:Math.random()*H,life:Math.random()*50,ml:35+Math.floor(Math.random()*30)}));
+ // 画面全体を半馬身ずつずらした行で埋め尽くす（ダービースタリオンNES方式）
+ // 偶数行: xオフセット0、奇数行: xオフセットPERIOD/2 でレンガ積み配置
+ const N_ROWS=Math.ceil(H/HALF_H)+2;
+ // 速度: 1秒で画面半分（W/2000 px/ms）
+ const SPD=W/2000;
+ const dateStr=(stamp.coveredThrough||'').replaceAll('-','/');
  const start=Date.now();
- const msgSpd=Math.max(2.5,Math.min(7,W/110));
- let msgX=null,alive=true;
+ let phase=0,msgPhase=null,msgWidth=0,alive=true,lastT=start,aniF=0,lastFlip=start;
  function tick(){
   if(!alive)return;
-  const elapsed=Date.now()-start;
-  // 残像効果
-  ctx.fillStyle='rgba(8,20,10,0.88)';ctx.fillRect(0,0,W,H);
-  sparks.forEach(s=>{
-   s.life++;if(s.life>s.ml){s.life=0;s.x=W+Math.random()*80;s.y=Math.random()*H;}
-   else s.x-=1.5;
-   const a=Math.sin(s.life/s.ml*Math.PI)*0.6;
-   ctx.fillStyle=`rgba(255,220,120,${a.toFixed(2)})`;ctx.fillRect(Math.round(s.x),Math.round(s.y),2,2);
-  });
-  herd.forEach(h=>{h.x-=h.v;h.t++;if(h.t%8===0)h.f^=1;drawHorse(Math.round(h.x),Math.round(h.y),h.f,h.d);});
-  // 3秒後にメッセージが右から左へ流れる
-  if(elapsed>=3000&&msgX===null)msgX=W+60;
-  if(msgX!==null){
-   msgX-=msgSpd;
-   const fz=Math.min(H*0.1,W*0.09,46);
-   ctx.save();
+  const now=Date.now(),elapsed=now-start,dt=Math.min(50,now-lastT);
+  lastT=now;
+  phase+=SPD*dt;
+  if(now-lastFlip>150){lastFlip=now;aniF^=1;}
+  ctx.fillStyle='#0A1A0D';ctx.fillRect(0,0,W,H);
+  // 全行を一斉に描画（無限繰り返しパターン、modulo演算で継ぎ目なし）
+  for(let r=0;r<N_ROWS;r++){
+   const y=(r-1)*HALF_H,f=(r%2===0)?aniF:(aniF^1);
+   const xOff=r%2===0?0:PERIOD/2;
+   const x0=W+xOff-phase;
+   const kMin=Math.ceil((-HW-x0)/PERIOD),kMax=Math.floor((W+HW-x0)/PERIOD);
+   for(let k=kMin;k<=kMax;k++)ctx.drawImage(hSpr[f],Math.round(x0+k*PERIOD),y);
+  }
+  // 4秒後にメッセージが馬群と同じ速度で右から左に流れる
+  if(elapsed>=4000&&msgPhase===null)msgPhase=0;
+  if(msgPhase!==null){
+   msgPhase+=SPD*dt;
+   const msgX=W+60-msgPhase,fz=Math.min(H*0.1,W*0.09,46);
+   if(!msgWidth){
+    ctx.font=`bold ${fz}px sans-serif`;
+    msgWidth=Math.max(ctx.measureText('🏇 データ確定！').width,ctx.measureText(dateStr+' の成績を更新しました').width)+120;
+   }
+   // テキスト背景バンド（半透明ダーク）
+   ctx.fillStyle='rgba(0,0,0,0.60)';ctx.fillRect(0,H/2-fz*1.6,W,fz*3.2);
    ctx.textBaseline='middle';ctx.textAlign='left';
-   ctx.shadowColor='#88FF44';ctx.shadowBlur=18;
+   ctx.shadowColor='#88FF44';ctx.shadowBlur=16;
    ctx.fillStyle='#FFFDE0';ctx.font=`bold ${fz}px sans-serif`;
    ctx.fillText('🏇 データ確定！',msgX,H/2-fz*0.65);
-   ctx.fillStyle='#80FFAA';ctx.shadowBlur=10;ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
-   ctx.fillText((stamp.coveredThrough||'').replaceAll('-','/')+' の成績を更新しました',msgX,H/2+fz*0.5);
+   ctx.fillStyle='#80FFAA';ctx.shadowBlur=8;ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
+   ctx.fillText(dateStr+' の成績を更新しました',msgX,H/2+fz*0.5);
    ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font=`${Math.round(fz*0.35)}px sans-serif`;
    ctx.fillText('タップして閉じる',msgX,H/2+fz*1.35);
-   ctx.restore();
+   if(msgPhase>W+msgWidth){alive=false;cv.remove();return;}
   }
-  if((msgX!==null&&msgX<-(W+100))||(herd.every(h=>h.x<-250)&&elapsed>9000)){alive=false;cv.remove();}
-  else requestAnimationFrame(tick);
+  requestAnimationFrame(tick);
  }
  cv.addEventListener('click',()=>{alive=false;cv.remove();});
  requestAnimationFrame(tick);
