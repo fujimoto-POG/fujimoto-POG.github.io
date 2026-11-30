@@ -708,6 +708,145 @@ window.POG_INIT_HORSE_NAME_LIST = function(container) {
     ].join('\n');
   }
 
+  function buildBatchPrompt(horses) {
+    const lines = ['以下の馬の正式馬名をまとめて調べてください。', ''];
+    horses.forEach((h, i) => {
+      const year = yearFromName(h.name);
+      lines.push(`[${i + 1}] 母「${h.dam || h.name}」（${year}年生まれ${h.sire ? '、父' + h.sire : ''}）`);
+    });
+    lines.push('', '各馬について以下の形式で答えてください（番号は上のリストと対応）：', '');
+    horses.forEach((_, i) => {
+      lines.push(`[${i + 1}]`, '馬名：（カタカナ、または「未命名」）', 'URL：https://db.netkeiba.com/horse/2024XXXXXX/（不明な場合は省略）', '');
+    });
+    lines.push(
+      '・出典で母名と生年が確認できた個別馬ページのURLのみ記載してください',
+      '・検索結果や血統一覧ではなく、個別馬のページです',
+      '・まだ未命名・未登録の場合は馬名欄に「未命名」とだけ記入し、URLは省略してください',
+      '・推測はしないでください'
+    );
+    return lines.join('\n');
+  }
+
+  function parseBatchResponse(text, horses) {
+    const results = horses.map(() => ({ name: '', url: '' }));
+    const sections = text.split(/\[(\d+)\]/);
+    for (let i = 1; i < sections.length; i += 2) {
+      const idx = parseInt(sections[i]) - 1;
+      if (idx < 0 || idx >= horses.length) continue;
+      const body = sections[i + 1] || '';
+      const nm = body.match(/馬名[：:]\s*([^\n]{1,20})/u);
+      if (nm) {
+        const v = nm[1].trim().replace(/（.*）$/, '');
+        if (v && v !== '未命名' && !/^[（(]/.test(v)) results[idx].name = v;
+      }
+      const um = body.match(/https?:\/\/db\.netkeiba\.com\/horse\/\d{10}\/?/i);
+      if (um) results[idx].url = um[0].replace(/\/?$/, '/');
+    }
+    return results;
+  }
+
+  function buildBatchSection(horses) {
+    const batchPrompt = buildBatchPrompt(horses);
+    const sec = mk('section', null, 'pog-admin-coverage');
+    sec.append(mk('h3', '全頭まとめて調査する'));
+    sec.append(mk('p', '全頭分の調査文をコピーしてChatGPTに貼り付け、回答を一括で登録できます。'));
+
+    const promptTa = mk('textarea'); promptTa.value = batchPrompt; promptTa.readOnly = true;
+    promptTa.rows = Math.min(horses.length * 4 + 10, 22);
+    promptTa.setAttribute('aria-label', 'ChatGPT全頭調査文');
+    const copyAllBtn = btn('全頭分の調査文をコピー');
+    const chatLink = mk('a', 'ChatGPTを開く', 'pog-admin-link');
+    chatLink.href = 'https://chatgpt.com/'; chatLink.target = '_blank'; chatLink.rel = 'noopener noreferrer';
+    const actRow = mk('div', null, 'pog-admin-actions'); actRow.append(copyAllBtn, chatLink);
+    sec.append(mk('p', '▼ 全頭分のChatGPT調査文'), promptTa, actRow);
+
+    const respLabel = mk('label', 'ChatGPTの回答をまとめて貼り付け');
+    const respTa = mk('textarea'); respTa.rows = 8;
+    respTa.placeholder = 'ChatGPTの回答全体を貼り付けてください。[1] [2] の番号付きの回答を自動で振り分けます。';
+    respTa.setAttribute('autocapitalize', 'off'); respTa.spellcheck = false;
+    respLabel.append(respTa);
+    sec.append(respLabel);
+
+    const parseBtn = btn('回答を確認する');
+    const batchStatus = mk('p', '', 'pog-admin-message');
+    batchStatus.setAttribute('role', 'status'); batchStatus.setAttribute('aria-live', 'polite');
+    sec.append(parseBtn, batchStatus);
+
+    const confirmArea = mk('div'); confirmArea.hidden = true;
+    confirmArea.append(mk('p', '▼ 馬名とURLを確認・修正してください（空欄の馬はスキップ）'));
+    const inputRows = horses.map((h, i) => {
+      const row = mk('div', null, 'pog-admin-coverage');
+      row.append(mk('p', `[${i + 1}] ${h.name}（指名者：${h.owner}）`));
+      const nameLabel = mk('label', '正式馬名（カタカナ）');
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text'; nameInput.maxLength = 18; nameInput.placeholder = 'カタカナ、空欄でスキップ';
+      nameInput.setAttribute('autocapitalize', 'off'); nameLabel.append(nameInput);
+      const urlLabel = mk('label', 'netkeibaのURL');
+      const urlInput = document.createElement('input');
+      urlInput.type = 'url'; urlInput.maxLength = 200;
+      urlInput.placeholder = 'https://db.netkeiba.com/horse/2024XXXXXX/'; urlLabel.append(urlInput);
+      row.append(nameLabel, urlLabel); confirmArea.append(row);
+      return { h, nameInput, urlInput };
+    });
+    const registerAllBtn = btn('全頭まとめて登録する');
+    confirmArea.append(registerAllBtn);
+    sec.append(confirmArea);
+
+    copyAllBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(batchPrompt); batchStatus.textContent = '全頭分の調査文をコピーしました。'; }
+      catch { promptTa.select?.(); batchStatus.textContent = '上の調査文を手動でコピーしてください。'; }
+    });
+
+    parseBtn.addEventListener('click', () => {
+      const text = respTa.value;
+      if (!text.trim()) { batchStatus.textContent = 'まずChatGPTの回答を貼り付けてください。'; return; }
+      const parsed = parseBatchResponse(text, horses);
+      parsed.forEach((r, i) => { inputRows[i].nameInput.value = r.name; inputRows[i].urlInput.value = r.url; });
+      confirmArea.hidden = false;
+      batchStatus.textContent = '内容を確認・修正して「全頭まとめて登録する」を押してください。';
+    });
+
+    registerAllBtn.addEventListener('click', async () => {
+      const toRegister = inputRows.filter(({ nameInput, urlInput }) => nameInput.value.trim() && urlInput.value.trim());
+      if (!toRegister.length) { batchStatus.textContent = '登録する馬がありません。馬名とURLを入力してください。'; return; }
+      for (const { h, nameInput, urlInput } of toRegister) {
+        if (!/^[ァ-ヺー]{2,18}$/u.test(nameInput.value.trim())) { batchStatus.textContent = `「${h.name}」の馬名はカタカナ2〜18文字で入力してください。`; return; }
+        if (!urlInput.value.trim().match(/\/horse\/(2024\d{6})\//)) { batchStatus.textContent = `「${h.name}」のURLが正しくありません（https://db.netkeiba.com/horse/2024XXXXXX/ の形式）。`; return; }
+      }
+      const pat = getSavedPat();
+      if (!pat) { batchStatus.textContent = 'GitHubのPATが未設定です。JRA競走成績を更新パネルでPATを設定してください。'; return; }
+      registerAllBtn.disabled = true; batchStatus.textContent = '登録しています…';
+      try {
+        const fileResp = await originalFetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/pog-data.json`, {
+          headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+        });
+        if (!fileResp.ok) throw new Error('pog-data.jsonを取得できませんでした。');
+        const fileData = await fileResp.json();
+        const data = JSON.parse(atob(fileData.content.replace(/\n/g, '')));
+        const existing = Array.isArray(data.nameResolutions) ? data.nameResolutions : [];
+        const added = [];
+        for (const { h, nameInput, urlInput } of toRegister) {
+          const name = nameInput.value.trim();
+          const urlMatch = urlInput.value.trim().match(/\/horse\/(2024\d{6})\//);
+          const id = urlMatch[1];
+          const cleanUrl = `https://db.netkeiba.com/horse/${id}/`;
+          if (existing.find(r => r.formerName === h.name && r.owner === h.owner)) continue;
+          if (existing.find(r => r.name === name)) throw new Error(`馬名「${name}」はすでに別の馬で登録されています。`);
+          existing.push({ id, name, nameSource: cleanUrl, owner: h.owner, formerName: h.name });
+          added.push(`${h.name} → ${name}`);
+        }
+        if (!added.length) { batchStatus.textContent = '登録済みの馬のみでした。'; registerAllBtn.disabled = false; return; }
+        data.nameResolutions = existing;
+        await githubPutFile(pat, 'pog-data.json', JSON.stringify(data), fileData.sha, `🏇 馬名登録（一括）：${added.join('、')}`);
+        batchStatus.textContent = `${added.length}頭を登録しました：${added.join('、')}。ページを再読み込みすると反映されます。`;
+        sec.style.opacity = '0.5'; registerAllBtn.disabled = true;
+        window.dispatchEvent?.(new Event('pog-shared-updated'));
+      } catch (e) { batchStatus.textContent = e.message || '登録に失敗しました。'; registerAllBtn.disabled = false; }
+    });
+
+    return sec;
+  }
+
   function makeCard(h) {
     const year = yearFromName(h.name);
     const promptText = buildPrompt(h);
@@ -797,7 +936,14 @@ window.POG_INIT_HORSE_NAME_LIST = function(container) {
   let loaded = false;
   function renderList() {
     const horses = getHorses();
-    list.replaceChildren(...(horses.length ? horses.map(makeCard) : []));
+    const children = [];
+    if (horses.length) {
+      children.push(buildBatchSection(horses));
+      const divider = document.createElement('hr'); divider.style.margin = '16px 0';
+      children.push(divider, mk('p', '▼ 馬ごとに個別に更新する'));
+      children.push(...horses.map(makeCard));
+    }
+    list.replaceChildren(...children);
     msg.textContent = horses.length ? '' : '未命名馬はありません。';
     loaded = true;
   }
