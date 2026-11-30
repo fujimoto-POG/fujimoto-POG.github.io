@@ -571,8 +571,8 @@ async function loadSharedResults(){
   if(newScope){
    stamp.seasonStart=validDate(body.seasonStart)?body.seasonStart:null;
   }
-  if(validDate(body.entriesCheckedAt)&&(!stamp.entriesCheckedAt||body.entriesCheckedAt>stamp.entriesCheckedAt))stamp.entriesCheckedAt=body.entriesCheckedAt;
-  else if(newScope&&!validDate(body.entriesCheckedAt))stamp.entriesCheckedAt=null;
+  if((validDate(body.entriesCheckedAt)||validStamp(body.entriesCheckedAt))&&(!stamp.entriesCheckedAt||body.entriesCheckedAt>stamp.entriesCheckedAt))stamp.entriesCheckedAt=body.entriesCheckedAt;
+  else if(newScope&&!validDate(body.entriesCheckedAt)&&!validStamp(body.entriesCheckedAt))stamp.entriesCheckedAt=null;
   stamp.coveredSince=validDate(body.coveredSince)?body.coveredSince:null;
   stamp.coveredThrough=validDate(body.coveredThrough)?body.coveredThrough:null;
   if(validDate(body.resultsReviewedAt)){stamp.resultsReviewedAt=body.resultsReviewedAt;stamp.reviewedRecent=typeof body.reviewedRecent==='string'?body.reviewedRecent:'';}
