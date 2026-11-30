@@ -952,6 +952,205 @@ window.POG_INIT_HORSE_NAME_LIST = function(container) {
   window.addEventListener?.('pog-shared-updated', () => { if (box.open) { loaded = false; renderList(); } });
 };
 
+// 参加者・指名馬登録のローカル実装（バックエンドAPI不要）
+window.POG_INIT_ROSTER_ADMIN = function(container, { nextSeason = false } = {}) {
+  if (!container || window.POG_ARCHIVE_VIEW === true || nextSeason) return;
+
+  const mk = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  const btn = t => { const b = mk('button', t); b.type = 'button'; return b; };
+
+  const photoPrompt = [
+    '添付したJRA-VANのスクリーンショット（1〜2枚）から、各カードの青い見出しに書かれた馬名だけを読み取ってください。',
+    '1画面に約5頭表示されるので、2枚で最大10頭です。',
+    '画像は添付順に、各画像では上から下に並べます。同じ馬が複数の画像に写っていたら、最初の1回だけ残してください。',
+    '馬名は見えた表記のまま、番号・箇条書き・空行なしで1行に1頭、1つのコードブロックにまとめてください。',
+    '父母名・血統・成績・レース名・日付・数字は含めません。',
+    'まだ名前がない馬は「母◯◯の2024年産」のように母名と生年を書いてください。',
+    '読めない文字は推測しないでください。'
+  ].join('\n');
+
+  function getOwners() {
+    return [...new Set((Array.isArray(window.POG_SHARED_ROSTER) ? window.POG_SHARED_ROSTER : []).map(h => h.owner).filter(Boolean))].sort();
+  }
+  function parseHorseNames(text) {
+    const codeBlock = text.match(/```[a-z]*\r?\n([\s\S]*?)```/);
+    const src = codeBlock ? codeBlock[1] : text;
+    return src.split(/\r?\n|\r/).map(line => line.normalize('NFKC').trim().replace(/^(?:\d{1,2}[.、:)]\s*|[・●•]\s*|[-*+]\s+)/u, '').trim()).filter(Boolean);
+  }
+  function isValidHorse(name) {
+    if (/^[ァ-ヺー]{2,18}$/u.test(name)) return true;
+    if (window.POG_NEXT_HORSE_NAME?.isProvisional?.(name) === true) return true;
+    if (/^母[ァ-ヺー]/u.test(name)) return true;
+    return false;
+  }
+  function isProvisionalHorse(name) {
+    return !/^[ァ-ヺー]{2,18}$/u.test(name) && isValidHorse(name);
+  }
+
+  const box = mk('details', null, 'pog-admin-roster pog-register');
+  box.append(
+    mk('summary', '参加者・指名馬を登録'),
+    mk('p', '登録済みの参加者には指名馬を追加できます。新しい参加者は、名前と指名馬を一緒に登録できます。1人合計10頭までです。')
+  );
+  const entry = mk('div', null, 'pog-register-entry');
+
+  // 1. 参加者名
+  const selectLabel = mk('label', '1. 参加者名（現在の参加者から選ぶ）');
+  const select = document.createElement('select');
+  const blankOpt = mk('option', '選んでください'); blankOpt.value = '';
+  select.append(blankOpt);
+  function refreshOwnerList() {
+    const newOpt = mk('option', '＋ 新しい参加者を追加する'); newOpt.value = '__new__';
+    while (select.options.length > 1) select.remove(1);
+    getOwners().forEach(o => { const opt = mk('option', o); opt.value = o; select.append(opt); });
+    select.append(newOpt);
+  }
+  refreshOwnerList();
+  window.addEventListener?.('pog-shared-updated', refreshOwnerList);
+  selectLabel.append(select);
+
+  const newOwnerWrap = mk('div'); newOwnerWrap.hidden = true;
+  const newOwnerLabel = mk('label', '参加者の名前を入力してください');
+  const newOwnerInput = document.createElement('input');
+  newOwnerInput.type = 'text'; newOwnerInput.maxLength = 40; newOwnerInput.placeholder = '例：ふじえもん';
+  newOwnerInput.setAttribute('autocapitalize', 'off'); newOwnerLabel.append(newOwnerInput);
+  newOwnerWrap.append(newOwnerLabel);
+  select.addEventListener('change', () => {
+    newOwnerWrap.hidden = select.value !== '__new__';
+    if (select.value !== '__new__') newOwnerInput.value = '';
+  });
+  entry.append(selectLabel, newOwnerWrap);
+
+  // 2. ChatGPTスクショガイド
+  const guide = mk('details', null, 'pog-chatgpt-guide');
+  const guideSteps = mk('ol', null, 'pog-photo-steps');
+  const saveStep = mk('li');
+  saveStep.append(mk('strong', 'JRA-VANの指名馬をスクショで写真に保存する'));
+  saveStep.append(mk('p', '1画面に5頭ずつ表示されます。全頭写るように保存してください（2枚で最大10頭）。'));
+  const exDetails = mk('details', null, 'pog-screenshot-example');
+  exDetails.append(mk('summary', '※スクショ例を見る'));
+  const exImg = document.createElement('img');
+  exImg.src = '/pog-jravan-screenshot-example.webp'; exImg.alt = 'JRA-VANの指名馬一覧スクリーンショット例。馬名が青い見出しで表示されている。';
+  exImg.loading = 'lazy'; exImg.style.maxWidth = '100%';
+  exDetails.append(exImg); saveStep.append(exDetails);
+
+  const copyStep = mk('li');
+  const copyStatus = mk('p', '', 'pog-admin-message'); copyStatus.setAttribute('role', 'status');
+  const copyPromptBtn = btn('指示文をコピー');
+  copyStep.append(mk('strong', 'ChatGPTに添付するスクショを保存してから、指示文をコピー'));
+  copyStep.append(copyPromptBtn, copyStatus);
+  copyPromptBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(photoPrompt); copyStatus.textContent = '指示文をコピーしました。'; }
+    catch { copyStatus.textContent = 'コピーできませんでした。もう一度お試しください。'; }
+  });
+
+  const openStep = mk('li');
+  const chatLink = mk('a', 'ChatGPTを開く', 'pog-admin-link');
+  chatLink.href = 'https://chatgpt.com/'; chatLink.target = '_blank'; chatLink.rel = 'noopener noreferrer';
+  openStep.append(chatLink, mk('p', '新しいチャットに指示文を貼り付け、スクショを順番に添付して送ります。'));
+
+  guideSteps.append(saveStep, copyStep, openStep);
+  guide.append(mk('summary', '2. JRA-VANのスクショから馬名を読み取る（任意）'), guideSteps, mk('p', 'ChatGPTの回答を下の「3.」に貼り付けてください。'));
+  entry.append(guide);
+
+  // 3. 指名馬入力
+  const horsesLabel = mk('label', '3. 指名馬を入力または貼り付け');
+  const horses = mk('textarea'); horses.rows = 6; horses.maxLength = 4500;
+  horses.placeholder = '1行に1頭。ChatGPTの回答をそのまま貼り付けるか、直接入力もできます。';
+  horses.spellcheck = false; horses.setAttribute('autocapitalize', 'off');
+  horsesLabel.append(horses);
+  const countP = mk('p', '', 'pog-register-count'); countP.setAttribute('aria-live', 'polite');
+  horses.addEventListener('input', () => {
+    const names = parseHorseNames(horses.value);
+    countP.textContent = names.length + ' / 10頭' + (names.length > 10 ? '（10頭まで登録できます）' : '');
+  });
+  const previewBtn = btn('名前と馬名を確認');
+  entry.append(horsesLabel, countP, previewBtn);
+
+  // 4. 確認・登録
+  const review = mk('div', null, 'pog-register-review'); review.hidden = true;
+  const reviewTitle = mk('h3', '4. 登録内容を確認'); reviewTitle.tabIndex = -1;
+  const reviewContents = mk('div');
+  const reviewActions = mk('div', null, 'pog-admin-actions');
+  const submitBtn = btn('この内容で登録する');
+  const editBtn = btn('入力に戻る'); editBtn.className = 'pog-register-secondary';
+  reviewActions.append(submitBtn, editBtn);
+  review.append(reviewTitle, reviewContents, reviewActions);
+  const msg = mk('p', '', 'pog-admin-message'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); msg.tabIndex = -1;
+  box.append(entry, review, msg);
+  container.append(box);
+
+  let candidate = null, busy = false;
+  function getOwnerValue() { return select.value === '__new__' ? newOwnerInput.value.trim() : select.value; }
+  function showEntry() { entry.hidden = false; review.hidden = true; candidate = null; reviewContents.replaceChildren(); }
+  editBtn.addEventListener('click', () => { if (!busy) { showEntry(); } });
+
+  previewBtn.addEventListener('click', () => {
+    if (busy) return;
+    const owner = getOwnerValue();
+    if (!owner || owner.length > 40) { msg.textContent = '参加者名を選ぶか入力してください（40文字以内）。'; return; }
+    if (/[<>|]/.test(owner)) { msg.textContent = '参加者名に使えない文字が含まれています。'; return; }
+    const rawNames = parseHorseNames(horses.value);
+    if (!rawNames.length) { msg.textContent = '馬名を1〜10頭、1行に1頭ずつ入力してください。'; return; }
+    if (rawNames.length > 10) { msg.textContent = '10頭まで登録できます。馬名を減らしてください。'; return; }
+    const invalid = rawNames.filter(n => !isValidHorse(n));
+    if (invalid.length) { msg.textContent = '読み取れない馬名があります：' + invalid.slice(0, 3).join('、') + '。カタカナで入力してください（例：サンタンジェロ）。'; return; }
+    const dupes = rawNames.filter((n, i) => rawNames.indexOf(n) !== i);
+    if (dupes.length) { msg.textContent = '同じ馬が重複しています：' + dupes[0] + '。1行1頭で入力してください。'; return; }
+    const sharedNames = new Set((window.POG_SHARED_ROSTER || []).map(h => h.name));
+    const sharedDup = rawNames.filter(n => sharedNames.has(n) && !isProvisionalHorse(n));
+    const list = mk('ol');
+    for (const n of rawNames) list.append(mk('li', n + (isProvisionalHorse(n) ? '（仮馬名）' : '')));
+    reviewContents.replaceChildren(
+      mk('p', '参加者：' + owner + '（' + rawNames.length + '頭）'),
+      list,
+      sharedDup.length
+        ? mk('p', '※ ' + sharedDup.join('、') + ' はすでに別の参加者も指名しています。そのまま登録できます。')
+        : mk('p', 'ほかの参加者との重複はありません。'),
+      mk('p', '名前と馬名が合っていれば「この内容で登録する」を押してください。')
+    );
+    candidate = { owner, horses: rawNames };
+    entry.hidden = true; review.hidden = false; msg.textContent = ''; reviewTitle.focus();
+  });
+
+  submitBtn.addEventListener('click', async () => {
+    if (busy || !candidate) return;
+    busy = true; submitBtn.disabled = editBtn.disabled = true; msg.textContent = '登録しています…';
+    try {
+      const pat = getSavedPat();
+      if (!pat) throw new Error('GitHubのPATが未設定です。JRA競走成績を更新パネルでPATを設定してください。');
+      const fileResp = await originalFetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/seed.js`, {
+        headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+      });
+      if (!fileResp.ok) throw new Error('seed.jsを取得できませんでした。');
+      const fileData = await fileResp.json();
+      const bytes = Uint8Array.from(atob(fileData.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+      const text = new TextDecoder('utf-8').decode(bytes);
+      const updateIdx = text.indexOf('\nwindow.POG_UPDATE');
+      if (updateIdx < 0) throw new Error('seed.jsの形式を読み取れませんでした。');
+      const updatePart = text.slice(updateIdx + 1);
+      const jsonMatch = text.slice(0, updateIdx).match(/window\.POG_SEED\s*=\s*([\s\S]+)/);
+      if (!jsonMatch) throw new Error('seed.jsのデータを読み取れませんでした。');
+      const seedArray = JSON.parse(jsonMatch[1].trimEnd().replace(/;$/, ''));
+      const existing = new Set(seedArray.map(h => h.name));
+      const added = [];
+      for (const name of candidate.horses) {
+        if (existing.has(name)) continue;
+        seedArray.push({ name, points: 0, record: [0, 0, 0, 0], owner: candidate.owner, ...(isProvisionalHorse(name) ? { provisionalName: true } : {}) });
+        added.push(name);
+      }
+      if (!added.length) throw new Error('すべての馬がすでに登録されています。');
+      await githubPutFile(pat, 'seed.js', `window.POG_SEED = ${JSON.stringify(seedArray, null, 2)};\n${updatePart}`, fileData.sha, `🏇 指名馬登録：${candidate.owner}（${added.join('、')}）`);
+      showEntry();
+      select.value = ''; newOwnerInput.value = ''; newOwnerWrap.hidden = true;
+      horses.value = ''; countP.textContent = '';
+      msg.textContent = `${candidate.owner}さんの指名馬${added.length}頭を登録しました：${added.join('、')}。ページを再読み込みすると反映されます。`;
+      msg.focus(); window.dispatchEvent?.(new Event('pog-shared-updated'));
+    } catch (e) { showEntry(); msg.textContent = e.message || '登録に失敗しました。'; msg.focus(); }
+    finally { busy = false; submitBtn.disabled = editBtn.disabled = false; }
+  });
+};
+
 // 認証済みの場合は管理パネルを表示 & GitHub Actionsパネルを挿入
 if (isAuthenticated()) {
   const toolsPanel = document.getElementById('admin-tools');
