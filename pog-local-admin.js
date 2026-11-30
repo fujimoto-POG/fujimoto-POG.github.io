@@ -258,7 +258,7 @@ window.fetch = async function(url, options) {
         data.updates = existUpdates;
 
         const today = new Date().toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
-        data.entriesCheckedAt = today;
+        data.entriesCheckedAt = new Date().toISOString();
         await githubPutFile(pat, 'pog-data.json', JSON.stringify(data), file.sha, `🏇 近況・出走予定を更新 (${today})`);
 
         const applied = upcoming.length + updates.length;
@@ -373,7 +373,7 @@ async function newsApplyDownload(upcoming, updates, notice) {
     data.updates = existUpdates;
 
     const todayDl = new Date().toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
-    data.entriesCheckedAt = todayDl;
+    data.entriesCheckedAt = new Date().toISOString();
 
     const todayDlSlash = todayDl.replaceAll('-', '/');
     setTimeout(() => window.showUpdateAnimation?.({

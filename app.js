@@ -149,10 +149,9 @@ function resultFreshness(){
  const precise=validStamp(published);
  const toJst=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const updatedAt=precise?'<time datetime="'+esc(published)+'">'+esc(toJst.format(new Date(published)))+'（日本時間）</time>':validDate(stamp.checkedAt)?'<time datetime="'+esc(stamp.checkedAt)+'">'+esc(stamp.checkedAt.replaceAll('-','/'))+'</time>':'未確認';
- const seenBadge=stamp.coveredThrough&&getSeenUpdate()===(stamp.resultPublishedAt||stamp.coveredThrough)?' <span class="badge entry-confirmed">更新済み</span>':'';
- const updated=updatedAt+seenBadge;
+ const updated=updatedAt;
  const latest=[...new Set(sharedRoster.map(h=>h.name))].flatMap(horseHistory).reduce((max,r)=>max<r.date?r.date:max,'');
- const entriesUpdated=validDate(stamp.entriesCheckedAt)?'<time datetime="'+esc(stamp.entriesCheckedAt)+'">'+esc(stamp.entriesCheckedAt.replaceAll('-','/'))+'</time>':'未確認';
+ const entriesUpdated=validStamp(stamp.entriesCheckedAt)?'<time datetime="'+esc(stamp.entriesCheckedAt)+'">'+esc(toJst.format(new Date(stamp.entriesCheckedAt)))+'（日本時間）</time>':validDate(stamp.entriesCheckedAt)?'<time datetime="'+esc(stamp.entriesCheckedAt)+'">'+esc(stamp.entriesCheckedAt.replaceAll('-','/'))+'</time>':'未確認';
  return '<div><strong>成績の更新日時</strong> '+updated+'</div>'+'<div><strong>近況・出走予定更新</strong> '+entriesUpdated+'</div>';
 }
 function rosterCards(){
@@ -186,7 +185,7 @@ function standings(){
 }
 function entries(){
  const seen=new Set();let es=upcoming().filter(h=>{let k=[h.name,h.date,h.race,h.status].join('|');if(seen.has(k))return false;seen.add(k);return true});
- return '<div class="heading"><h2>'+(local?'この端末の出走予定':'次の出走予定')+'</h2></div>'+(validDate(stamp.entriesCheckedAt)?'<p class="sub muted">掲載情報の確認：'+dateText(stamp.entriesCheckedAt)+'</p>':'')+'<p class="notice">「予定」には陣営の目標、検討中のレース、特別登録を含みます。「確定」とは区別して表示します。直前にJRAの出馬表をご確認ください。</p>'+
+ return '<div class="heading"><h2>'+(local?'この端末の出走予定':'次の出走予定')+'</h2></div>'+(validStamp(stamp.entriesCheckedAt)?'<p class="sub muted">掲載情報の確認：'+new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(stamp.entriesCheckedAt))+'</p>':validDate(stamp.entriesCheckedAt)?'<p class="sub muted">掲載情報の確認：'+dateText(stamp.entriesCheckedAt)+'</p>':'')+'<p class="notice">「予定」には陣営の目標、検討中のレース、特別登録を含みます。「確定」とは区別して表示します。直前にJRAの出馬表をご確認ください。</p>'+
  (es.length?es.map(h=>'<article class="panel"><div class="heading"><span class="date">'+dateText(h.date)+'</span>'+entryBadge(h)+'</div><div class="recent-card-heading">'+horseHeading(h)+resultOwners(h.name)+'</div><p>'+esc(h.race||'レース未入力')+'</p><div class="links">'+ext(h.source,'掲載元を確認')+ext(search(h),'馬名で調べる')+'</div></article>').join(''):'<div class="panel empty">登録済みの次走予定はありません。</div>')+
  '<div class="panel sources"><h3>公式資料</h3><div class="source-list">'+ext('https://www.jra.go.jp/keiba/rpdf/','JRA 出馬表')+ext('https://www.jra.go.jp/datafile/seiseki/','JRA レース結果')+'</div></div>';
 }
