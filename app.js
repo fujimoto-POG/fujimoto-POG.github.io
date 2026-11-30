@@ -536,8 +536,9 @@ async function loadSharedResults(){
   if(validStamp(body.resultAppliedAt)&&(!validStamp(stamp.resultPublishedAt)||Date.parse(body.resultAppliedAt)>Date.parse(stamp.resultPublishedAt))){stamp.resultPublishedAt=body.resultAppliedAt;if(validDate(body.checkedAt))stamp.checkedAt=body.checkedAt;}
   if(newScope){
    stamp.seasonStart=validDate(body.seasonStart)?body.seasonStart:null;
-   stamp.entriesCheckedAt=validDate(body.entriesCheckedAt)?body.entriesCheckedAt:null;
   }
+  if(validDate(body.entriesCheckedAt)&&(!stamp.entriesCheckedAt||body.entriesCheckedAt>stamp.entriesCheckedAt))stamp.entriesCheckedAt=body.entriesCheckedAt;
+  else if(newScope&&!validDate(body.entriesCheckedAt))stamp.entriesCheckedAt=null;
   stamp.coveredSince=validDate(body.coveredSince)?body.coveredSince:null;
   stamp.coveredThrough=validDate(body.coveredThrough)?body.coveredThrough:null;
   if(validDate(body.resultsReviewedAt)){stamp.resultsReviewedAt=body.resultsReviewedAt;stamp.reviewedRecent=typeof body.reviewedRecent==='string'?body.reviewedRecent:'';}
@@ -606,63 +607,27 @@ function showUpdateAnimation(opts={}){
  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:9998;cursor:pointer;';
  document.body.appendChild(cv);
  const ctx=cv.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);
- let alive=true;
- cv.addEventListener('click',()=>{alive=false;cv.remove();});
- // 馬イラストを読み込んでアニメーション開始
- const img=new Image();
- img.onload=function(){
-  // 縦10行で画面を埋める行高さ（画像比率3:2を考慮した横幅）
-  const IH=Math.round(H/10);
-  const IW=Math.round(IH*(img.naturalWidth/img.naturalHeight));
-  const PERIOD=IW+4,N_ROWS=Math.ceil(H/IH)+2;
-  const SPD=W/2000; // 1秒で画面半分
-  const HORSE_END=2000,MSG_DELAY=2300; // 馬群2秒→暗転→文字
-  const dateStr=opts.date||(stamp.coveredThrough||'').replaceAll('-','/');
-  const subText=opts.subText||(dateStr+' の成績を更新しました');
-  const start=Date.now();
-  let phase=0,lastT=start;
-  let msgX=null,msgTarget=null,msgArrived=false,msgArriveT=0,msgMx=null;
-  function tick(){
-   if(!alive)return;
-   const now=Date.now(),elapsed=now-start,dt=Math.min(50,now-lastT);
-   lastT=now;phase+=SPD*dt;
-   ctx.fillStyle='#0A1A0D';ctx.fillRect(0,0,W,H);
-   // 馬群フェーズ: 2秒まで、半馬身ずらしながら全行描画
-   if(elapsed<HORSE_END){
-    for(let r=0;r<N_ROWS;r++){
-     const y=(r-1)*IH,xOff=r%2===0?0:PERIOD/2,x0=W+xOff-phase;
-     const kMin=Math.ceil((-IW-x0)/PERIOD),kMax=Math.floor((W+IW-x0)/PERIOD);
-     for(let k=kMin;k<=kMax;k++)ctx.drawImage(img,Math.round(x0+k*PERIOD),y,IW,IH);
-    }
-   }
-   // メッセージ: 右から流れてきて中央で停止
-   if(elapsed>=MSG_DELAY&&msgX===null)msgX=W+100;
-   if(msgX!==null){
-    const fz=Math.min(H*0.1,W*0.09,46);
-    if(msgMx===null){
-     ctx.font=`bold ${fz}px sans-serif`;
-     const w1=ctx.measureText('🏇 データ確定！').width;
-     ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
-     const w2=ctx.measureText(subText).width;
-     msgMx=Math.max(w1,w2);msgTarget=Math.max(16,(W-msgMx)/2);
-    }
-    if(!msgArrived){msgX-=SPD*dt;if(msgX<=msgTarget){msgX=msgTarget;msgArrived=true;msgArriveT=now;}}
-    ctx.fillStyle='rgba(0,0,0,0.70)';ctx.fillRect(0,H/2-fz*1.7,W,fz*3.4);
-    ctx.textBaseline='middle';ctx.textAlign='left';
-    ctx.shadowColor='#88FF44';ctx.shadowBlur=18;
-    ctx.fillStyle='#FFFDE0';ctx.font=`bold ${fz}px sans-serif`;
-    ctx.fillText('🏇 データ確定！',msgX,H/2-fz*0.65);
-    ctx.fillStyle='#80FFAA';ctx.shadowBlur=10;ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
-    ctx.fillText(subText,msgX,H/2+fz*0.5);
-    ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font=`${Math.round(fz*0.35)}px sans-serif`;
-    ctx.textAlign='center';ctx.fillText('タップして閉じる',msgX+msgMx/2,H/2+fz*1.4);
-    if(msgArrived&&now-msgArriveT>8000){alive=false;cv.remove();return;}
-   }
-   requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
- };
- img.src='./horse-jockey.webp';
+ cv.addEventListener('click',()=>cv.remove());
+ const dateStr=opts.date||(stamp.coveredThrough||'').replaceAll('-','/');
+ const subText=opts.subText||(dateStr+' の成績を更新しました');
+ const fz=Math.min(H*0.1,W*0.09,46);
+ ctx.font=`bold ${fz}px sans-serif`;
+ const w1=ctx.measureText('🏇 データ確定！').width;
+ ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
+ const w2=ctx.measureText(subText).width;
+ const msgMx=Math.max(w1,w2);
+ const msgX=Math.max(16,(W-msgMx)/2);
+ ctx.fillStyle='#0A1A0D';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(0,0,0,0.70)';ctx.fillRect(0,H/2-fz*1.7,W,fz*3.4);
+ ctx.textBaseline='middle';ctx.textAlign='left';
+ ctx.shadowColor='#88FF44';ctx.shadowBlur=18;
+ ctx.fillStyle='#FFFDE0';ctx.font=`bold ${fz}px sans-serif`;
+ ctx.fillText('🏇 データ確定！',msgX,H/2-fz*0.65);
+ ctx.fillStyle='#80FFAA';ctx.shadowBlur=10;ctx.font=`${Math.round(fz*0.52)}px sans-serif`;
+ ctx.fillText(subText,msgX,H/2+fz*0.5);
+ ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font=`${Math.round(fz*0.35)}px sans-serif`;
+ ctx.textAlign='center';ctx.fillText('タップして閉じる',msgX+msgMx/2,H/2+fz*1.4);
+ setTimeout(()=>cv.remove(),8000);
 }
 window.showUpdateAnimation=showUpdateAnimation;
 startSharedLoad();
