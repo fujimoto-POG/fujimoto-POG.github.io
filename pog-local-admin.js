@@ -673,6 +673,139 @@ function setupLoginForm() {
   });
 }
 
+// 未命名馬一覧のローカル実装（バックエンドAPI不要）
+window.POG_INIT_HORSE_NAME_LIST = function(container) {
+  if (!container || window.POG_ARCHIVE_VIEW === true) return;
+  const mk = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  const btn = t => { const b = mk('button', t); b.type = 'button'; return b; };
+
+  const box = mk('details', null, 'pog-admin-roster');
+  const list = mk('div');
+  const msg = mk('p', '', 'pog-admin-message');
+  msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+  const refreshBtn = btn('一覧を読み直す');
+  box.append(mk('summary', '未命名馬一覧'), mk('p', '仮馬名の馬を調べて、正式名称でデータを更新します。'), list, msg, refreshBtn);
+  container.append(box);
+
+  function getHorses() {
+    return (Array.isArray(window.POG_SHARED_ROSTER) ? window.POG_SHARED_ROSTER : []).filter(h => h?.provisionalName === true);
+  }
+  function yearFromName(name) {
+    const m = name?.match(/(\d{2})$/); if (!m) return 2024;
+    const y = parseInt(m[1]); return y < 50 ? 2000 + y : 1900 + y;
+  }
+  function buildPrompt(h) {
+    const year = yearFromName(h.name);
+    return [
+      `母「${h.dam || h.name}」の${year}年生まれの産駒の正式馬名を調べてください。` + (h.sire ? `（父：${h.sire}）` : ''),
+      '',
+      '確認できた場合は以下を教えてください：',
+      '・正式馬名（カタカナ）',
+      '・netkeibaの個別馬ページのURL（https://db.netkeiba.com/horse/2024XXXXXX/ の形式）',
+      '・出走成績（出走があれば着順とレース名）',
+      '',
+      'まだ未命名・未登録の場合は「未命名」とだけ答えてください。推測はしないでください。'
+    ].join('\n');
+  }
+
+  function makeCard(h) {
+    const year = yearFromName(h.name);
+    const promptText = buildPrompt(h);
+    const card = mk('section', null, 'pog-admin-coverage');
+    card.append(mk('h3', h.name), mk('p', '指名者：' + h.owner), mk('p', '母：' + (h.dam || '不明') + (h.sire ? ' ／ 父：' + h.sire : '') + ` ／ ${year}年生まれ`));
+
+    const promptTa = mk('textarea'); promptTa.value = promptText; promptTa.readOnly = true; promptTa.rows = 7;
+    promptTa.setAttribute('aria-label', 'ChatGPT調査文');
+    const copyBtn = btn('調査文をコピー');
+    const chatLink = mk('a', 'ChatGPTを開く', 'pog-admin-link');
+    chatLink.href = 'https://chatgpt.com/'; chatLink.target = '_blank'; chatLink.rel = 'noopener noreferrer';
+    const actRow = mk('div', null, 'pog-admin-actions');
+    actRow.append(copyBtn, chatLink);
+    card.append(mk('p', '▼ ChatGPT調査文（コピーしてChatGPTに貼り付けてください）'), promptTa, actRow);
+
+    const respLabel = mk('label', 'ChatGPTの回答を貼り付け');
+    const respTa = mk('textarea'); respTa.rows = 4;
+    respTa.placeholder = 'ChatGPTの回答をそのまま貼り付けてください。URLや馬名を自動で抽出します。';
+    respTa.setAttribute('autocapitalize', 'off'); respTa.spellcheck = false;
+    respLabel.append(respTa);
+    card.append(respLabel);
+
+    const nameLabel = mk('label', '正式馬名（カタカナ）');
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text'; nameInput.maxLength = 18; nameInput.placeholder = '例：サンタンジェロ';
+    nameInput.setAttribute('autocapitalize', 'off');
+    nameLabel.append(nameInput);
+
+    const urlLabel = mk('label', 'netkeibaのURL');
+    const urlInput = document.createElement('input');
+    urlInput.type = 'url'; urlInput.maxLength = 200;
+    urlInput.placeholder = 'https://db.netkeiba.com/horse/2024XXXXXX/';
+    urlLabel.append(urlInput);
+
+    const registerBtn = btn('この馬名でデータを更新する');
+    const statusMsg = mk('p', '', 'pog-admin-message');
+    statusMsg.setAttribute('role', 'status'); statusMsg.setAttribute('aria-live', 'polite');
+    card.append(nameLabel, urlLabel, registerBtn, statusMsg);
+
+    // 回答から馬名とURLを自動抽出
+    respTa.addEventListener('input', () => {
+      const t = respTa.value;
+      const nm = t.match(/[ァ-ヺー]{2,18}/u);
+      if (nm && !nameInput.value) nameInput.value = nm[0];
+      const um = t.match(/https?:\/\/db\.netkeiba\.com\/horse\/\d{10}\/?/i);
+      if (um && !urlInput.value) urlInput.value = um[0].replace(/\/?$/, '/');
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(promptText); statusMsg.textContent = '調査文をコピーしました。ChatGPTに貼り付けてください。'; }
+      catch { promptTa.select?.(); statusMsg.textContent = '上の調査文を手動でコピーしてください。'; }
+    });
+
+    registerBtn.addEventListener('click', async () => {
+      const name = nameInput.value.trim();
+      const rawUrl = urlInput.value.trim();
+      if (!/^[ァ-ヺー]{2,18}$/u.test(name)) { statusMsg.textContent = '馬名はカタカナ2〜18文字で入力してください。'; return; }
+      const urlMatch = rawUrl.match(/\/horse\/(2024\d{6})\//);
+      if (!urlMatch) { statusMsg.textContent = 'netkeibaのURL（https://db.netkeiba.com/horse/2024XXXXXX/）を入力してください。'; return; }
+      const id = urlMatch[1];
+      const cleanUrl = `https://db.netkeiba.com/horse/${id}/`;
+
+      const pat = getSavedPat();
+      if (!pat) { statusMsg.textContent = 'GitHubのPATが未設定です。JRA競走成績を更新パネルでPATを設定してください。'; return; }
+
+      registerBtn.disabled = true; statusMsg.textContent = '登録しています…';
+      try {
+        const fileResp = await originalFetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/pog-data.json`, {
+          headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+        });
+        if (!fileResp.ok) throw new Error('pog-data.jsonを取得できませんでした。');
+        const fileData = await fileResp.json();
+        const data = JSON.parse(atob(fileData.content.replace(/\n/g, '')));
+        const existing = Array.isArray(data.nameResolutions) ? data.nameResolutions : [];
+        if (existing.find(r => r.formerName === h.name && r.owner === h.owner)) throw new Error(`${h.name}はすでに登録されています。`);
+        if (existing.find(r => r.name === name)) throw new Error(`馬名「${name}」はすでに別の馬で登録されています。`);
+        data.nameResolutions = [...existing, { id, name, nameSource: cleanUrl, owner: h.owner, formerName: h.name }];
+        await githubPutFile(pat, 'pog-data.json', JSON.stringify(data), fileData.sha, `🏇 馬名登録：${h.name} → ${name}`);
+        statusMsg.textContent = `「${name}」を登録しました。ページを再読み込みすると反映されます。`;
+        card.style.opacity = '0.5'; registerBtn.disabled = true;
+        window.dispatchEvent?.(new Event('pog-shared-updated'));
+      } catch (e) { statusMsg.textContent = e.message || '登録に失敗しました。'; registerBtn.disabled = false; }
+    });
+    return card;
+  }
+
+  let loaded = false;
+  function renderList() {
+    const horses = getHorses();
+    list.replaceChildren(...(horses.length ? horses.map(makeCard) : []));
+    msg.textContent = horses.length ? '' : '未命名馬はありません。';
+    loaded = true;
+  }
+  box.addEventListener('toggle', () => { if (box.open && !loaded) renderList(); });
+  refreshBtn.addEventListener('click', () => { loaded = false; renderList(); });
+  window.addEventListener?.('pog-shared-updated', () => { if (box.open) { loaded = false; renderList(); } });
+};
+
 // 認証済みの場合は管理パネルを表示 & GitHub Actionsパネルを挿入
 if (isAuthenticated()) {
   const toolsPanel = document.getElementById('admin-tools');

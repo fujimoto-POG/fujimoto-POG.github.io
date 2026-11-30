@@ -81,6 +81,7 @@ const norm=(x,i)=>{if(!x||typeof x!=='object')throw Error();const owner=text(x.o
 const sanitize=xs=>{if(!Array.isArray(xs)||xs.length>1000)throw Error();return xs.map(norm)};
 let cachedLocal=null;
 let rows=[], tab=isArchive()?'standings':'roster', who='', q='', editing=null, local=false, notice='';
+let sharedNewsItems=[],sharedNameResolutions=[];
 const seedOwners=[...new Set(baseSeed.map(h=>h.owner))];
 const attemptedDeviceLoads=new Set();
 // Keep any browser-local edits separate from the previous review app's keys.
@@ -239,6 +240,38 @@ function raceResults(){
  (ordered.length?ordered.slice(0,5).map(renderDay).join(''):'<div class="panel empty">確認済みのレース結果はまだありません。</div>')+
  (older.length?'<details class="panel older-results"><summary>もっと前の結果（'+older.length+'日分）</summary>'+older.map(renderDay).join('')+'</details>':'');
 }
+function newsUpdates(){
+ const kindLabel={injury:'故障',retired:'引退',deregistered:'登録抹消',returned:'復帰',rest:'休養',development:'調整中',trainer:'厩舎コメント',training:'トレセン',pasture:'放牧',update:'近況',upcoming:'出走予定','next-tbd':'次走未定',gate:'ゲート試験合格'};
+ const kindClass={injury:'entry-withdrawn',retired:'entry-withdrawn',deregistered:'entry-withdrawn',returned:'entry-confirmed'};
+ const ownerOf=name=>(sharedRoster.find(h=>h.name===name)||sharedRoster.find(h=>h.originalName===name))?.owner||'';
+ const resolved=sharedNameResolutions.map(r=>({name:r.name,formerName:r.formerName,owner:r.owner,isResolution:true}));
+ const newsCards=sharedNewsItems.map(x=>{
+  const kind=kindLabel[x.kind]||x.kind;
+  const cls=kindClass[x.kind]||'';
+  const date=(x.date||'').replaceAll('-','/');
+  const owner=ownerOf(x.name);
+  const srcLink=safeSharedSource(x.source)?'<a href="'+esc(x.source)+'" target="_blank" rel="noopener noreferrer" class="result-source">'+esc(x.sourceLabel||'出典')+'</a>':'';
+  return '<article class="card"><div class="card-top"><div>'+(owner?ownerBadge(owner):'')+
+   '<h3>'+esc(x.name)+'</h3></div>'+
+   '<span class="badge'+( cls?' '+cls:'')+'" style="white-space:nowrap">'+esc(kind)+'</span></div>'+
+   '<p class="sub muted">'+esc(date)+'</p>'+
+   (x.detail?'<p>'+esc(x.detail)+'</p>':'')+
+   (srcLink?'<p>'+srcLink+'</p>':'')+
+   '</article>';
+ });
+ const resolvedCards=resolved.map(r=>{
+  const owner=r.owner;
+  return '<article class="card"><div class="card-top"><div>'+(owner?ownerBadge(owner):'')+
+   '<h3>'+esc(r.name)+'</h3></div>'+
+   '<span class="badge entry-confirmed">馬名登録</span></div>'+
+   '<p class="sub muted">仮馬名：'+esc(r.formerName)+'</p>'+
+   '</article>';
+ });
+ const all=[...newsCards,...resolvedCards];
+ return '<div class="heading"><h2>情報更新</h2></div>'+
+  '<p class="sub muted">近況・故障・出走予定など、指名馬の情報更新を表示します。</p>'+
+  (all.length?'<div class="grid">'+all.join('')+'</div>':'<div class="panel empty">更新情報はまだありません。</div>');
+}
 function settings(){
  const options=rows.map(h=>'<option value="'+esc(h.id)+'">'+esc(h.owner+'：'+h.name)+'</option>').join('');
  return '<p class="notice">変更はこの端末だけに保存されます。全員に共有する変更は「成績、情報更新」から行ってください。</p>'+
@@ -287,7 +320,7 @@ function render(){
   out.innerHTML='<p class="notice">'+(sharedLoadState==='failed'?'共有の一覧を読み込めませんでした。<button type="button" class="plain" id="retry-shared">再読み込み</button>':'共有の一覧を確認しています…')+(cachedLocal?'<button type="button" class="plain" id="return-local">端末版へ戻る</button>':'')+'</p>';
   return;
  }
- let me=tab==='roster'?'<div class="heading"><h2>みんなの指名馬</h2></div><p class="sub muted">'+(local?'この端末で保存したデータ':isArchive()?'過去の記録（閲覧専用）':isNextSeason()?'今シーズンの指名馬':'今シーズンの指名馬・提供スクショと確認済みの情報')+'</p><p class="sub muted">戦績はJRAで確認できたレースのみを集計しています。レース名をタップすると出典を開けます。</p><div class="filters"><input id="search" placeholder="馬名で探す" aria-label="馬名で探す" value="'+esc(q)+'"><select id="who" aria-label="参加者で絞り込み"><option value="">全員</option>'+participants().map(n=>'<option value="'+esc(n)+'"'+(who===n?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div><div class="grid" id="cards">'+rosterCards()+'</div>':tab==='standings'?standings():tab==='entries'?entries():raceResults();
+ let me=tab==='roster'?'<div class="heading"><h2>みんなの指名馬</h2></div><p class="sub muted">'+(local?'この端末で保存したデータ':isArchive()?'過去の記録（閲覧専用）':isNextSeason()?'今シーズンの指名馬':'今シーズンの指名馬・提供スクショと確認済みの情報')+'</p><p class="sub muted">戦績はJRAで確認できたレースのみを集計しています。レース名をタップすると出典を開けます。</p><div class="filters"><input id="search" placeholder="馬名で探す" aria-label="馬名で探す" value="'+esc(q)+'"><select id="who" aria-label="参加者で絞り込み"><option value="">全員</option>'+participants().map(n=>'<option value="'+esc(n)+'"'+(who===n?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div><div class="grid" id="cards">'+rosterCards()+'</div>':tab==='standings'?standings():tab==='entries'?entries():tab==='news'?newsUpdates():raceResults();
  out.innerHTML=(unrecognizedNextPicks?'<p class="notice">読み込めなかった指名馬が'+unrecognizedNextPicks+'頭あります。ほかの指名馬はそのまま表示しています。</p>':'')+(local?'<p class="notice">'+(tab==='results'?'レース結果は共有の掲載版です。指名馬・順位・出走予定には、この端末で保存したデータを表示します。':'端末に保存したデータを表示中です。')+'<button class="plain" id="published">掲載版を見る</button></p>':cachedLocal?'<p class="notice">サイトの掲載版です。端末で編集するには、<button class="plain" id="return-local">端末版へ戻る</button></p>':'')+(notice?'<p class="notice">'+esc(notice)+'</p>':'')+me;
 }
 function openEdit(id){
@@ -495,6 +528,8 @@ async function loadSharedResults(){
   // API items are applied DESC. Replay event dates oldest-first and older
   // applications first on a same-date tie. Keep returned as a hidden tombstone.
   const orderedUpdates=(Array.isArray(body.updates)?body.updates:[]).map((item,index)=>({item,index})).filter(({item})=>item&&validDate(item.date)).sort((a,b)=>a.item.date.localeCompare(b.item.date)||b.index-a.index);
+  sharedNewsItems=[...Array.isArray(body.updates)?body.updates:[]].filter(x=>x&&validDate(x.date)&&x.name&&x.kind).sort((a,b)=>b.date.localeCompare(a.date));
+  sharedNameResolutions=Array.isArray(body.nameResolutions)?body.nameResolutions.filter(x=>x&&x.name&&x.formerName&&x.owner):[];
   for(const {item:x} of orderedUpdates){
    if(!x||!names.has(x.name)||!validDate(x.date)||!seasonDateAllowed(x.date)||!['injury','retired','deregistered','returned'].includes(x.kind)||!safeSharedSource(x.source))continue;
    const previous=publishedHorseUpdates[x.name];
