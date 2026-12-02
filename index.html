@@ -1,5 +1,5 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>新みんなのPOG</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
 :root {
@@ -52,7 +52,7 @@ body {
   padding-right: max(16px, env(safe-area-inset-right,0px));
   padding-bottom: max(calc(var(--tab-h) + 8px), env(safe-area-inset-bottom,0px));
   padding-top: 0;
-  font-size: 14px; line-height: 1.6;
+  font-size: 16px; line-height: 1.6;
 }
 h1,h2,h3 { text-wrap: balance; }
 
@@ -70,12 +70,12 @@ h1,h2,h3 { text-wrap: balance; }
   align-items: center; justify-content: center;
   gap: 2px; border: none; background: none;
   color: var(--fg3); font-family: inherit;
-  font-size: 10px; font-weight: 500;
+  font-size: 12px; font-weight: 500;
   cursor: pointer; padding: 6px 0 2px;
   transition: color .15s;
 }
 .tab-btn.active { color: var(--accent); }
-.tab-icon { font-size: 20px; line-height: 1; }
+.tab-icon { font-size: 24px; line-height: 1; }
 
 /* Page header */
 .page-header {
@@ -88,9 +88,9 @@ h1,h2,h3 { text-wrap: balance; }
   padding-right: max(16px, env(safe-area-inset-right,0px));
 }
 .page-title {
-  font-size: 18px; font-weight: 700; margin: 0 0 2px;
+  font-size: 20px; font-weight: 700; margin: 0 0 2px;
 }
-.page-sub { font-size: 12px; color: var(--fg3); }
+.page-sub { font-size: 14px; color: var(--fg3); }
 
 /* Cards */
 .card {
@@ -110,9 +110,9 @@ h1,h2,h3 { text-wrap: balance; }
 }
 .owner-scroll::-webkit-scrollbar { display: none; }
 .owner-chip {
-  flex-shrink: 0; padding: 6px 12px;
+  flex-shrink: 0; padding: 8px 14px;
   border-radius: 20px; border: 1.5px solid var(--border);
-  background: var(--bg2); font-size: 12px; font-weight: 500;
+  background: var(--bg2); font-size: 14px; font-weight: 500;
   cursor: pointer; transition: all .15s; white-space: nowrap;
 }
 .owner-chip.active {
@@ -127,26 +127,26 @@ h1,h2,h3 { text-wrap: balance; }
   border-bottom: 1px solid var(--bg3);
 }
 .horse-row:last-child { border-bottom: none; }
-.horse-name { font-weight: 700; font-size: 14px; }
-.horse-pedigree { font-size: 11px; color: var(--fg3); }
+.horse-name { font-weight: 700; font-size: 16px; }
+.horse-pedigree { font-size: 13px; color: var(--fg3); }
 .horse-record {
   margin-left: auto; text-align: right; flex-shrink: 0;
 }
 .record-badge {
-  display: inline-block; padding: 2px 8px;
-  border-radius: 10px; font-size: 12px; font-weight: 700;
+  display: inline-block; padding: 3px 10px;
+  border-radius: 10px; font-size: 14px; font-weight: 700;
   background: var(--accent-bg); color: var(--accent2);
 }
-.record-detail { font-size: 11px; color: var(--fg3); margin-top: 2px; }
+.record-detail { font-size: 13px; color: var(--fg3); margin-top: 2px; }
 
 /* Schedule item */
 .sched-item {
   padding: 10px 0; border-bottom: 1px solid var(--bg3);
 }
 .sched-item:last-child { border-bottom: none; }
-.sched-date { font-size: 11px; color: var(--fg3); }
-.sched-race { font-size: 13px; font-weight: 500; margin-top: 2px; }
-.sched-horse { font-size: 12px; color: var(--fg2); }
+.sched-date { font-size: 13px; color: var(--fg3); }
+.sched-race { font-size: 15px; font-weight: 500; margin-top: 2px; }
+.sched-horse { font-size: 14px; color: var(--fg2); }
 .sched-status {
   display: inline-block; padding: 1px 6px; border-radius: 4px;
   font-size: 11px; font-weight: 500;
@@ -169,7 +169,7 @@ h1,h2,h3 { text-wrap: balance; }
 .standing-rank.top3 { color: #b45309; }
 .standing-owner { flex: 1; }
 .standing-name { font-weight: 700; }
-.standing-detail { font-size: 12px; color: var(--fg3); }
+.standing-detail { font-size: 14px; color: var(--fg3); }
 .standing-wins {
   font-size: 20px; font-weight: 700; color: var(--accent2);
   text-align: right;
@@ -180,9 +180,9 @@ h1,h2,h3 { text-wrap: balance; }
 .news-item { padding: 10px 0; border-bottom: 1px solid var(--bg3); }
 .news-item:last-child { border-bottom: none; }
 .news-horse { font-weight: 700; }
-.news-owner { font-size: 11px; color: var(--fg3); }
-.news-text { font-size: 13px; color: var(--fg2); margin-top: 4px; }
-.news-date { font-size: 11px; color: var(--fg3); }
+.news-owner { font-size: 13px; color: var(--fg3); }
+.news-text { font-size: 15px; color: var(--fg2); margin-top: 4px; }
+.news-date { font-size: 13px; color: var(--fg3); }
 .result-badge {
   display: inline-block; padding: 2px 8px; border-radius: 6px;
   font-size: 12px; font-weight: 700; margin-right: 4px;
