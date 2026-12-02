@@ -1,13 +1,1424 @@
-<!doctype html>
-<html lang="ja" data-pog-device-editing="off"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="POG 指名馬・成績・出走予定"><title>みんなのPOG</title><link rel="stylesheet" href="./style.css?v=production-release79"><!-- Immutable 2026–27 facts for the live legacy board and archive only. Do not overwrite for a new season. --><script defer src="./seed.js?v=updates25"></script><script defer src="./horse-updates.js?v=updates25"></script><script defer src="./netkeiba-horses.js?v=results32"></script><script defer src="./race-comments.js?v=results48"></script><script defer src="./pog-next-horse-name.js?v=annual54"></script><script defer src="./pog-past-standings.js?v=history-nav56"></script><script defer src="./app.js?v=github-pages-16"></script><link rel="stylesheet" href="./pog-admin.css?v=production-release79"><script defer src="./pog-roster-admin.js?v=roster-data75"></script><script defer src="./pog-roster-history.js?v=roster-data75"></script><script defer src="./pog-horse-names-admin.js?v=name-list60"></script><script defer src="./pog-roster-corrections.js?v=annual54"></script><script defer src="./pog-season.js?v=production-release79"></script><script defer src="./pog-participants-admin.js?v=participant71"></script><script defer src="./pog-local-admin.js?v=15"></script><script defer src="./pog-admin.js?v=production-release81"></script></head>
-<body>
-<header class="hero"><div class="track" aria-hidden="true"></div><div class="wrap"><div class="brand"><span class="brand-icon">🏇</span><span>POG CLUB</span><span id="season-name" class="season" hidden></span></div><h1>みんなのPOG</h1><p>指名馬の成績と、次の出走をひとつに。</p><div id="results-freshness" class="results-freshness"></div><div id="stats" class="stats"></div></div></header>
-<main class="wrap"><nav id="season-nav" class="season-nav" aria-label="シーズン" hidden></nav><nav class="tabs" id="board-tabs" aria-label="表示切替"><button data-tab="roster" aria-pressed="true">指名馬</button><button data-tab="standings" aria-pressed="false">順位</button><button data-tab="entries" aria-pressed="false">出走予定</button><button data-tab="results" aria-pressed="false">レース結果</button><button data-tab="news" aria-pressed="false">情報更新</button></nav>
-<section id="organizer-quick" class="pog-admin pog-admin-quick" hidden></section>
-<details id="admin-tools" class="admin-tools" hidden><summary>管理者</summary>
-<p id="organizer-signin" hidden></p>
-<section id="organizer-update" hidden></section>
-</details>
-<section id="screen" aria-live="polite"></section>
-<footer>POG CLUB <span>·</span> みんなのPOG</footer></main>
-</body></html>
+<title>新みんなのPOG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #fafaf9;
+  --bg2: #f5f5f4;
+  --bg3: #e7e5e4;
+  --fg: #1c1917;
+  --fg2: #57534e;
+  --fg3: #a8a29e;
+  --accent: #16a34a;
+  --accent2: #15803d;
+  --accent-bg: #dcfce7;
+  --warn: #f59e0b;
+  --warn-bg: #fef3c7;
+  --danger: #dc2626;
+  --border: #d6d3d1;
+  --card: #ffffff;
+  --shadow: 0 1px 3px rgba(0,0,0,.1);
+  --tab-h: 60px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1917; --bg2: #292524; --bg3: #44403c;
+    --fg: #fafaf9; --fg2: #d6d3d1; --fg3: #78716c;
+    --accent: #22c55e; --accent2: #16a34a; --accent-bg: #052e16;
+    --warn: #fbbf24; --warn-bg: #2d1b00;
+    --danger: #ef4444;
+    --border: #44403c; --card: #292524;
+    --shadow: 0 1px 3px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1917; --bg2: #292524; --bg3: #44403c;
+  --fg: #fafaf9; --fg2: #d6d3d1; --fg3: #78716c;
+  --accent: #22c55e; --accent2: #16a34a; --accent-bg: #052e16;
+  --warn: #fbbf24; --warn-bg: #2d1b00;
+  --danger: #ef4444;
+  --border: #44403c; --card: #292524;
+  --shadow: 0 1px 3px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg); color: var(--fg);
+  margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+  padding-bottom: max(calc(var(--tab-h) + 8px), env(safe-area-inset-bottom,0px));
+  padding-top: 0;
+  font-size: 14px; line-height: 1.6;
+}
+h1,h2,h3 { text-wrap: balance; }
+
+/* Tab bar */
+#tabs {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: calc(var(--tab-h) + env(safe-area-inset-bottom,0px));
+  padding-bottom: env(safe-area-inset-bottom,0px);
+  background: var(--card); border-top: 1px solid var(--border);
+  display: flex; z-index: 100;
+  box-shadow: 0 -2px 8px rgba(0,0,0,.08);
+}
+.tab-btn {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px; border: none; background: none;
+  color: var(--fg3); font-family: inherit;
+  font-size: 10px; font-weight: 500;
+  cursor: pointer; padding: 6px 0 2px;
+  transition: color .15s;
+}
+.tab-btn.active { color: var(--accent); }
+.tab-icon { font-size: 20px; line-height: 1; }
+
+/* Page header */
+.page-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
+  padding: 12px 0 8px;
+  border-bottom: 1px solid var(--border);
+  margin: 0 -16px;
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+}
+.page-title {
+  font-size: 18px; font-weight: 700; margin: 0 0 2px;
+}
+.page-sub { font-size: 12px; color: var(--fg3); }
+
+/* Cards */
+.card {
+  background: var(--card); border-radius: 12px;
+  padding: 14px; margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-weight: 700; font-size: 15px; margin: 0 0 8px;
+}
+
+/* Owner selector */
+.owner-scroll {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 8px 0; margin: 0 -4px;
+  scrollbar-width: none;
+}
+.owner-scroll::-webkit-scrollbar { display: none; }
+.owner-chip {
+  flex-shrink: 0; padding: 6px 12px;
+  border-radius: 20px; border: 1.5px solid var(--border);
+  background: var(--bg2); font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.owner-chip.active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff;
+}
+
+/* Horse rows */
+.horse-row {
+  display: flex; align-items: flex-start;
+  gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--bg3);
+}
+.horse-row:last-child { border-bottom: none; }
+.horse-name { font-weight: 700; font-size: 14px; }
+.horse-pedigree { font-size: 11px; color: var(--fg3); }
+.horse-record {
+  margin-left: auto; text-align: right; flex-shrink: 0;
+}
+.record-badge {
+  display: inline-block; padding: 2px 8px;
+  border-radius: 10px; font-size: 12px; font-weight: 700;
+  background: var(--accent-bg); color: var(--accent2);
+}
+.record-detail { font-size: 11px; color: var(--fg3); margin-top: 2px; }
+
+/* Schedule item */
+.sched-item {
+  padding: 10px 0; border-bottom: 1px solid var(--bg3);
+}
+.sched-item:last-child { border-bottom: none; }
+.sched-date { font-size: 11px; color: var(--fg3); }
+.sched-race { font-size: 13px; font-weight: 500; margin-top: 2px; }
+.sched-horse { font-size: 12px; color: var(--fg2); }
+.sched-status {
+  display: inline-block; padding: 1px 6px; border-radius: 4px;
+  font-size: 11px; font-weight: 500;
+}
+.sched-status.confirmed { background: var(--accent-bg); color: var(--accent2); }
+.sched-status.planned { background: var(--warn-bg); color: #92400e; }
+
+/* Standings */
+.standing-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--bg3);
+}
+.standing-row:last-child { border-bottom: none; }
+.standing-rank {
+  font-size: 20px; font-weight: 700; min-width: 32px;
+  color: var(--fg3); text-align: center;
+}
+.standing-rank.top1 { color: #d97706; }
+.standing-rank.top2 { color: var(--fg2); }
+.standing-rank.top3 { color: #b45309; }
+.standing-owner { flex: 1; }
+.standing-name { font-weight: 700; }
+.standing-detail { font-size: 12px; color: var(--fg3); }
+.standing-wins {
+  font-size: 20px; font-weight: 700; color: var(--accent2);
+  text-align: right;
+}
+.standing-wins-label { font-size: 11px; color: var(--fg3); }
+
+/* News */
+.news-item { padding: 10px 0; border-bottom: 1px solid var(--bg3); }
+.news-item:last-child { border-bottom: none; }
+.news-horse { font-weight: 700; }
+.news-owner { font-size: 11px; color: var(--fg3); }
+.news-text { font-size: 13px; color: var(--fg2); margin-top: 4px; }
+.news-date { font-size: 11px; color: var(--fg3); }
+.result-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 6px;
+  font-size: 12px; font-weight: 700; margin-right: 4px;
+}
+.result-1 { background: #fef3c7; color: #92400e; }
+.result-2 { background: #f1f5f9; color: #475569; }
+.result-3 { background: #fff7ed; color: #9a3412; }
+.result-other { background: var(--bg2); color: var(--fg3); }
+
+/* Admin */
+.admin-section { margin-bottom: 20px; }
+.admin-title {
+  font-size: 13px; font-weight: 700; color: var(--fg3);
+  text-transform: uppercase; letter-spacing: .05em;
+  margin: 0 0 10px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 10px 16px; border-radius: 8px;
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; border: none; transition: all .15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent2); }
+.btn-secondary { background: var(--bg3); color: var(--fg); }
+.btn-secondary:hover { background: var(--border); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-full { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+input, select, textarea {
+  width: 100%; padding: 10px 12px; border-radius: 8px;
+  border: 1.5px solid var(--border); background: var(--bg);
+  color: var(--fg); font-family: inherit; font-size: 14px;
+  outline: none; transition: border-color .15s;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+}
+textarea { resize: vertical; min-height: 80px; }
+.form-group { margin-bottom: 12px; }
+.form-label { display: block; font-size: 12px; font-weight: 500; color: var(--fg2); margin-bottom: 4px; }
+
+/* GAS Setup */
+.setup-screen {
+  min-height: 60vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 20px 0;
+}
+.setup-icon { font-size: 48px; margin-bottom: 12px; }
+.setup-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.setup-desc { color: var(--fg2); margin-bottom: 20px; font-size: 14px; }
+
+/* Toast */
+#toast {
+  position: fixed; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 10px);
+  left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--fg); color: var(--bg); padding: 10px 16px;
+  border-radius: 20px; font-size: 13px; font-weight: 500;
+  z-index: 200; opacity: 0; transition: all .3s;
+  pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Collapsible history */
+.history-toggle {
+  font-size: 12px; color: var(--accent); cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px 0; background: none; border: none;
+  font-family: inherit; font-weight: 500;
+}
+.history-list { margin-top: 6px; }
+.history-entry {
+  font-size: 12px; padding: 4px 0;
+  border-top: 1px dashed var(--bg3);
+  display: flex; align-items: center; gap: 8px;
+}
+.history-date { color: var(--fg3); min-width: 60px; }
+.history-race { flex: 1; color: var(--fg2); }
+.history-finish { font-weight: 700; min-width: 32px; text-align: right; }
+
+.chip {
+  display: inline-block; padding: 2px 8px;
+  border-radius: 10px; font-size: 11px; font-weight: 500;
+  background: var(--bg2); color: var(--fg2); margin: 2px;
+}
+.chip-prov { background: var(--warn-bg); color: #92400e; }
+
+.empty-state {
+  text-align: center; padding: 40px 0; color: var(--fg3);
+}
+.empty-icon { font-size: 36px; }
+.empty-text { margin-top: 8px; }
+
+.info-banner {
+  background: var(--accent-bg); border-radius: 8px;
+  padding: 10px 12px; font-size: 13px; color: var(--accent2);
+  margin-bottom: 12px;
+}
+.warn-banner {
+  background: var(--warn-bg); border-radius: 8px;
+  padding: 10px 12px; font-size: 13px; color: #92400e;
+  margin-bottom: 12px;
+}
+</style>
+
+<div id="app">
+  <div style="padding:40px;text-align:center;">読み込み中...</div>
+</div>
+
+<nav id="tabs">
+  <button class="tab-btn active" onclick="switchTab('horses')" id="tab-horses">
+    <span class="tab-icon">🐎</span>指名馬
+  </button>
+  <button class="tab-btn" onclick="switchTab('standings')" id="tab-standings">
+    <span class="tab-icon">🏆</span>順位
+  </button>
+  <button class="tab-btn" onclick="switchTab('schedule')" id="tab-schedule">
+    <span class="tab-icon">📅</span>今週
+  </button>
+  <button class="tab-btn" onclick="switchTab('news')" id="tab-news">
+    <span class="tab-icon">📰</span>ニュース
+  </button>
+  <button class="tab-btn" onclick="switchTab('admin')" id="tab-admin">
+    <span class="tab-icon">⚙️</span>管理
+  </button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+// ===== SEED DATA =====
+const SEED = {
+  meta: {season:"2026-2027",reviewedWeekend:"11/14〜15",checkedAt:"2026-11-16"},
+  owners: ["ふじえもん","コージマン","だーはまww","うのやん","武yan","みっつんペーパー","しとだ","カノン3476"],
+  horses: [
+    // ふじえもん
+    {name:"アンベールフォート",sire:"イスラボニータ",dam:"インディアマントゥアナ",owner:"ふじえもん",record:[0,0,0,0],points:0,nextDate:"2026-11-23",nextRace:"東京 芝1600m 牝馬限定新馬・T.マーカンド予定",nextStatus:"予定"},
+    {name:"コルシャヴィート",sire:"モーリス",dam:"ケイティーズハート",owner:"ふじえもん",record:[0,0,0,0],points:0},
+    {name:"サンタンジェロ",sire:"エピファネイア",dam:"モアナアネラ",owner:"ふじえもん",record:[1,0,0,2],points:9300000,nextDate:"2026-11-21",nextRace:"京都9R 秋明菊賞 芝1400m（特別登録・出走未確定）",nextStatus:"予定"},
+    {name:"スノーウィスパー",sire:"ニューイヤーズデイ",dam:"ブチコ",owner:"ふじえもん",record:[0,0,0,1],points:0},
+    {name:"ソブリオ",sire:"キタサンブラック",dam:"ノームコア",owner:"ふじえもん",record:[1,0,0,0],points:7800000,recentResult:"11/14 京都5R 新馬 1着",recentDate:"2026-11-14"},
+    {name:"ノヴァヴェローチェ",sire:"エフフォーリア",dam:"チャイマックス",owner:"ふじえもん",record:[1,0,0,0],points:7800000,nextDate:"2026-11-28",nextRace:"京都 京都2歳S 芝2000m（10/22報道の予定）",nextStatus:"予定"},
+    {name:"ヒシホライゾン",sire:"コントレイル",dam:"イスパニダ",owner:"ふじえもん",record:[0,1,0,1],points:3690000},
+    {name:"ヤングリッチ",sire:"レイデオロ",dam:"フォエヴァーダーリング",owner:"ふじえもん",record:[0,0,1,0],points:2000000},
+    {name:"ユタライト",sire:"ロードカナロア",dam:"ユナカイト",owner:"ふじえもん",record:[0,0,0,3],points:0},
+    {name:"母ミュージアムヒル24",sire:"ロードカナロア",dam:"ミュージアムヒル",owner:"ふじえもん",record:[0,0,0,0],points:0,provisional:true},
+    // コージマン
+    {name:"アステリアドンナ",sire:"エピファネイア",dam:"ジェンティルドンナ",owner:"コージマン",record:[0,0,0,0],points:0},
+    {name:"キングリア",sire:"エピファネイア",dam:"リアアメリア",owner:"コージマン",record:[1,0,0,0],points:7800000,nextDate:"2026-11-23",nextRace:"東京11R 東スポ杯2歳S 芝1800m（特別登録・出走未確定）",nextStatus:"予定"},
+    {name:"ダノンダックス",sire:"サートゥルナーリア",dam:"ヤンキーローズ",owner:"コージマン",record:[1,1,0,0],points:9000000,nextDate:"2026-11-23",nextRace:"東京11R 東スポ杯2歳S 芝1800m（特別登録・出走未確定）",nextStatus:"予定"},
+    {name:"ダノンチャンピオン",sire:"ホットロッドチャーリー",dam:"トップデサイル",owner:"コージマン",record:[0,0,0,3],points:2090000},
+    {name:"ディヴァインスペル",sire:"エピファネイア",dam:"フローレスマジック",owner:"コージマン",record:[0,0,0,0],points:0},
+    {name:"ノイエルング",sire:"サートゥルナーリア",dam:"クロノジェネシス",owner:"コージマン",record:[0,1,0,0],points:3100000},
+    {name:"ミッドナイトフレア",sire:"ポエティックフレア",dam:"ノチェブランカ",owner:"コージマン",record:[0,0,0,1],points:0},
+    {name:"カマラデロボス",sire:"リオンディーズ",dam:"ロカ",owner:"コージマン",record:[0,0,0,0],points:0},
+    {name:"ラニアケア",sire:"キタサンブラック",dam:"サザンスターズ",owner:"コージマン",record:[0,0,1,1],points:1500000},
+    {name:"フロムザブルー",sire:"マカヒキ",dam:"デロングスター",owner:"コージマン",record:[0,0,0,0],points:0,formerName:"母デロングスター24"},
+    // だーはまww
+    {name:"アルデオリエンス",sire:"キタサンブラック",dam:"エトワール2",owner:"だーはまww",record:[0,0,0,0],points:0},
+    {name:"ジャスティンモナコ",sire:"キタサンブラック",dam:"アントパール",owner:"だーはまww",record:[0,0,0,0],points:0},
+    {name:"ジュンキング",sire:"キタサンブラック",dam:"ジャウスター",owner:"だーはまww",record:[0,0,0,1],points:1200000},
+    {name:"セントベルナール",sire:"キズナ",dam:"ヴォーセル",owner:"だーはまww",record:[0,0,0,0],points:0},
+    {name:"フェニックスロール",sire:"コントレイル",dam:"コスモポリタンクイーン",owner:"だーはまww",record:[1,0,0,1],points:7100000,recentResult:"11/14 東京2R 2歳未勝利 1着",recentDate:"2026-11-14"},
+    {name:"ブレイクガール",sire:"キズナ",dam:"ラッキーダイム",owner:"だーはまww",record:[1,1,0,2],points:9500000},
+    {name:"ベラジオパンテーラ",sire:"キズナ",dam:"ダイワダッチェス",owner:"だーはまww",record:[0,0,0,0],points:0},
+    {name:"メアグローリア",sire:"サリオス",dam:"アンティフォナ",owner:"だーはまww",record:[0,1,1,0],points:4600000},
+    {name:"ラガリーガ",sire:"キズナ",dam:"ラサルダン",owner:"だーはまww",record:[1,0,0,2],points:5900000},
+    {name:"レジューノワール",sire:"キタサンブラック",dam:"アーモンドアイ",owner:"だーはまww",record:[0,0,0,0],points:0},
+    // うのやん
+    {name:"ウィクフォード",sire:"キタサンブラック",dam:"ウィクトーリア",owner:"うのやん",record:[0,1,0,1],points:3690000},
+    {name:"ヴェルバーニア",sire:"キタサンブラック",dam:"アドマイヤローザ",owner:"うのやん",record:[0,0,3,0],points:5000000},
+    {name:"キューティボンド",sire:"サートゥルナーリア",dam:"コーステッド",owner:"うのやん",record:[1,0,0,1],points:13800000,recentResult:"11/14 京都 デイリー杯2歳S（GII） 4着",recentDate:"2026-11-14"},
+    {name:"ジーティーギャング",sire:"キタサンブラック",dam:"セリエンホルデ",owner:"うのやん",record:[0,0,1,0],points:2000000},
+    {name:"ジャンゴッド",sire:"キタサンブラック",dam:"マーゴットディド",owner:"うのやん",record:[0,1,0,2],points:2990000},
+    {name:"タクティシアン",sire:"サリオス",dam:"モルジアナ",owner:"うのやん",record:[1,0,0,1],points:7800000},
+    {name:"プロテウス",sire:"キタサンブラック",dam:"アットザシーサイド",owner:"うのやん",record:[0,0,0,1],points:1200000},
+    {name:"ベルコート",sire:"サートゥルナーリア",dam:"ウェイヴェルアベニュー",owner:"うのやん",record:[0,0,1,0],points:2000000},
+    {name:"ラトナジャーラ",sire:"サートゥルナーリア",dam:"シンハライト",owner:"うのやん",record:[0,0,0,0],points:0},
+    {name:"クロワゼレドワ",sire:"キタサンブラック",dam:"ブラインドラック",owner:"うのやん",record:[0,0,0,0],points:0,formerName:"ブラインドラックの24"},
+    // 武yan
+    {name:"エリカプロヴァンス",sire:"キタサンブラック",dam:"チェロキーメイドン",owner:"武yan",record:[0,0,0,0],points:0},
+    {name:"キトゥンズクラフト",sire:"オルフェーヴル",dam:"ダンスウィズキトゥン",owner:"武yan",record:[1,0,0,1],points:8940000,recentResult:"11/15 京都9R 黄菊賞 5着",recentDate:"2026-11-15"},
+    {name:"クロダテ",sire:"キタサンブラック",dam:"ファッショニスタ",owner:"武yan",record:[0,2,0,0],points:5500000,recentResult:"11/14 東京3R 2歳未勝利 2着",recentDate:"2026-11-14"},
+    {name:"シェーンリヒト",sire:"エフフォーリア",dam:"シェーングランツ",owner:"武yan",record:[1,0,1,0],points:7900000},
+    {name:"スタニスラス",sire:"キタサンブラック",dam:"マルシュロレーヌ",owner:"武yan",record:[0,1,0,0],points:3100000},
+    {name:"ヒシレガシー",sire:"キタサンブラック",dam:"ラビットラン",owner:"武yan",record:[0,0,0,0],points:0},
+    {name:"ポーラールート",sire:"キタサンブラック",dam:"ジェットセッティング",owner:"武yan",record:[0,0,0,1],points:0},
+    {name:"母フューチャーベース24",sire:"ポエティックフレア",dam:"フューチャーベース",owner:"武yan",record:[0,0,0,0],points:0,provisional:true},
+    {name:"ログポーズ",sire:"キタサンブラック",dam:"プティフォリー",owner:"武yan",record:[0,0,0,0],points:0,formerName:"母プティフォリー24"},
+    {name:"マルケジーナ",sire:"キタサンブラック",dam:"マルケッサ",owner:"武yan",record:[0,0,0,0],points:0,formerName:"母マルケッサ24"},
+    // みっつんペーパー
+    {name:"イルリサット",sire:"キズナ",dam:"アエロリット",owner:"みっつんペーパー",record:[0,1,0,0],points:3100000},
+    {name:"エターナルバラード",sire:"ロードカナロア",dam:"バラーディスト",owner:"みっつんペーパー",record:[0,0,0,2],points:0},
+    {name:"オールシティキング",sire:"Flightline",dam:"セルフレスリー",owner:"みっつんペーパー",record:[0,0,0,0],points:0},
+    {name:"ダイナマイク",sire:"キタサンブラック",dam:"シンプリーラヴィシング",owner:"みっつんペーパー",record:[0,0,0,2],points:2090000},
+    {name:"ハッピーダイフゴー",sire:"キズナ",dam:"リリーズキャンドル",owner:"みっつんペーパー",record:[0,0,0,0],points:0},
+    {name:"ホウオウモノポリー",sire:"キズナ",dam:"インカーヴィル",owner:"みっつんペーパー",record:[1,0,0,1],points:9600000,nextDate:"2026-12-12",nextRace:"阪神 エリカ賞（10/21報道の予定）",nextStatus:"予定"},
+    {name:"マルスレジーナ",sire:"サートゥルナーリア",dam:"マルシアーノ",owner:"みっつんペーパー",record:[0,0,0,2],points:1790000},
+    {name:"リボンロード",sire:"リオンディーズ",dam:"ジュベルアリ",owner:"みっつんペーパー",record:[0,0,0,1],points:780000},
+    {name:"レッジェランツァ",sire:"シスキン",dam:"エレヴァテッツァ",owner:"みっつんペーパー",record:[0,0,0,2],points:1200000},
+    {name:"エムズビヨンド",sire:"キタサンブラック",dam:"モシーン",owner:"みっつんペーパー",record:[0,0,0,0],points:0,formerName:"母モシーン24"},
+    // しとだ
+    {name:"エウゲニオス",sire:"エフフォーリア",dam:"ローズノーブル",owner:"しとだ",record:[0,1,0,0],points:3100000},
+    {name:"エクアトーレ",sire:"キタサンブラック",dam:"シャトーブランシュ",owner:"しとだ",record:[1,0,0,0],points:7800000},
+    {name:"ククイプカ",sire:"マカヒキ",dam:"アパパネ",owner:"しとだ",record:[0,0,0,0],points:0},
+    {name:"ジェニスタ",sire:"サートゥルナーリア",dam:"キラーグレイシス",owner:"しとだ",record:[0,0,0,0],points:0},
+    {name:"スターリーフライト",sire:"コントレイル",dam:"ヤングスター",owner:"しとだ",record:[0,0,0,0],points:0},
+    {name:"スプレマレイナ",sire:"モーリス",dam:"グランアレグリア",owner:"しとだ",record:[0,1,0,0],points:3100000,recentResult:"11/14 東京6R 新馬 2着",recentDate:"2026-11-14"},
+    {name:"ダノンデスティニー",sire:"キタサンブラック",dam:"コンヴィクション2",owner:"しとだ",record:[0,0,1,0],points:2000000},
+    {name:"ドラゴンバルド",sire:"コントレイル",dam:"メチャコルタ",owner:"しとだ",record:[1,1,0,0],points:12400000,nextDate:"2026-11-28",nextRace:"京都 京都2歳S 芝2000m・J.モレイラ予定",nextStatus:"予定"},
+    {name:"プルヴィナル",sire:"モーリス",dam:"クルミナル",owner:"しとだ",record:[2,0,0,0],points:39800000,nextDate:"2026-12-13",nextRace:"阪神 阪神JF 芝1600m（状態次第で検討）",nextStatus:"予定"},
+    {name:"ラッキースパークル",sire:"エピファネイア",dam:"ラッキーライラック",owner:"しとだ",record:[0,0,1,0],points:2000000},
+    // カノン3476
+    {name:"アスクレコードモア",sire:"エピファネイア",dam:"カリーナミア",owner:"カノン3476",record:[0,0,0,0],points:0},
+    {name:"エルドボルグ",sire:"キタサンブラック",dam:"コンサートホール",owner:"カノン3476",record:[1,0,0,0],points:7800000},
+    {name:"オンユアマークス",sire:"キズナ",dam:"トレンドハンター",owner:"カノン3476",record:[1,0,1,0],points:7900000,nextDate:"2026-11-23",nextRace:"東京11R 東スポ杯2歳S 芝1800m（特別登録・出走未確定）",nextStatus:"予定"},
+    {name:"チェスティーノ",sire:"エフフォーリア",dam:"チェッキーノ",owner:"カノン3476",record:[1,0,0,0],points:7800000},
+    {name:"チャランダマルツ",sire:"サートゥルナーリア",dam:"マイエンフェルト",owner:"カノン3476",record:[1,0,0,0],points:7800000},
+    {name:"トゥーレジット",sire:"シスキン",dam:"レネットグルーヴ",owner:"カノン3476",record:[0,1,0,0],points:3100000},
+    {name:"ノヴァルクス",sire:"エフフォーリア",dam:"ブランノワール",owner:"カノン3476",record:[1,0,0,0],points:7800000},
+    {name:"フォーセブンライズ",sire:"Kingman",dam:"ドリームローパー",owner:"カノン3476",record:[0,0,0,1],points:0,recentResult:"11/15 京都5R 2歳新馬 9着",recentDate:"2026-11-15"},
+    {name:"リスグロワール",sire:"サートゥルナーリア",dam:"リスグラシュー",owner:"カノン3476",record:[1,0,0,1],points:7800000,nextDate:"2026-12-13",nextRace:"阪神 阪神JF 芝1600m（11/13報道の予定）",nextStatus:"予定"},
+    {name:"レイデアルマス",sire:"ドレフォン",dam:"タッチングスピーチ",owner:"カノン3476",record:[0,0,0,3],points:0}
+  ],
+  histories: {
+    "サンタンジェロ":[{date:"2026-08-30",race:"中京 中京2歳S（GIII）",finish:"5着"},{date:"2026-07-26",race:"中京 2歳未勝利",finish:"1着"},{date:"2026-06-20",race:"阪神 2歳新馬",finish:"6着"}],
+    "スノーウィスパー":[{date:"2026-06-20",race:"函館 2歳新馬",finish:"6着"}],
+    "ソブリオ":[{date:"2026-11-14",race:"京都5R 新馬",finish:"1着"}],
+    "ノヴァヴェローチェ":[{date:"2026-07-26",race:"札幌 2歳新馬",finish:"1着"}],
+    "ヒシホライゾン":[{date:"2026-10-25",race:"東京 2歳未勝利",finish:"5着"},{date:"2026-10-03",race:"東京 2歳新馬",finish:"2着"}],
+    "ヤングリッチ":[{date:"2026-10-18",race:"京都 2歳新馬",finish:"3着"}],
+    "ユタライト":[{date:"2026-11-08",race:"福島 2歳未勝利",finish:"16着"},{date:"2026-08-16",race:"新潟 2歳未勝利",finish:"13着"},{date:"2026-06-13",race:"東京 2歳新馬",finish:"6着"}],
+    "キングリア":[{date:"2026-09-21",race:"阪神 2歳新馬",finish:"1着"}],
+    "ダノンダックス":[{date:"2026-10-04",race:"東京 2歳未勝利",finish:"1着"},{date:"2026-07-26",race:"新潟 2歳新馬",finish:"2着"}],
+    "ダノンチャンピオン":[{date:"2026-11-07",race:"京都3R 2歳未勝利",finish:"6着"},{date:"2026-10-18",race:"京都 2歳未勝利",finish:"4着"},{date:"2026-07-26",race:"中京 2歳新馬",finish:"4着"}],
+    "ノイエルング":[{date:"2026-10-25",race:"京都 2歳新馬",finish:"2着"}],
+    "ミッドナイトフレア":[{date:"2026-07-05",race:"福島 2歳新馬",finish:"6着"}],
+    "メアグローリア":[{date:"2026-07-26",race:"中京 2歳未勝利",finish:"3着"},{date:"2026-06-13",race:"阪神 2歳新馬",finish:"2着"}],
+    "ラニアケア":[{date:"2026-11-01",race:"東京 2歳未勝利",finish:"3着"},{date:"2026-10-11",race:"東京 2歳新馬",finish:"6着"}],
+    "ジュンキング":[{date:"2026-10-04",race:"京都 2歳新馬",finish:"4着"}],
+    "フェニックスロール":[{date:"2026-11-14",race:"東京2R 2歳未勝利",finish:"1着"},{date:"2026-10-24",race:"東京 2歳新馬",finish:"4着"}],
+    "ブレイクガール":[{date:"2026-10-25",race:"京都 萩ステークス",finish:"7着"},{date:"2026-09-13",race:"阪神 2歳未勝利",finish:"1着"},{date:"2026-07-18",race:"小倉 2歳未勝利",finish:"2着"},{date:"2026-06-21",race:"阪神 2歳新馬",finish:"4着"}],
+    "ラガリーガ":[{date:"2026-10-17",race:"東京 アイビーS",finish:"7着"},{date:"2026-08-09",race:"新潟 2歳未勝利",finish:"1着"},{date:"2026-06-21",race:"東京 2歳新馬",finish:"8着"}],
+    "ウィクフォード":[{date:"2026-10-03",race:"京都 2歳未勝利",finish:"5着"},{date:"2026-07-12",race:"福島 2歳新馬",finish:"2着"}],
+    "ヴェルバーニア":[{date:"2026-10-25",race:"東京 2歳未勝利",finish:"3着"},{date:"2026-10-11",race:"東京 2歳未勝利",finish:"3着"},{date:"2026-07-19",race:"福島 2歳新馬",finish:"3着"}],
+    "キューティボンド":[{date:"2026-11-14",race:"京都 デイリー杯2歳S（GII）",finish:"4着"},{date:"2026-10-10",race:"京都 2歳新馬",finish:"1着"}],
+    "ジーティーギャング":[{date:"2026-10-04",race:"京都 2歳新馬",finish:"3着"}],
+    "ジャンゴッド":[{date:"2026-10-10",race:"京都 2歳未勝利",finish:"2着"},{date:"2026-10-04",race:"京都 2歳未勝利",finish:"5着"},{date:"2026-07-05",race:"小倉 2歳新馬",finish:"8着"}],
+    "タクティシアン":[{date:"2026-10-18",race:"東京 2歳1勝クラス",finish:"6着"},{date:"2026-06-21",race:"東京 2歳新馬",finish:"1着"}],
+    "プロテウス":[{date:"2026-08-23",race:"新潟 2歳新馬",finish:"4着"}],
+    "ベルコート":[{date:"2026-08-02",race:"中京 2歳新馬",finish:"3着"}],
+    "キトゥンズクラフト":[{date:"2026-11-15",race:"京都9R 黄菊賞",finish:"5着"},{date:"2026-08-23",race:"中京 2歳新馬",finish:"1着"}],
+    "クロダテ":[{date:"2026-11-14",race:"東京3R 2歳未勝利",finish:"2着"},{date:"2026-07-04",race:"福島 2歳新馬",finish:"2着"}],
+    "シェーンリヒト":[{date:"2026-11-08",race:"東京3R 2歳未勝利",finish:"1着"},{date:"2026-08-01",race:"新潟 2歳新馬",finish:"3着"}],
+    "スタニスラス":[{date:"2026-11-07",race:"京都6R 2歳新馬",finish:"2着"}],
+    "ポーラールート":[{date:"2026-09-05",race:"札幌 2歳新馬",finish:"8着"}],
+    "イルリサット":[{date:"2026-08-30",race:"札幌 2歳新馬",finish:"2着"}],
+    "エターナルバラード":[{date:"2026-11-07",race:"東京 2歳未勝利",finish:"8着"},{date:"2026-09-27",race:"阪神 2歳新馬",finish:"8着"}],
+    "ダイナマイク":[{date:"2026-09-27",race:"阪神 2歳未勝利",finish:"4着"},{date:"2026-06-14",race:"阪神 2歳新馬",finish:"4着"}],
+    "ホウオウモノポリー":[{date:"2026-10-17",race:"東京 アイビーS（L）",finish:"5着"},{date:"2026-08-01",race:"新潟 2歳新馬",finish:"1着"}],
+    "マルスレジーナ":[{date:"2026-10-12",race:"東京 2歳未勝利",finish:"5着"},{date:"2026-08-16",race:"新潟 2歳新馬",finish:"4着"}],
+    "リボンロード":[{date:"2026-08-15",race:"新潟 2歳新馬",finish:"5着"}],
+    "レッジェランツァ":[{date:"2026-10-10",race:"東京 2歳未勝利",finish:"7着"},{date:"2026-06-28",race:"福島 2歳新馬",finish:"4着"}],
+    "エウゲニオス":[{date:"2026-11-08",race:"東京5R 2歳新馬",finish:"2着"}],
+    "エクアトーレ":[{date:"2026-10-31",race:"東京5R 2歳新馬",finish:"1着"}],
+    "スプレマレイナ":[{date:"2026-11-14",race:"東京6R 2歳新馬",finish:"2着"}],
+    "ダノンデスティニー":[{date:"2026-11-08",race:"京都5R 2歳新馬",finish:"3着"}],
+    "ドラゴンバルド":[{date:"2026-10-10",race:"京都 紫菊賞",finish:"2着"},{date:"2026-08-09",race:"中京 2歳新馬",finish:"1着"}],
+    "プルヴィナル":[{date:"2026-10-24",race:"東京 アルテミスS（GIII）",finish:"1着"},{date:"2026-09-19",race:"中山 2歳新馬",finish:"1着"}],
+    "ラッキースパークル":[{date:"2026-06-28",race:"福島 2歳新馬",finish:"3着"}],
+    "エルドボルグ":[{date:"2026-07-12",race:"小倉 2歳新馬",finish:"1着"}],
+    "オンユアマークス":[{date:"2026-10-11",race:"京都 2歳未勝利",finish:"1着"},{date:"2026-06-14",race:"阪神 2歳新馬",finish:"3着"}],
+    "チェスティーノ":[{date:"2026-08-30",race:"新潟 2歳新馬",finish:"1着"}],
+    "チャランダマルツ":[{date:"2026-07-19",race:"福島 2歳新馬",finish:"1着"}],
+    "トゥーレジット":[{date:"2026-08-02",race:"中京 2歳新馬",finish:"2着"}],
+    "ノヴァルクス":[{date:"2026-10-25",race:"東京 2歳新馬",finish:"1着"}],
+    "フォーセブンライズ":[{date:"2026-11-15",race:"京都 2歳新馬",finish:"9着"}],
+    "リスグロワール":[{date:"2026-10-24",race:"東京 アルテミスS（GIII）",finish:"8着"},{date:"2026-09-06",race:"阪神 2歳新馬",finish:"1着"}],
+    "レイデアルマス":[{date:"2026-10-03",race:"京都 2歳未勝利",finish:"9着"},{date:"2026-08-29",race:"中京 2歳未勝利",finish:"9着"},{date:"2026-06-21",race:"東京 2歳新馬",finish:"11着"}]
+  }
+};
+
+// ===== APP STATE =====
+const state = {
+  tab: 'horses',
+  owner: 0,
+  gasUrl: '',
+  isAdmin: false,
+  data: null,
+  loading: false,
+  adminView: 'menu',
+  expandedHorse: null,
+  chatGptPrompt: null,
+  chatGptResponse: ''
+};
+
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbx4_ilGLSvyuqUhT62WMF3ZvRPeQHIOiACUFp0lgoj3Ofe4CK8USBWy73jiAn-Y09Tzcw/exec';
+
+function initState() {
+  try {
+    state.gasUrl = localStorage.getItem('pog_gas_url') || DEFAULT_GAS_URL;
+  } catch(e) {
+    state.gasUrl = DEFAULT_GAS_URL;
+  }
+}
+
+// ===== GAS API =====
+async function gasGet() {
+  const res = await fetch(state.gasUrl);
+  if (!res.ok) throw new Error('接続エラー');
+  const data = await res.json();
+  return data;
+}
+
+async function gasPost(action, password, data) {
+  const payload = JSON.stringify({action, password, data});
+  const body = new URLSearchParams();
+  body.set('payload', payload);
+  const res = await fetch(state.gasUrl, {method:'POST', body});
+  if (!res.ok) throw new Error('送信エラー');
+  const result = await res.json();
+  if (!result.ok) throw new Error(result.error || 'エラーが発生しました');
+  return result;
+}
+
+// ===== DATA HELPERS =====
+function totalRaces(horse) {
+  if (!horse.record) return 0;
+  return horse.record.reduce((a,b)=>a+b,0);
+}
+function totalWins(horse) {
+  return horse.record ? horse.record[0] : 0;
+}
+function recordStr(horse) {
+  const r = horse.record;
+  if (!r) return '-';
+  const total = r.reduce((a,b)=>a+b,0);
+  if (total === 0) return '未出走';
+  return `${total}戦${r[0]}勝`;
+}
+function recordDetail(horse) {
+  const r = horse.record;
+  if (!r) return '';
+  const total = r.reduce((a,b)=>a+b,0);
+  if (total === 0) return '';
+  return `${r[0]}勝${r[1]}着${r[2]}着${r[3]}着外`;
+}
+function getOwnerHorses(ownerName) {
+  return (state.data||SEED).horses.filter(h=>h.owner===ownerName);
+}
+function getOwnerStats(ownerName) {
+  const horses = getOwnerHorses(ownerName);
+  const wins = horses.reduce((s,h)=>s+totalWins(h),0);
+  const races = horses.reduce((s,h)=>s+totalRaces(h),0);
+  const pts = horses.reduce((s,h)=>s+(h.points||0),0);
+  return {wins,races,pts,horses};
+}
+function getAllStandings() {
+  const owners = (state.data||SEED).owners;
+  return owners.map(o=>{
+    const stats = getOwnerStats(o);
+    return {...stats, owner:o};
+  }).sort((a,b)=>b.pts-a.pts||b.wins-a.wins);
+}
+function getScheduleHorses() {
+  const horses = (state.data||SEED).horses;
+  return horses.filter(h=>h.nextDate).sort((a,b)=>(a.nextDate||'').localeCompare(b.nextDate||''));
+}
+function getNewsHorses() {
+  const horses = (state.data||SEED).horses;
+  const hasHistory = (name) => {
+    const hist = (state.data||SEED).histories;
+    return hist && hist[name] && hist[name].length > 0;
+  };
+  return horses.filter(h=>h.recentResult||h.news||hasHistory(h.name));
+}
+function getFinishClass(finish) {
+  if (finish==='1着') return 'result-1';
+  if (finish==='2着') return 'result-2';
+  if (finish==='3着') return 'result-3';
+  return 'result-other';
+}
+function formatPts(pts) {
+  if (!pts) return '-';
+  if (pts >= 1e8) return (pts/1e8).toFixed(1)+'億';
+  if (pts >= 1e4) return (pts/1e4).toFixed(0)+'万';
+  return pts+'円';
+}
+
+// ===== TOAST =====
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2500);
+}
+
+// ===== TAB SWITCHING =====
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  renderApp();
+}
+
+// ===== RENDER =====
+function renderApp() {
+  const app = document.getElementById('app');
+  if (!state.gasUrl) {
+    app.innerHTML = renderSetup();
+    return;
+  }
+  if (state.loading) {
+    app.innerHTML = '<div style="padding:60px;text-align:center;">読み込み中...</div>';
+    return;
+  }
+  switch(state.tab) {
+    case 'horses': app.innerHTML = renderHorses(); break;
+    case 'standings': app.innerHTML = renderStandings(); break;
+    case 'schedule': app.innerHTML = renderSchedule(); break;
+    case 'news': app.innerHTML = renderNews(); break;
+    case 'admin': app.innerHTML = renderAdmin(); break;
+  }
+}
+
+// ===== SETUP SCREEN =====
+function renderSetup() {
+  return `
+<div class="setup-screen">
+  <div class="setup-icon">🏇</div>
+  <div class="setup-title">新みんなのPOG</div>
+  <div class="setup-desc">
+    Google Apps Script URLを設定してください。<br>
+    または既存データで表示することもできます。
+  </div>
+  <div style="width:100%;max-width:400px;text-align:left;">
+    <div class="form-group">
+      <label class="form-label">Google Apps Script URL</label>
+      <input type="url" id="setup-url" placeholder="https://script.google.com/macros/s/..."
+        style="margin-bottom:8px;">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="saveGasUrl()">
+      接続して開始
+    </button>
+    <div style="text-align:center;margin:12px 0;color:var(--fg3);font-size:12px;">または</div>
+    <button class="btn btn-secondary btn-full" onclick="useLocalData()">
+      データなしで表示（閲覧のみ）
+    </button>
+  </div>
+  <div style="margin-top:20px;font-size:12px;color:var(--fg3);max-width:400px;">
+    ※GASの設定方法は管理者にご確認ください
+  </div>
+</div>`;
+}
+
+function saveGasUrl() {
+  const url = document.getElementById('setup-url').value.trim();
+  if (!url) { toast('URLを入力してください'); return; }
+  if (!url.startsWith('https://script.google.com')) {
+    toast('Google Apps Script のURLを入力してください'); return;
+  }
+  state.gasUrl = url;
+  try { localStorage.setItem('pog_gas_url', url); } catch(e){}
+  loadData();
+}
+
+function useLocalData() {
+  state.gasUrl = 'LOCAL';
+  state.data = null;
+  try { localStorage.setItem('pog_gas_url', 'LOCAL'); } catch(e){}
+  renderApp();
+}
+
+// ===== LOAD DATA =====
+async function loadData() {
+  if (state.gasUrl === 'LOCAL') { state.data = null; renderApp(); return; }
+  state.loading = true;
+  renderApp();
+  try {
+    const remote = await gasGet();
+    if (remote.horses && remote.horses.length > 0) {
+      state.data = remote;
+    } else {
+      state.data = SEED;
+    }
+  } catch(e) {
+    console.error(e);
+    toast('接続エラー。ローカルデータで表示します');
+    state.data = SEED;
+  }
+  state.loading = false;
+  renderApp();
+}
+
+// ===== HORSES TAB =====
+function renderHorses() {
+  const data = state.data || SEED;
+  const owners = data.owners;
+  const sel = state.owner;
+  const owner = owners[sel];
+  const horses = getOwnerHorses(owner);
+  const stats = getOwnerStats(owner);
+  const histories = data.histories || SEED.histories || {};
+
+  const chips = owners.map((o,i)=>`
+    <button class="owner-chip ${i===sel?'active':''}" onclick="selectOwner(${i})">${o}</button>
+  `).join('');
+
+  const horseRows = horses.map(h=>{
+    const rec = recordStr(h);
+    const detail = recordDetail(h);
+    const isExp = state.expandedHorse === h.name;
+    const hist = histories[h.name];
+    const nextInfo = h.nextDate ? `<div style="margin-top:4px;font-size:11px;color:var(--accent2);">
+      📅 ${h.nextDate} ${h.nextRace||''}</div>` : '';
+    const histHtml = hist && hist.length > 0 ? `
+      <button class="history-toggle" onclick="toggleHistory('${h.name}',event)">
+        ${isExp?'▲':'▼'} 戦績一覧（${hist.length}戦）
+      </button>
+      ${isExp ? `<div class="history-list">
+        ${hist.map(e=>`<div class="history-entry">
+          <span class="history-date">${e.date.slice(5).replace('-','/')}</span>
+          <span class="history-race">${e.race}</span>
+          <span class="history-finish ${getFinishClass(e.finish)}" style="padding:1px 4px;border-radius:4px;font-size:11px;">${e.finish}</span>
+        </div>`).join('')}
+      </div>` : ''}
+    ` : '';
+    const tags = [];
+    if (h.provisional) tags.push('<span class="chip chip-prov">仮名</span>');
+    if (h.formerName) tags.push(`<span class="chip">旧:${h.formerName}</span>`);
+
+    return `<div class="horse-row" style="flex-direction:column;gap:4px;padding:12px 0;">
+      <div style="display:flex;align-items:flex-start;gap:8px;">
+        <div style="flex:1;">
+          <div class="horse-name">${h.name}</div>
+          <div class="horse-pedigree">父${h.sire} 母${h.dam}</div>
+          ${tags.join('')}
+          ${nextInfo}
+        </div>
+        <div class="horse-record">
+          <div class="record-badge">${rec}</div>
+          ${detail?`<div class="record-detail">${detail}</div>`:''}
+          ${h.points?`<div class="record-detail">${formatPts(h.points)}</div>`:''}
+        </div>
+      </div>
+      ${histHtml}
+    </div>`;
+  }).join('');
+
+  return `
+<div class="page-header">
+  <div class="page-title">指名馬</div>
+  <div class="page-sub">${stats.races}戦${stats.wins}勝 / 合計${formatPts(stats.pts)}</div>
+</div>
+<div style="padding-top:8px;">
+  <div class="owner-scroll">${chips}</div>
+  <div>${horseRows}</div>
+</div>`;
+}
+
+function selectOwner(i) {
+  state.owner = i;
+  state.expandedHorse = null;
+  renderApp();
+}
+
+function toggleHistory(name, e) {
+  e.stopPropagation();
+  state.expandedHorse = state.expandedHorse === name ? null : name;
+  renderApp();
+}
+
+// ===== STANDINGS TAB =====
+function renderStandings() {
+  const standings = getAllStandings();
+  const rows = standings.map((s,i)=>{
+    const rank = i+1;
+    const cls = rank===1?'top1':rank===2?'top2':rank===3?'top3':'';
+    const horses = s.horses;
+    const topHorse = horses.filter(h=>totalWins(h)>0).sort((a,b)=>b.points-a.points)[0];
+    return `<div class="standing-row">
+      <div class="standing-rank ${cls}">${rank}</div>
+      <div class="standing-owner">
+        <div class="standing-name">${s.owner}</div>
+        <div class="standing-detail">${s.races}戦${s.wins}勝${topHorse?` ★${topHorse.name}`:''}</div>
+      </div>
+      <div>
+        <div class="standing-wins" style="font-size:16px;">${s.wins}勝</div>
+        <div class="standing-wins-label">${formatPts(s.pts)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const totalWinsAll = standings.reduce((s,o)=>s+o.wins,0);
+  const totalRacesAll = standings.reduce((s,o)=>s+o.races,0);
+
+  return `
+<div class="page-header">
+  <div class="page-title">順位表</div>
+  <div class="page-sub">総計 ${totalRacesAll}戦${totalWinsAll}勝</div>
+</div>
+<div style="padding-top:8px;">
+  <div class="card">${rows}</div>
+  <div style="font-size:12px;color:var(--fg3);text-align:center;padding:4px 0;">
+    ※賞金（JRA本賞金）順で表示
+  </div>
+</div>`;
+}
+
+// ===== SCHEDULE TAB =====
+function renderSchedule() {
+  const horses = getScheduleHorses();
+  if (horses.length === 0) {
+    return `<div class="page-header">
+      <div class="page-title">今週の出走予定</div>
+    </div>
+    <div class="empty-state">
+      <div class="empty-icon">📅</div>
+      <div class="empty-text">出走予定の馬はありません</div>
+    </div>`;
+  }
+
+  // Group by date
+  const byDate = {};
+  horses.forEach(h => {
+    const d = h.nextDate || '未定';
+    if (!byDate[d]) byDate[d] = [];
+    byDate[d].push(h);
+  });
+
+  const sections = Object.entries(byDate).map(([date, hs])=>{
+    const items = hs.map(h=>`
+      <div class="sched-item">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="sched-horse">${h.owner}</div>
+          <span class="sched-status ${h.nextStatus==='確定'?'confirmed':'planned'}">
+            ${h.nextStatus||'予定'}
+          </span>
+        </div>
+        <div class="sched-race">${h.name}　${h.nextRace||''}</div>
+      </div>
+    `).join('');
+    return `<div class="card">
+      <div style="font-size:12px;font-weight:700;color:var(--fg3);margin-bottom:6px;">
+        📅 ${date}
+      </div>
+      ${items}
+    </div>`;
+  }).join('');
+
+  const meta = (state.data||SEED).meta;
+  return `
+<div class="page-header">
+  <div class="page-title">今週の出走予定</div>
+  <div class="page-sub">更新: ${meta.checkedAt||'-'}</div>
+</div>
+<div style="padding-top:8px;">${sections}</div>`;
+}
+
+// ===== NEWS TAB =====
+function renderNews() {
+  const horses = getNewsHorses();
+  const data = state.data || SEED;
+  const histories = data.histories || SEED.histories || {};
+
+  if (horses.length === 0) {
+    return `<div class="page-header">
+      <div class="page-title">ニュース・戦績</div>
+    </div>
+    <div class="empty-state">
+      <div class="empty-icon">📰</div>
+      <div class="empty-text">ニュースはありません</div>
+    </div>`;
+  }
+
+  const items = horses.map(h=>{
+    const hist = histories[h.name];
+    const latestRaces = hist ? hist.slice(0,3).map(e=>`
+      <span class="result-badge ${getFinishClass(e.finish)}">${e.finish}</span>
+      <span style="font-size:12px;color:var(--fg2);">${e.date.slice(5).replace('-','/')} ${e.race}</span>
+    `).join('<br>') : '';
+
+    return `<div class="news-item">
+      <div style="display:flex;align-items:baseline;gap:6px;">
+        <div class="news-horse">${h.name}</div>
+        <div class="news-owner">${h.owner}</div>
+      </div>
+      ${h.news ? `<div class="news-text">📝 ${h.news}</div>` : ''}
+      ${h.recentResult ? `<div style="margin-top:4px;">
+        <span class="result-badge ${h.recentResult.includes('1着')?'result-1':h.recentResult.includes('2着')?'result-2':h.recentResult.includes('3着')?'result-3':'result-other'}">
+          ${h.recentResult}
+        </span>
+      </div>` : ''}
+      ${latestRaces ? `<div style="margin-top:6px;">${latestRaces}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  return `
+<div class="page-header">
+  <div class="page-title">ニュース・戦績</div>
+</div>
+<div style="padding-top:8px;">
+  <div class="card">${items}</div>
+</div>`;
+}
+
+// ===== ADMIN TAB =====
+function renderAdmin() {
+  if (!state.isAdmin) {
+    return renderAdminLogin();
+  }
+  switch(state.adminView) {
+    case 'result': return renderAdminResult();
+    case 'schedule': return renderAdminSchedule();
+    case 'news': return renderAdminNews();
+    case 'chatgpt': return renderAdminChatGPT();
+    case 'migrate': return renderAdminMigrate();
+    case 'gas': return renderAdminGasSetup();
+    default: return renderAdminMenu();
+  }
+}
+
+function renderAdminLogin() {
+  return `
+<div class="page-header">
+  <div class="page-title">管理者ログイン</div>
+</div>
+<div style="padding-top:16px;">
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">管理者パスワード</label>
+      <input type="password" id="admin-pw" placeholder="パスワードを入力"
+        onkeydown="if(event.key==='Enter')adminLogin()">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="adminLogin()">ログイン</button>
+  </div>
+  <div style="font-size:12px;color:var(--fg3);text-align:center;margin-top:12px;">
+    ※GASに設定したパスワードを入力してください
+  </div>
+</div>`;
+}
+
+function renderAdminMenu() {
+  const isLocal = state.gasUrl === 'LOCAL';
+  const data = state.data || SEED;
+  const meta = data.meta || SEED.meta;
+  return `
+<div class="page-header">
+  <div class="page-title">管理メニュー</div>
+  <div class="page-sub">最終更新: ${meta.checkedAt||'-'} 開催: ${meta.reviewedWeekend||'-'}</div>
+</div>
+<div style="padding-top:8px;">
+  ${isLocal ? '<div class="warn-banner">⚠️ ローカルモード（GAS未設定）：閲覧のみ</div>' : ''}
+  <div class="card admin-section">
+    <div class="admin-title">データ更新</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-primary" onclick="goAdmin('result')" ${isLocal?'disabled':''}>
+        🏁 成績を入力する
+      </button>
+      <button class="btn btn-secondary" onclick="goAdmin('schedule')" ${isLocal?'disabled':''}>
+        📅 出走予定を更新する
+      </button>
+      <button class="btn btn-secondary" onclick="goAdmin('news')" ${isLocal?'disabled':''}>
+        📰 ニュース・馬情報を更新する
+      </button>
+    </div>
+  </div>
+  <div class="card admin-section">
+    <div class="admin-title">ChatGPT連携</div>
+    <button class="btn btn-secondary btn-full" onclick="goAdmin('chatgpt')">
+      🤖 ChatGPTプロンプトを生成・処理する
+    </button>
+  </div>
+  <div class="card admin-section">
+    <div class="admin-title">設定</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-secondary" onclick="goAdmin('migrate')" ${isLocal?'disabled':''}>
+        📦 既存データをGASに移行する
+      </button>
+      <button class="btn btn-secondary" onclick="goAdmin('gas')">
+        🔧 GAS URL設定を変更する
+      </button>
+      <button class="btn btn-secondary" onclick="adminLogout()">
+        🚪 ログアウト
+      </button>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderAdminResult() {
+  const data = state.data || SEED;
+  const horseOptions = data.horses.map(h=>`<option value="${h.name}">${h.name}（${h.owner}）</option>`).join('');
+  return `
+<div class="page-header">
+  <div class="page-title">🏁 成績入力</div>
+</div>
+<div style="padding-top:12px;">
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">馬名</label>
+      <select id="res-horse">${horseOptions}</select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">レース日</label>
+      <input type="date" id="res-date" value="${new Date().toISOString().slice(0,10)}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">レース名</label>
+      <input type="text" id="res-race" placeholder="例: 東京5R 2歳新馬 芝1800m">
+    </div>
+    <div class="form-group">
+      <label class="form-label">着順</label>
+      <select id="res-finish">
+        <option value="1着">1着</option>
+        <option value="2着">2着</option>
+        <option value="3着">3着</option>
+        <option value="4着">4着</option>
+        <option value="5着">5着</option>
+        <option value="6着以降">6着以降</option>
+        <option value="中止">中止・競走除外</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="submitResult()">登録する</button>
+  </div>
+  <button class="btn btn-secondary btn-full" onclick="goAdmin('menu')" style="margin-top:8px;">
+    ← 戻る
+  </button>
+</div>`;
+}
+
+function renderAdminSchedule() {
+  const data = state.data || SEED;
+  const horseOptions = data.horses.map(h=>`<option value="${h.name}">${h.name}（${h.owner}）</option>`).join('');
+  return `
+<div class="page-header">
+  <div class="page-title">📅 出走予定更新</div>
+</div>
+<div style="padding-top:12px;">
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">馬名</label>
+      <select id="sched-horse">${horseOptions}</select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">出走予定日</label>
+      <input type="date" id="sched-date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">レース（予定）</label>
+      <input type="text" id="sched-race" placeholder="例: 東京11R 東スポ杯2歳S 芝1800m">
+    </div>
+    <div class="form-group">
+      <label class="form-label">ステータス</label>
+      <select id="sched-status">
+        <option value="予定">予定</option>
+        <option value="特別登録">特別登録</option>
+        <option value="確定">確定</option>
+        <option value="なし">なし（削除）</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="submitSchedule()">更新する</button>
+  </div>
+  <button class="btn btn-secondary btn-full" onclick="goAdmin('menu')" style="margin-top:8px;">
+    ← 戻る
+  </button>
+</div>`;
+}
+
+function renderAdminNews() {
+  const data = state.data || SEED;
+  const horseOptions = data.horses.map(h=>`<option value="${h.name}">${h.name}（${h.owner}）</option>`).join('');
+  return `
+<div class="page-header">
+  <div class="page-title">📰 ニュース更新</div>
+</div>
+<div style="padding-top:12px;">
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">馬名</label>
+      <select id="news-horse">${horseOptions}</select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">馬情報・ニュース</label>
+      <textarea id="news-text" placeholder="例: 11/20 次走は京都2歳Sの予定（友道師談）&#10;ケガ、状態、など何でも"></textarea>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="submitNews()">更新する</button>
+  </div>
+  <button class="btn btn-secondary btn-full" onclick="goAdmin('menu')" style="margin-top:8px;">
+    ← 戻る
+  </button>
+</div>`;
+}
+
+function renderAdminChatGPT() {
+  const data = state.data || SEED;
+  return `
+<div class="page-header">
+  <div class="page-title">🤖 ChatGPT連携</div>
+</div>
+<div style="padding-top:8px;">
+  <div class="info-banner">
+    ChatGPTに馬の情報を聞いて、回答を貼り付けると自動で処理します。
+  </div>
+  <div class="card">
+    <div class="admin-title">① プロンプト生成</div>
+    <div style="font-size:13px;color:var(--fg2);margin-bottom:10px;">
+      ChatGPTに貼り付けるプロンプトを生成します。
+    </div>
+    <div class="form-group">
+      <label class="form-label">聞く内容</label>
+      <select id="chatgpt-type">
+        <option value="schedule">今週の出走予定（木曜更新）</option>
+        <option value="news">馬の近況・ニュース</option>
+        <option value="all">出走予定＋ニュース両方</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="generateAndCopyPrompt()">
+      📋 プロンプトをコピー
+    </button>
+  </div>
+  <div class="card" style="margin-top:10px;">
+    <div class="admin-title">② ChatGPTの回答を貼り付け</div>
+    <textarea id="chatgpt-resp" placeholder="ChatGPTの回答をここに貼り付けてください..."
+      style="min-height:120px;"></textarea>
+    <button class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="processChatGPTResponse()">
+      🔍 回答を処理する
+    </button>
+  </div>
+  ${state.chatGptResult ? `<div class="card" style="margin-top:10px;">
+    <div class="admin-title">③ 処理結果プレビュー</div>
+    <div style="font-size:13px;color:var(--fg2);margin-bottom:8px;">${state.chatGptResult}</div>
+    <button class="btn btn-primary btn-full" onclick="saveChatGPTResult()">
+      ✅ 適用する
+    </button>
+  </div>` : ''}
+  <button class="btn btn-secondary btn-full" onclick="goAdmin('menu')" style="margin-top:8px;">
+    ← 戻る
+  </button>
+</div>`;
+}
+
+function renderAdminMigrate() {
+  return `
+<div class="page-header">
+  <div class="page-title">📦 データ移行</div>
+</div>
+<div style="padding-top:8px;">
+  <div class="warn-banner">
+    ⚠️ この操作はGASの既存データを上書きします。
+  </div>
+  <div class="card">
+    <div style="font-size:14px;margin-bottom:12px;">
+      現在のシーズンデータ（8オーナー・80頭・レース履歴）をGASに送信します。
+    </div>
+    <div class="form-group">
+      <label class="form-label">管理者パスワード（確認）</label>
+      <input type="password" id="migrate-pw" placeholder="パスワード">
+    </div>
+    <button class="btn btn-danger btn-full" onclick="migrateData()">
+      移行を実行する
+    </button>
+  </div>
+  <button class="btn btn-secondary btn-full" onclick="goAdmin('menu')" style="margin-top:8px;">
+    ← 戻る
+  </button>
+</div>`;
+}
+
+function renderAdminGasSetup() {
+  return `
+<div class="page-header">
+  <div class="page-title">🔧 GAS URL設定</div>
+</div>
+<div style="padding-top:12px;">
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">現在のURL</label>
+      <div style="font-size:12px;color:var(--fg3);word-break:break-all;padding:8px 0;">${state.gasUrl==='LOCAL'?'（未設定・ローカルモード）':state.gasUrl}</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">新しいGAS URL</label>
+      <input type="url" id="new-gas-url" placeholder="https://script.google.com/macros/s/...">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="updateGasUrl()">更新する</button>
+    <button class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="clearGasUrl()">
+      リセット（再設定）
+    </button>
+  </div>
+  <button class="btn btn-secondary btn-full" onclick="goAdmin('menu')" style="margin-top:8px;">
+    ← 戻る
+  </button>
+</div>`;
+}
+
+// ===== ADMIN ACTIONS =====
+function goAdmin(view) {
+  state.adminView = view;
+  state.chatGptResult = null;
+  renderApp();
+}
+
+function adminLogout() {
+  state.isAdmin = false;
+  state.adminView = 'menu';
+  renderApp();
+}
+
+async function adminLogin() {
+  const pw = document.getElementById('admin-pw').value;
+  if (!pw) { toast('パスワードを入力してください'); return; }
+  if (state.gasUrl === 'LOCAL') {
+    // Local mode: any password works
+    state.isAdmin = true;
+    state.adminPassword = pw;
+    renderApp();
+    return;
+  }
+  try {
+    await gasPost('verify', pw);
+    state.isAdmin = true;
+    state.adminPassword = pw;
+    toast('ログインしました');
+    renderApp();
+  } catch(e) {
+    toast('パスワードが違います');
+  }
+}
+
+async function submitResult() {
+  const horse = document.getElementById('res-horse').value;
+  const date = document.getElementById('res-date').value;
+  const race = document.getElementById('res-race').value;
+  const finish = document.getElementById('res-finish').value;
+  if (!race) { toast('レース名を入力してください'); return; }
+
+  const data = JSON.parse(JSON.stringify(state.data || SEED));
+
+  // Add to history
+  if (!data.histories) data.histories = {};
+  if (!data.histories[horse]) data.histories[horse] = [];
+  data.histories[horse].unshift({date, race, finish});
+
+  // Update horse record
+  const h = data.horses.find(h=>h.name===horse);
+  if (h) {
+    if (!h.record) h.record = [0,0,0,0];
+    if (finish==='1着') h.record[0]++;
+    else if (finish==='2着') h.record[1]++;
+    else if (finish==='3着') h.record[2]++;
+    else if (!finish.includes('中止')) h.record[3]++;
+    h.recentResult = `${date.slice(5).replace('-','/')} ${race} ${finish}`;
+    h.recentDate = date;
+    // Clear schedule if ran
+    h.nextDate = null; h.nextRace = null; h.nextStatus = null;
+  }
+
+  await saveData(data);
+}
+
+async function submitSchedule() {
+  const horse = document.getElementById('sched-horse').value;
+  const date = document.getElementById('sched-date').value;
+  const race = document.getElementById('sched-race').value;
+  const status = document.getElementById('sched-status').value;
+
+  const data = JSON.parse(JSON.stringify(state.data || SEED));
+  const h = data.horses.find(h=>h.name===horse);
+  if (h) {
+    if (status === 'なし') {
+      h.nextDate = null; h.nextRace = null; h.nextStatus = null;
+    } else {
+      h.nextDate = date; h.nextRace = race; h.nextStatus = status;
+    }
+  }
+  await saveData(data);
+}
+
+async function submitNews() {
+  const horse = document.getElementById('news-horse').value;
+  const news = document.getElementById('news-text').value;
+
+  const data = JSON.parse(JSON.stringify(state.data || SEED));
+  const h = data.horses.find(h=>h.name===horse);
+  if (h) h.news = news;
+
+  await saveData(data);
+}
+
+async function saveData(data) {
+  if (state.gasUrl === 'LOCAL') {
+    state.data = data;
+    toast('保存しました（ローカルのみ）');
+    goAdmin('menu');
+    return;
+  }
+  try {
+    data.meta = data.meta || {};
+    data.meta.updatedAt = new Date().toISOString();
+    await gasPost('save', state.adminPassword, data);
+    state.data = data;
+    toast('保存しました');
+    goAdmin('menu');
+  } catch(e) {
+    toast('保存エラー: ' + e.message);
+  }
+}
+
+async function migrateData() {
+  const pw = document.getElementById('migrate-pw').value;
+  if (!pw) { toast('パスワードを入力してください'); return; }
+  try {
+    await gasPost('save', pw, SEED);
+    state.data = JSON.parse(JSON.stringify(SEED));
+    state.adminPassword = pw;
+    toast('移行完了しました');
+    goAdmin('menu');
+  } catch(e) {
+    toast('エラー: ' + e.message);
+  }
+}
+
+function updateGasUrl() {
+  const url = document.getElementById('new-gas-url').value.trim();
+  if (!url) { toast('URLを入力してください'); return; }
+  state.gasUrl = url;
+  try { localStorage.setItem('pog_gas_url', url); } catch(e){}
+  toast('URL更新しました');
+  loadData();
+}
+
+function clearGasUrl() {
+  state.gasUrl = '';
+  state.isAdmin = false;
+  state.data = null;
+  try { localStorage.removeItem('pog_gas_url'); } catch(e){}
+  renderApp();
+}
+
+// ===== CHATGPT WORKFLOW =====
+function generateAndCopyPrompt() {
+  const type = document.getElementById('chatgpt-type').value;
+  const data = state.data || SEED;
+  const horses = data.horses;
+
+  let horseList = horses.map(h=>`・${h.name}（${h.owner}）`).join('\n');
+
+  let prompt = '';
+  if (type === 'schedule' || type === 'all') {
+    prompt += `以下のJRA2歳POG登録馬について、直近の出走予定（今週〜来週）を教えてください。\n出走予定がわかった馬は「馬名：出走日 レース名 コース」の形式で教えてください。\n\n【登録馬リスト】\n${horseList}\n\n`;
+  }
+  if (type === 'news' || type === 'all') {
+    prompt += `以下のJRA2歳POG登録馬について、最新の近況（ケガ、状態、次走予定など）を教えてください。\n情報がある馬は「馬名：内容」の形式で教えてください。\n\n【登録馬リスト】\n${horseList}`;
+  }
+
+  navigator.clipboard.writeText(prompt).then(()=>{
+    toast('コピーしました！ChatGPTに貼り付けてください');
+  }).catch(()=>{
+    // Show in a prompt-friendly way
+    const ta = document.getElementById('chatgpt-resp');
+    if (ta) { ta.value = prompt; ta.select(); }
+    toast('上記テキストをコピーしてください');
+  });
+}
+
+function processChatGPTResponse() {
+  const text = document.getElementById('chatgpt-resp').value.trim();
+  if (!text) { toast('回答を入力してください'); return; }
+
+  const data = state.data || SEED;
+  const horseNames = data.horses.map(h=>h.name);
+  const updates = [];
+
+  const lines = text.split('\n');
+  lines.forEach(line => {
+    const parts = line.split(/[：:]/);
+    if (parts.length >= 2) {
+      const name = parts[0].replace(/^[・\-\s]+/,'').trim();
+      const info = parts.slice(1).join('：').trim();
+      if (horseNames.includes(name) && info) {
+        updates.push({name, info});
+      }
+    }
+  });
+
+  if (updates.length === 0) {
+    toast('解析できた情報がありませんでした');
+    return;
+  }
+
+  state.chatGptResult = `${updates.length}頭の情報を検出:\n` +
+    updates.map(u=>`・${u.name}: ${u.info}`).join('\n');
+  state.chatGptParsed = updates;
+  renderApp();
+}
+
+async function saveChatGPTResult() {
+  if (!state.chatGptParsed) return;
+  const data = JSON.parse(JSON.stringify(state.data || SEED));
+
+  state.chatGptParsed.forEach(({name, info}) => {
+    const h = data.horses.find(h=>h.name===name);
+    if (h) {
+      // Try to detect date pattern for schedule update
+      const dateMatch = info.match(/(\d+)[\/月](\d+)[日]?/);
+      if (dateMatch && (info.includes('出走') || info.includes('予定') || info.includes('R '))) {
+        const month = dateMatch[1].padStart(2,'0');
+        const day = dateMatch[2].padStart(2,'0');
+        const year = new Date().getFullYear();
+        h.nextDate = `${year}-${month}-${day}`;
+        h.nextRace = info;
+        h.nextStatus = '予定';
+      } else {
+        // Otherwise treat as news
+        h.news = info;
+      }
+    }
+  });
+
+  await saveData(data);
+}
+
+// ===== INIT =====
+async function init() {
+  initState();
+  if (!state.gasUrl) {
+    renderApp();
+    return;
+  }
+  await loadData();
+}
+
+init();
+</script>
