@@ -6,6 +6,18 @@
 ## ファイル
 - `index.html` — 画面。`data.json` を読んで表示するだけ。
 - `data.json` — すべてのデータ。
+- `tools/pog.py` — 情報収集ツール（Python 3 標準ライブラリのみ。追加インストール不要）。リポジトリのルートで実行する。
+  - `python3 tools/pog.py results 開始日 終了日` … その期間の netkeiba 結果から指名馬の出走を探して表示（人気・本賞金・raceId・JRA リンクまで）。`--write` を付けると data.json に追加し、本賞金を加算、`updatedAt` を終了日にし、過ぎた出走予定を消す。
+  - `python3 tools/pog.py entries 日付…` … その日の出馬表／特別登録に指名馬がいるか。「出馬表（枠順確定）」なら確定、「登録（枠順前）」なら予定として扱う。
+  - `python3 tools/pog.py status` … netkeiba の 現役／抹消 と、data.json の status を並べて表示。
+  - `python3 tools/pog.py news 14` … デイリー「うま屋」の直近14日の記事本文から指名馬の記述を抜き出す（次走・故障・放牧の手がかり）。
+  - `python3 tools/pog.py findid 馬名` … netkeiba の馬ID を探す。
+  ツールの結果だけで足りないとき（スポニチ・報知・日刊・サンスポ・東スポ、クラブ近況など）は WebSearch で補う。
+
+## スマホ（クラウドの Claude Code）から作業するとき
+- このリポジトリを直接 clone した状態で動く。作業後は `main` に commit して push すれば公開される（ブランチや PR は作らない）。
+- netkeiba・JRA・デイリーなどに接続できないときは、環境のネットワーク設定が制限されている。ユーザーに「フルアクセス」に変えてもらう。
+- 変更内容の一覧を見せて、ユーザーの OK をもらってから push する（下の手順と同じ）。
 
 ## data.json の形
 ```json
@@ -27,6 +39,10 @@
     "formerName": "旧名（任意）", "provisional": true,   // 仮名のときだけ
     "netkeibaId": "2024106455",        // db.netkeiba.com/horse/<ID>/ 。仮名で未登録の馬は無し
     "prize": 9300000,                  // 本賞金（円）。JRA/netkeiba の「本賞金」の累計
+    "status": {                        // 馬の状態（任意）。馬名の右に小さく表示。問題がなくなったら消す
+      "label": "故障" | "抹消" | "放牧",  // 他の言葉も可（灰色で表示）
+      "note": "右前脚骨折・全治6カ月以上", "source": "デイリースポーツ",
+      "checkedAt": "YYYY-MM-DD", "url": "https://..." },
     "races": [{ "date": "YYYY-MM-DD", "race": "競馬場 レース名", "finish": "1着", "pop": 3,
                 "raceId": "202605050711",                  // netkeiba の race_id（年4+場2+回2+日2+R2）
                 "jra": "pw01sde1005202605061120261123/CF" }]  // JRA 公式結果ページの CNAME
@@ -69,5 +85,10 @@
 3. 古い情報（新しい情報で上書きされたもの）は消す。確定がある馬は入れない。
 4. 一覧をユーザーに見せて確認をもらってから push する。
 
-## 確認用プレビュー
+### 馬の状態（出走予定を集めるときに一緒に確認）
+- 抹消：netkeiba の馬ページ `db.netkeiba.com/horse/<ID>/` の `<p class="txt_01">` が「抹消」なら `status.label = "抹消"`（「現役」は問題なし。未登録の馬は性別だけが出る）。
+- 故障・放牧：ニュースや掲示板、クラブの近況で「骨折」「故障」「放牧」「休養」などが出ていれば入れる。`note` に内容、`source`・`checkedAt`・分かれば `url`。
+- 放牧から帰厩した、復帰した、などで状態が終わったら `status` を消す。
+
+## 確認用プレビュー（Mac で作業するとき）
 macOS の権限でデスクトップから直接サーバーを起動できないため、作業用フォルダに `index.html` と `data.json` をコピーして `python3 -m http.server` で表示する。

@@ -65,13 +65,20 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
 .summary .stats { font-size: 13px; color: var(--fg2); }
 
 .list { display: flex; flex-direction: column; gap: 10px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px); }
-.horse { background: var(--card); border: 2px solid var(--oc, var(--line)); border-radius: 14px; padding: 14px 14px 12px; min-width: 0; }
+.horse { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--oc, var(--line)); border-radius: 12px; padding: 14px 14px 12px; min-width: 0; }
 .h-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .h-main { min-width: 0; }
 .h-owner { font-size: 11px; font-weight: 700; color: var(--oc); background: color-mix(in srgb, var(--oc) 12%, #fff); padding: 1px 8px; border-radius: 99px; display: inline-block; }
 .h-name { margin: 4px 0 0; font-size: 19px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
 .h-blood { font-size: 12px; color: var(--fg3); overflow-wrap: anywhere; }
 .chip { font-size: 10px; border: 1px solid var(--line); color: var(--fg2); border-radius: 6px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; font-weight: 500; }
+.st { font-size: 10px; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 3px; white-space: nowrap; letter-spacing: 0; }
+.st.injury { color: #fff; background: #c0392b; }
+.st.retired { color: #fff; background: #5b6460; }
+.st.rest { color: #1e6b3a; background: #e3f1e6; border: 1px solid #9cc9a8; }
+.st.other { color: var(--fg2); background: var(--out-bg); }
+.h-status { margin-top: 4px; font-size: 12px; color: var(--fg2); overflow-wrap: anywhere; }
+.h-status a { color: var(--fg2); font-size: 11px; text-underline-offset: 3px; margin-left: 4px; }
 .h-prize { text-align: right; flex-shrink: 0; }
 .h-prize .label { font-size: 10px; color: var(--fg3); letter-spacing: .08em; }
 .h-prize .val { font-size: 17px; font-weight: 700; color: var(--green); white-space: nowrap; }
@@ -94,12 +101,17 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
 .fin.other { color: var(--out); background: var(--out-bg); }
 .noruns { margin-top: 8px; font-size: 12px; color: var(--fg3); }
 
-.h-links { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.h-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
 .h-links a {
-  flex: 1; text-align: center; font-size: 13px; font-weight: 700; text-decoration: none;
-  color: var(--oc); border: 1px solid color-mix(in srgb, var(--oc) 40%, var(--line)); border-radius: 8px; padding: 6px 0;
+  font-size: 12px; color: var(--fg2); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: var(--fg3); padding: 4px 0;
 }
-.h-links a:active { background: color-mix(in srgb, var(--oc) 10%, #fff); }
+.h-links a:hover, .h-links a:active { color: var(--green); }
+.h-next { margin-top: 8px; padding: 6px 10px; background: var(--bg); border-radius: 8px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.h-next .row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.h-next .label { font-size: 11px; color: var(--fg3); }
+.h-next .badge { font-size: 10px; }
+.h-next a { font-size: 11px; color: var(--fg2); text-underline-offset: 3px; }
 
 .rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .rank {
@@ -129,8 +141,6 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
 .res-horse { font-size: 17px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
 .res-owner { margin-top: 4px; }
 .res .fin { font-size: 13px; padding: 2px 10px; }
-.res .h-links { margin-top: 8px; padding-top: 8px; }
-.res .h-links a { font-size: 12px; padding: 5px 0; }
 .badge { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 6px; white-space: nowrap; display: inline-block; }
 .badge.fixed { background: var(--green); color: var(--cream); }
 .badge.plan { color: #8a6400; background: #fff6dc; border: 1px dashed #d9b04a; }
@@ -224,6 +234,21 @@ function renderTabs() {
   grid.innerHTML = btn(null, '全員') + state.data.owners.map(o => btn(o, o)).join('');
 }
 
+// h.status = { label: "故障" | "抹消" | "放牧" | ..., note, source, checkedAt, url }
+function statusChip(h) {
+  const s = h.status;
+  if (!s || !s.label) return '';
+  const cls = { '故障': 'injury', '抹消': 'retired', '登録抹消': 'retired', '放牧': 'rest' }[s.label] || 'other';
+  return `<span class="st ${cls}">${esc(s.label)}</span>`;
+}
+function statusLine(h) {
+  const s = h.status;
+  if (!s || !s.label) return '';
+  const checked = s.checkedAt ? `（${Number(s.checkedAt.slice(5, 7))}/${Number(s.checkedAt.slice(8))}確認）` : '';
+  const text = [s.note, s.source].filter(Boolean).map(esc).join('・');
+  return `<div class="h-status">${text}${esc(checked)}${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">情報元</a>` : ''}</div>`;
+}
+
 function horseCard(h, showOwner) {
   const r = record(h);
   const runs = r[0] + r[1] + r[2] + r[3];
@@ -235,18 +260,30 @@ function horseCard(h, showOwner) {
         <span class="r-pop">${e.pop ? `${esc(e.pop)}人気` : ''}</span>
         <span class="fin ${finClass(e.finish)}">${esc(e.finish)}</span></li>`).join('')}</ul>`
     : '<div class="noruns">未出走</div>';
+  const next = visibleSchedule().filter(s => s.horse === h.name).sort((a, b) => a.date.localeCompare(b.date));
+  const nextHtml = next.length ? `<div class="h-next">${next.map(s => {
+    const [, m, dd] = s.date.split('-').map(Number);
+    const src = s.type === '確定' ? 'JRA出馬表' : (s.source || '情報');
+    return `<div class="row"><span class="label">出走予定</span>
+      <span class="num">${m}/${dd}</span><span>${esc(s.race)}</span>
+      <span class="badge ${s.type === '確定' ? 'fixed' : 'plan'}">${esc(s.type)}</span>
+      <span class="src">${esc(src)}${s.note ? `・${esc(s.note)}` : ''}</span>
+      ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${s.type === '確定' ? '出馬表' : '情報元'}</a>` : ''}</div>`;
+  }).join('')}</div>` : '';
   const links = `<div class="h-links">${horseLinks(h)}</div>`;
   return `<article class="horse ${ownerClass(h.owner)}">
     <div class="h-top">
       <div class="h-main">
         ${showOwner ? `<span class="h-owner">${esc(h.owner)}</span>` : ''}
-        <h3 class="h-name">${esc(h.name)}${chips}</h3>
+        <h3 class="h-name">${esc(h.name)}${statusChip(h)}${chips}</h3>
         <div class="h-blood">父 ${esc(h.sire)}　母 ${esc(h.dam)}</div>
+        ${statusLine(h)}
       </div>
       <div class="h-prize"><div class="label">本賞金</div><div class="val num">${man(h.prize)}<small>万円</small></div></div>
     </div>
     <div class="tally"><span class="label">戦績</span><span class="rec num">${r.join('-')}</span><span class="runs">${runs}戦</span></div>
     ${races}
+    ${nextHtml}
     ${links}
   </article>`;
 }
@@ -286,9 +323,9 @@ function renderRanking() {
 
 function horseLinks(h) {
   return h.netkeibaId
-    ? `<a href="https://db.netkeiba.com/horse/${esc(h.netkeibaId)}/" target="_blank" rel="noopener">馬名</a>
+    ? `<a href="https://db.netkeiba.com/horse/${esc(h.netkeibaId)}/" target="_blank" rel="noopener">ネットケイバ</a>
        <a href="https://db.netkeiba.com/horse/bbs/${esc(h.netkeibaId)}/" target="_blank" rel="noopener">掲示板</a>`
-    : `<a href="https://db.netkeiba.com/?pid=horse_list&word=${encodeURIComponent(h.name)}" target="_blank" rel="noopener">馬名で検索</a>`;
+    : `<a href="https://db.netkeiba.com/?pid=horse_list&word=${encodeURIComponent(h.name)}" target="_blank" rel="noopener">ネットケイバで検索</a>`;
 }
 
 function renderResults() {
@@ -318,7 +355,7 @@ function renderResults() {
     html += `<article class="res ${ownerClass(h.owner)}">
       <div class="res-race"><span class="rno">${esc(venue)}${rno}</span> ${esc(rest.join(' '))}</div>
       <div class="res-main">
-        <div class="res-horse">${esc(h.name)}</div>
+        <div class="res-horse">${esc(h.name)}${statusChip(h)}</div>
         <span class="r-pop">${e.pop ? `${esc(e.pop)}人気` : ''}</span>
         <span class="fin ${finClass(e.finish)}">${esc(e.finish)}</span>
       </div>
@@ -360,7 +397,7 @@ function renderSchedule() {
     html += `<article class="res ${ownerClass(h.owner)}">
       <div class="res-race">${esc(s.race)}</div>
       <div class="res-main">
-        <div class="res-horse">${esc(h.name)}</div>
+        <div class="res-horse">${esc(h.name)}${statusChip(h)}</div>
         <span></span>
         <span class="badge ${s.type === '確定' ? 'fixed' : 'plan'}">${esc(s.type)}</span>
       </div>
