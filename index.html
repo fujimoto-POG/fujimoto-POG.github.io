@@ -43,9 +43,9 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
   border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px rgba(20, 71, 58, .05);
 }
 .bar .wrap { padding-block: 10px; display: flex; flex-direction: column; gap: 8px; }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
 .tab {
-  appearance: none; border: 0; background: transparent; color: var(--green); font: inherit; font-size: 15px; font-weight: 900;
+  appearance: none; border: 0; background: transparent; color: var(--green); font: inherit; font-size: 14px; font-weight: 900; letter-spacing: -.02em; white-space: nowrap;
   padding: 7px 0; border-radius: 9px; cursor: pointer; text-decoration: none; text-align: center;
 }
 .tab[aria-current="page"] { background: var(--green); color: var(--cream); }
@@ -131,6 +131,12 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
 .res .fin { font-size: 13px; padding: 2px 10px; }
 .res .h-links { margin-top: 8px; padding-top: 8px; }
 .res .h-links a { font-size: 12px; padding: 5px 0; }
+.badge { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 6px; white-space: nowrap; display: inline-block; }
+.badge.fixed { background: var(--green); color: var(--cream); }
+.badge.plan { color: #8a6400; background: #fff6dc; border: 1px dashed #d9b04a; }
+.legend { font-size: 11px; color: var(--fg2); margin: 0 0 10px; line-height: 2; }
+.legend .badge { font-size: 10px; margin-right: 4px; }
+.src { font-size: 11px; color: var(--fg3); }
 .msg { padding: 40px 0; text-align: center; color: var(--fg3); }
 .o0 { --oc: var(--o0); } .o1 { --oc: var(--o1); } .o2 { --oc: var(--o2); } .o3 { --oc: var(--o3); }
 .o4 { --oc: var(--o4); } .o5 { --oc: var(--o5); } .o6 { --oc: var(--o6); } .o7 { --oc: var(--o7); }
@@ -151,6 +157,7 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
       <a class="tab" href="#" data-view="horses">指名馬</a>
       <a class="tab" href="#ranking" data-view="ranking">順位</a>
       <a class="tab" href="#results" data-view="results">レース結果</a>
+      <a class="tab" href="#schedule" data-view="schedule">出走予定</a>
     </div>
     <div class="owner-grid" id="owners"></div>
   </div>
@@ -197,7 +204,7 @@ function ownerTotals(name) {
   };
 }
 function ownerClass(name) {
-  const i = state.data.owners.indexOf(name);
+  const i = state.data.ownerColors?.[name] ?? state.data.owners.indexOf(name);
   return i >= 0 ? `o${i % 8}` : '';
 }
 function finClass(f) {
@@ -323,14 +330,57 @@ function renderResults() {
     '<div style="height: calc(env(safe-area-inset-bottom, 0px) + 32px)"></div>';
 }
 
+// Rules: entries on or before the results date are over; a horse's 確定 entry replaces its 予定 entries.
+function visibleSchedule() {
+  const live = (state.data.schedule || []).filter(s => s.date > state.data.updatedAt);
+  const confirmed = new Set(live.filter(s => s.type === '確定').map(s => s.horse));
+  return live.filter(s => s.type === '確定' || !confirmed.has(s.horse));
+}
+
+function renderSchedule() {
+  const WD = ['日', '月', '火', '水', '木', '金', '土'];
+  const byName = Object.fromEntries(state.data.horses.map(h => [h.name, h]));
+  const items = visibleSchedule()
+    .filter(s => byName[s.horse] && (state.owner === null || byName[s.horse].owner === state.owner))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.type === '確定' ? -1 : 1) - (b.type === '確定' ? -1 : 1) || a.race.localeCompare(b.race));
+  document.getElementById('title').textContent = state.owner === null ? '出走予定（全員）' : `${state.owner}の出走予定`;
+  document.getElementById('stats').textContent = `${items.length}件・日付順`;
+  let html = `<p class="legend"><span class="badge fixed">確定</span>JRA出馬表（木曜夕方発表）　<span class="badge plan">予定</span>netkeiba・新聞・掲示板などの情報</p>`;
+  let day = '';
+  for (const s of items) {
+    const h = byName[s.horse];
+    if (s.date !== day) {
+      day = s.date;
+      const [y, m, dd] = day.split('-').map(Number);
+      html += `<div class="day"><span class="num">${m}/${dd}</span>（${WD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}）<span class="cnt">${items.filter(x => x.date === day).length}頭</span></div>`;
+    }
+    const src = s.type === '確定' ? 'JRA出馬表' : (s.source || '情報');
+    const checked = s.checkedAt ? `（${Number(s.checkedAt.slice(5, 7))}/${Number(s.checkedAt.slice(8))}確認）` : '';
+    const srcLink = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${s.type === '確定' ? '出馬表（JRA）' : '情報元'}</a>` : '';
+    html += `<article class="res ${ownerClass(h.owner)}">
+      <div class="res-race">${esc(s.race)}</div>
+      <div class="res-main">
+        <div class="res-horse">${esc(h.name)}</div>
+        <span></span>
+        <span class="badge ${s.type === '確定' ? 'fixed' : 'plan'}">${esc(s.type)}</span>
+      </div>
+      <div class="res-owner"><span class="h-owner">${esc(h.owner)}</span> <span class="src">${esc(src)}${esc(checked)}${s.note ? `・${esc(s.note)}` : ''}</span></div>
+      <div class="h-links">${srcLink}${horseLinks(h)}</div>
+    </article>`;
+  }
+  if (!items.length) html += '<div class="msg">いま登録されている出走予定はありません</div>';
+  document.getElementById('list').innerHTML = html + '<div style="height: calc(env(safe-area-inset-bottom, 0px) + 32px)"></div>';
+}
+
 function render() {
   renderTabs();
   if (state.view === 'ranking') renderRanking();
   else if (state.view === 'results') renderResults();
+  else if (state.view === 'schedule') renderSchedule();
   else renderHorses();
 }
 
-function viewFromHash() { return { '#ranking': 'ranking', '#results': 'results' }[location.hash] || 'horses'; }
+function viewFromHash() { return { '#ranking': 'ranking', '#results': 'results', '#schedule': 'schedule' }[location.hash] || 'horses'; }
 window.addEventListener('hashchange', () => { state.view = viewFromHash(); if (state.data) render(); window.scrollTo({ top: 0 }); });
 
 document.getElementById('owners').addEventListener('click', e => {
