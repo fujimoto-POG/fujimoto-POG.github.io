@@ -3,38 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#14473a">
 <title>みんなのPOG改</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap">
 <style>
 :root {
-  --bg: #f4f6f1; --card: #ffffff; --fg: #1c2419; --fg2: #4d5a48; --fg3: #87917f;
-  --line: #e1e6dc; --accent: #1f7a3d; --accent-bg: #e3f1e6;
-  --gold: #a86f00; --gold-bg: #fff2cc; --silver: #3f5566; --silver-bg: #e8eef3;
-  --out: #7a8073; --out-bg: #eef0eb; --on-accent: #ffffff;
-  --o0: #2e7d32; --o1: #1565c0; --o2: #c62828; --o3: #e65100; --o4: #6a1b9a; --o5: #00838f; --o6: #ad1457; --o7: #8d6e00;
+  --bg: #f4f3ee; --card: #ffffff; --fg: #1d2a24; --fg2: #4f5c55; --fg3: #8a938d;
+  --line: #e2e0d6; --green: #14473a; --green-2: #1e5b4a; --cream: #f3efe0; --gold: #e2bd5a;
+  --win: #9a6a00; --win-bg: #fbefc8; --place: #3e5566; --place-bg: #e6edf2; --out: #6f7771; --out-bg: #efefea;
+  --o0: #2e7d32; --o1: #1565c0; --o2: #c62828; --o3: #d35400; --o4: #6a1b9a; --o5: #00838f; --o6: #ad1457; --o7: #8a6d00;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121611; --card: #1b2119; --fg: #e8ede4; --fg2: #b4bdac; --fg3: #7f8a77;
-    --line: #2b3427; --accent: #5cc27c; --accent-bg: #1d3323;
-    --gold: #f2c14e; --gold-bg: #3a2f10; --silver: #a9c0d1; --silver-bg: #23303a;
-    --out: #9aa192; --out-bg: #262d23; --on-accent: #10160f;
-    --o0: #66bb6a; --o1: #64a7f0; --o2: #ef6f6f; --o3: #ffa24d; --o4: #b98ae0; --o5: #4dc4cf; --o6: #f06292; --o7: #d4b43c;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #121611; --card: #1b2119; --fg: #e8ede4; --fg2: #b4bdac; --fg3: #7f8a77;
-  --line: #2b3427; --accent: #5cc27c; --accent-bg: #1d3323;
-  --gold: #f2c14e; --gold-bg: #3a2f10; --silver: #a9c0d1; --silver-bg: #23303a;
-  --out: #9aa192; --out-bg: #262d23; --on-accent: #10160f;
-  --o0: #66bb6a; --o1: #64a7f0; --o2: #ef6f6f; --o3: #ffa24d; --o4: #b98ae0; --o5: #4dc4cf; --o6: #f06292; --o7: #d4b43c;
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font: 15px/1.6 "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -46,41 +30,51 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-header { padding-block: calc(env(safe-area-inset-top, 0px) + 20px) 8px; }
-.eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--accent); font-weight: 700; }
-h1 { margin: 2px 0 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; text-wrap: balance; }
-.updated { margin-top: 4px; font-size: 12px; color: var(--fg3); }
 
-.owners {
+header { background: var(--green); color: var(--cream); }
+header .wrap { padding-block: calc(env(safe-area-inset-top, 0px) + 18px) 16px; }
+.eyebrow { font-size: 11px; letter-spacing: .14em; color: var(--gold); font-weight: 700; }
+h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; line-height: 1.25; text-wrap: balance; }
+.meta { margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; }
+.meta b { color: var(--gold); font-weight: 700; margin-right: 6px; }
+
+.bar {
   position: sticky; top: 0; z-index: 5; background: var(--bg);
-  padding-block: 10px; border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px rgba(20, 71, 58, .05);
 }
-.owner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.owner-btn {
-  appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--fg);
-  border-radius: 10px; padding: 7px 8px; text-align: left; cursor: pointer; min-width: 0;
-  font: inherit; display: flex; flex-direction: column; gap: 0;
+.bar .wrap { padding-block: 10px; display: flex; flex-direction: column; gap: 8px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.tab {
+  appearance: none; border: 0; background: transparent; color: var(--green); font: inherit; font-size: 15px; font-weight: 900;
+  padding: 7px 0; border-radius: 9px; cursor: pointer; text-decoration: none; text-align: center;
 }
-.owner-btn .o-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.owner-btn .o-prize { font-size: 11px; color: var(--fg3); }
-.owner-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.owner-btn[aria-pressed="true"] .o-prize { color: inherit; opacity: .85; }
+.tab[aria-current="page"] { background: var(--green); color: var(--cream); }
 
-.summary { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 14px 6px; flex-wrap: wrap; }
-.summary h2 { margin: 0; font-size: 18px; font-weight: 900; }
+.owner-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.owner-btn {
+  appearance: none; font: inherit; cursor: pointer; min-width: 0; min-height: 38px;
+  background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 3px 1px; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em;
+  display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere;
+}
+.owner-btn[class*=" o"] { border-top: 3px solid var(--oc); }
+.owner-btn[aria-pressed="true"] { background: var(--oc, var(--green)); border-color: var(--oc, var(--green)); color: #fff; }
+
+.summary { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 16px 8px; flex-wrap: wrap; }
+.summary h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--green); }
 .summary .stats { font-size: 13px; color: var(--fg2); }
 
 .list { display: flex; flex-direction: column; gap: 10px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px); }
-.horse { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px; min-width: 0; }
+.horse { background: var(--card); border: 2px solid var(--oc, var(--line)); border-radius: 14px; padding: 14px 14px 12px; min-width: 0; }
 .h-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .h-main { min-width: 0; }
-.h-owner { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-bg); padding: 1px 8px; border-radius: 99px; display: inline-block; }
+.h-owner { font-size: 11px; font-weight: 700; color: var(--oc); background: color-mix(in srgb, var(--oc) 12%, #fff); padding: 1px 8px; border-radius: 99px; display: inline-block; }
 .h-name { margin: 4px 0 0; font-size: 19px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
 .h-blood { font-size: 12px; color: var(--fg3); overflow-wrap: anywhere; }
 .chip { font-size: 10px; border: 1px solid var(--line); color: var(--fg2); border-radius: 6px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; font-weight: 500; }
 .h-prize { text-align: right; flex-shrink: 0; }
 .h-prize .label { font-size: 10px; color: var(--fg3); letter-spacing: .08em; }
-.h-prize .val { font-size: 17px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.h-prize .val { font-size: 17px; font-weight: 700; color: var(--green); white-space: nowrap; }
 .h-prize .val small { font-size: 11px; font-family: "Noto Sans JP", sans-serif; margin-left: 1px; }
 
 .tally { margin-top: 10px; display: inline-flex; align-items: baseline; gap: 6px; background: var(--bg); border-radius: 8px; padding: 4px 10px; }
@@ -93,45 +87,66 @@ h1 { margin: 2px 0 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; 
 .races li:last-child { border-bottom: 0; }
 .r-date { color: var(--fg3); font-size: 12px; }
 .r-race { overflow-wrap: anywhere; }
+.r-pop { font-size: 11px; color: var(--fg3); white-space: nowrap; text-align: right; }
 .fin { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
-.fin.win { color: var(--gold); background: var(--gold-bg); }
-.fin.place { color: var(--silver); background: var(--silver-bg); }
+.fin.win { color: var(--win); background: var(--win-bg); }
+.fin.place { color: var(--place); background: var(--place-bg); }
 .fin.other { color: var(--out); background: var(--out-bg); }
 .noruns { margin-top: 8px; font-size: 12px; color: var(--fg3); }
 
-.o0 { --oc: var(--o0); } .o1 { --oc: var(--o1); } .o2 { --oc: var(--o2); } .o3 { --oc: var(--o3); }
-.o4 { --oc: var(--o4); } .o5 { --oc: var(--o5); } .o6 { --oc: var(--o6); } .o7 { --oc: var(--o7); }
-.owner-btn[class*=" o"] { border-color: color-mix(in srgb, var(--oc) 45%, var(--line)); border-left: 4px solid var(--oc); }
-.owner-btn[class*=" o"][aria-pressed="true"] { background: var(--oc); border-color: var(--oc); }
-.horse { border: 2px solid var(--oc, var(--line)); }
-.h-owner { color: var(--oc, var(--accent)); background: color-mix(in srgb, var(--oc, var(--accent)) 14%, var(--card)); }
-.r-pop { font-size: 11px; color: var(--fg3); white-space: nowrap; text-align: right; }
 .h-links { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .h-links a {
   flex: 1; text-align: center; font-size: 13px; font-weight: 700; text-decoration: none;
-  color: var(--oc, var(--accent)); border: 1px solid color-mix(in srgb, var(--oc, var(--accent)) 40%, var(--line));
-  border-radius: 8px; padding: 6px 0;
+  color: var(--oc); border: 1px solid color-mix(in srgb, var(--oc) 40%, var(--line)); border-radius: 8px; padding: 6px 0;
 }
-.h-links a:active { background: color-mix(in srgb, var(--oc, var(--accent)) 12%, var(--card)); }
+.h-links a:active { background: color-mix(in srgb, var(--oc) 10%, #fff); }
+
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rank {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--oc); border-radius: 12px;
+  padding: 12px 14px 12px 10px; cursor: pointer; width: 100%; font: inherit; color: inherit; text-align: left;
+}
+.rank-no { font-size: 22px; font-weight: 700; text-align: center; color: var(--fg3); }
+.rank-no.top1 { color: #b8860b; } .rank-no.top2 { color: #7d8b96; } .rank-no.top3 { color: #a0612b; }
+.rank-name { font-size: 16px; font-weight: 900; overflow-wrap: anywhere; line-height: 1.3; }
+.rank-sub { font-size: 12px; color: var(--fg2); display: inline-flex; flex-wrap: wrap; column-gap: 10px; }
+.nw { white-space: nowrap; }
+.rank-prize { text-align: right; white-space: nowrap; }
+.rank-prize .val { font-size: 18px; font-weight: 700; color: var(--green); }
+.rank-prize small { font-size: 11px; margin-left: 1px; }
+.rank-prize .gap { font-size: 11px; color: var(--fg3); }
+.note { font-size: 12px; color: var(--fg3); margin-top: 12px; }
+
 .msg { padding: 40px 0; text-align: center; color: var(--fg3); }
-@media (min-width: 560px) { .owner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.o0 { --oc: var(--o0); } .o1 { --oc: var(--o1); } .o2 { --oc: var(--o2); } .o3 { --oc: var(--o3); }
+.o4 { --oc: var(--o4); } .o5 { --oc: var(--o5); } .o6 { --oc: var(--o6); } .o7 { --oc: var(--o7); }
+@media (min-width: 560px) { .owner-btn { font-size: 12px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header>
+  <div class="wrap">
     <div class="eyebrow">PAPER OWNER GAME</div>
-    <h1>みんなのPOG改 <span id="season" class="num" style="font-size:15px;font-weight:500;color:var(--fg3)"></span></h1>
-    <div class="updated" id="updated"></div>
-  </header>
-</div>
-<nav class="owners"><div class="wrap"><div class="owner-grid" id="owners"></div></div></nav>
+    <h1>みんなのPOG改</h1>
+    <div class="meta"><span><b>シーズン</b><span id="season" class="num"></span></span><span><b>成績</b><span id="updated"></span></span></div>
+  </div>
+</header>
+<nav class="bar">
+  <div class="wrap">
+    <div class="tabs">
+      <a class="tab" href="#" data-view="horses">指名馬</a>
+      <a class="tab" href="#ranking" data-view="ranking">順位</a>
+    </div>
+    <div class="owner-grid" id="owners"></div>
+  </div>
+</nav>
 <main class="wrap">
   <div class="summary"><h2 id="title"></h2><div class="stats" id="stats"></div></div>
-  <div class="list" id="list"><div class="msg">読み込み中…</div></div>
+  <div id="list"><div class="msg">読み込み中…</div></div>
 </main>
 <script>
-const state = { data: null, owner: null };
+const state = { data: null, owner: null, view: 'horses' };
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -151,30 +166,22 @@ function record(h) {
   return r;
 }
 function man(yen) {
-  const v = Math.round((yen || 0) / 10000);
-  return v.toLocaleString('ja-JP');
+  return Math.round((yen || 0) / 10000).toLocaleString('ja-JP');
 }
 function ownerTotals(name) {
   const hs = state.data.horses.filter(h => name === null || h.owner === name);
-  const rs = hs.map(record);
+  const rec = [0, 0, 0, 0];
+  let started = 0;
+  for (const h of hs) {
+    const r = record(h);
+    r.forEach((v, i) => { rec[i] += v; });
+    if (r.some(v => v > 0)) started++;
+  }
   return {
     prize: hs.reduce((s, h) => s + (h.prize || 0), 0),
-    wins: rs.reduce((s, r) => s + r[0], 0),
-    runs: rs.reduce((s, r) => s + r[0] + r[1] + r[2] + r[3], 0),
-    count: hs.length,
+    rec, wins: rec[0], runs: rec[0] + rec[1] + rec[2] + rec[3], count: hs.length, started,
   };
 }
-
-function renderOwners() {
-  const btn = (name, label) => {
-    const t = ownerTotals(name);
-    return `<button class="owner-btn ${name === null ? '' : ownerClass(name)}" aria-pressed="${state.owner === name}" data-owner="${name === null ? '' : esc(name)}">
-      <span class="o-name">${esc(label)}</span><span class="o-prize num">${man(t.prize)}万円</span></button>`;
-  };
-  const ranked = [...state.data.owners].sort((a, b) => ownerTotals(b).prize - ownerTotals(a).prize);
-  document.getElementById('owners').innerHTML = btn(null, '全員') + ranked.map(o => btn(o, o)).join('');
-}
-
 function ownerClass(name) {
   const i = state.data.owners.indexOf(name);
   return i >= 0 ? `o${i % 8}` : '';
@@ -182,6 +189,18 @@ function ownerClass(name) {
 function finClass(f) {
   const n = finishNum(f);
   return n === 1 ? 'win' : (n === 2 || n === 3) ? 'place' : 'other';
+}
+
+function renderTabs() {
+  document.querySelectorAll('.tab').forEach(t => {
+    if (t.dataset.view === state.view) t.setAttribute('aria-current', 'page');
+    else t.removeAttribute('aria-current');
+  });
+  const grid = document.getElementById('owners');
+  grid.hidden = state.view !== 'horses';
+  const btn = (name, label) =>
+    `<button class="owner-btn ${name === null ? '' : ownerClass(name)}" aria-pressed="${state.owner === name}" data-owner="${name === null ? '' : esc(name)}">${esc(label)}</button>`;
+  grid.innerHTML = btn(null, '全員') + state.data.owners.map(o => btn(o, o)).join('');
 }
 
 function horseCard(h, showOwner) {
@@ -215,17 +234,46 @@ function horseCard(h, showOwner) {
   </article>`;
 }
 
-function renderList() {
-  const d = state.data;
-  const hs = d.horses.filter(h => state.owner === null || h.owner === state.owner);
+function renderHorses() {
+  const hs = state.data.horses.filter(h => state.owner === null || h.owner === state.owner);
   hs.sort((a, b) => (b.prize || 0) - (a.prize || 0) || record(b)[0] - record(a)[0] || record(b)[1] - record(a)[1]);
   const t = ownerTotals(state.owner);
   document.getElementById('title').textContent = state.owner === null ? '指名馬（全員）' : `${state.owner}の指名馬`;
   document.getElementById('stats').innerHTML = `<span class="num">${t.runs}</span>戦<span class="num">${t.wins}</span>勝　本賞金 <span class="num">${man(t.prize)}</span>万円`;
-  document.getElementById('list').innerHTML = hs.map(h => horseCard(h, state.owner === null)).join('');
+  document.getElementById('list').innerHTML = `<div class="list">${hs.map(h => horseCard(h, state.owner === null)).join('')}</div>`;
 }
 
-function render() { renderOwners(); renderList(); }
+function renderRanking() {
+  const rows = state.data.owners.map(o => ({ name: o, ...ownerTotals(o) }))
+    .sort((a, b) => b.prize - a.prize || b.wins - a.wins);
+  let rank = 0;
+  rows.forEach((r, i) => { if (i === 0 || r.prize !== rows[i - 1].prize) rank = i + 1; r.rank = rank; });
+  const top = rows[0].prize;
+  document.getElementById('title').textContent = '参加者の順位';
+  document.getElementById('stats').textContent = '本賞金の合計順';
+  document.getElementById('list').innerHTML = `<ol class="rank-list">${rows.map(r => `<li>
+      <button class="rank ${ownerClass(r.name)}" data-owner="${esc(r.name)}">
+        <span class="rank-no num ${r.rank <= 3 ? `top${r.rank}` : ''}">${r.rank}</span>
+        <span>
+          <span class="rank-name">${esc(r.name)}</span><br>
+          <span class="rank-sub"><span class="nw">戦績 <span class="num">${r.rec.join('-')}</span></span> <span class="nw">出走 <span class="num">${r.started}/${r.count}</span>頭</span></span>
+        </span>
+        <span class="rank-prize">
+          <span class="val num">${man(r.prize)}</span><small>万円</small><br>
+          <span class="gap">${r.prize === top ? 'トップ' : `首位まで ${man(top - r.prize)}万円`}</span>
+        </span>
+      </button></li>`).join('')}</ol>
+    <p class="note">参加者をタップすると、その人の指名馬を表示します。</p>
+    <div style="height: calc(env(safe-area-inset-bottom, 0px) + 32px)"></div>`;
+}
+
+function render() {
+  renderTabs();
+  if (state.view === 'ranking') renderRanking(); else renderHorses();
+}
+
+function viewFromHash() { return location.hash === '#ranking' ? 'ranking' : 'horses'; }
+window.addEventListener('hashchange', () => { state.view = viewFromHash(); if (state.data) render(); window.scrollTo({ top: 0 }); });
 
 document.getElementById('owners').addEventListener('click', e => {
   const b = e.target.closest('.owner-btn');
@@ -234,13 +282,23 @@ document.getElementById('owners').addEventListener('click', e => {
   render();
   window.scrollTo({ top: 0 });
 });
+document.getElementById('list').addEventListener('click', e => {
+  const b = e.target.closest('.rank');
+  if (!b) return;
+  state.owner = b.dataset.owner;
+  location.hash = '';
+  state.view = 'horses';
+  render();
+  window.scrollTo({ top: 0 });
+});
 
+state.view = viewFromHash();
 fetch('data.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     state.data = d;
     document.getElementById('season').textContent = d.season;
-    document.getElementById('updated').textContent = `${d.updatedAt.replace(/-/g, '/')} 時点の成績`;
+    document.getElementById('updated').textContent = `${d.updatedAt.replace(/-/g, '/')} 時点`;
     render();
   })
   .catch(() => {
