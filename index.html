@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ふじもとPOG</title>
+<title>みんなのPOG改</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap">
@@ -13,6 +13,7 @@
   --line: #e1e6dc; --accent: #1f7a3d; --accent-bg: #e3f1e6;
   --gold: #a86f00; --gold-bg: #fff2cc; --silver: #3f5566; --silver-bg: #e8eef3;
   --out: #7a8073; --out-bg: #eef0eb; --on-accent: #ffffff;
+  --o0: #2e7d32; --o1: #1565c0; --o2: #c62828; --o3: #e65100; --o4: #6a1b9a; --o5: #00838f; --o6: #ad1457; --o7: #8d6e00;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -21,6 +22,7 @@
     --line: #2b3427; --accent: #5cc27c; --accent-bg: #1d3323;
     --gold: #f2c14e; --gold-bg: #3a2f10; --silver: #a9c0d1; --silver-bg: #23303a;
     --out: #9aa192; --out-bg: #262d23; --on-accent: #10160f;
+    --o0: #66bb6a; --o1: #64a7f0; --o2: #ef6f6f; --o3: #ffa24d; --o4: #b98ae0; --o5: #4dc4cf; --o6: #f06292; --o7: #d4b43c;
     color-scheme: dark;
   }
 }
@@ -29,6 +31,7 @@
   --line: #2b3427; --accent: #5cc27c; --accent-bg: #1d3323;
   --gold: #f2c14e; --gold-bg: #3a2f10; --silver: #a9c0d1; --silver-bg: #23303a;
   --out: #9aa192; --out-bg: #262d23; --on-accent: #10160f;
+  --o0: #66bb6a; --o1: #64a7f0; --o2: #ef6f6f; --o3: #ffa24d; --o4: #b98ae0; --o5: #4dc4cf; --o6: #f06292; --o7: #d4b43c;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -86,7 +89,7 @@ h1 { margin: 2px 0 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; 
 .tally .runs { font-size: 11px; color: var(--fg3); }
 
 .races { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px dashed var(--line); }
-.races li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.races li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
 .races li:last-child { border-bottom: 0; }
 .r-date { color: var(--fg3); font-size: 12px; }
 .r-race { overflow-wrap: anywhere; }
@@ -96,6 +99,20 @@ h1 { margin: 2px 0 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; 
 .fin.other { color: var(--out); background: var(--out-bg); }
 .noruns { margin-top: 8px; font-size: 12px; color: var(--fg3); }
 
+.o0 { --oc: var(--o0); } .o1 { --oc: var(--o1); } .o2 { --oc: var(--o2); } .o3 { --oc: var(--o3); }
+.o4 { --oc: var(--o4); } .o5 { --oc: var(--o5); } .o6 { --oc: var(--o6); } .o7 { --oc: var(--o7); }
+.owner-btn[class*=" o"] { border-color: color-mix(in srgb, var(--oc) 45%, var(--line)); border-left: 4px solid var(--oc); }
+.owner-btn[class*=" o"][aria-pressed="true"] { background: var(--oc); border-color: var(--oc); }
+.horse { border: 2px solid var(--oc, var(--line)); }
+.h-owner { color: var(--oc, var(--accent)); background: color-mix(in srgb, var(--oc, var(--accent)) 14%, var(--card)); }
+.r-pop { font-size: 11px; color: var(--fg3); white-space: nowrap; text-align: right; }
+.h-links { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.h-links a {
+  flex: 1; text-align: center; font-size: 13px; font-weight: 700; text-decoration: none;
+  color: var(--oc, var(--accent)); border: 1px solid color-mix(in srgb, var(--oc, var(--accent)) 40%, var(--line));
+  border-radius: 8px; padding: 6px 0;
+}
+.h-links a:active { background: color-mix(in srgb, var(--oc, var(--accent)) 12%, var(--card)); }
 .msg { padding: 40px 0; text-align: center; color: var(--fg3); }
 @media (min-width: 560px) { .owner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
@@ -104,7 +121,7 @@ h1 { margin: 2px 0 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; 
 <div class="wrap">
   <header>
     <div class="eyebrow">PAPER OWNER GAME</div>
-    <h1>ふじもとPOG <span id="season" class="num" style="font-size:15px;font-weight:500;color:var(--fg3)"></span></h1>
+    <h1>みんなのPOG改 <span id="season" class="num" style="font-size:15px;font-weight:500;color:var(--fg3)"></span></h1>
     <div class="updated" id="updated"></div>
   </header>
 </div>
@@ -151,13 +168,17 @@ function ownerTotals(name) {
 function renderOwners() {
   const btn = (name, label) => {
     const t = ownerTotals(name);
-    return `<button class="owner-btn" aria-pressed="${state.owner === name}" data-owner="${name === null ? '' : esc(name)}">
+    return `<button class="owner-btn ${name === null ? '' : ownerClass(name)}" aria-pressed="${state.owner === name}" data-owner="${name === null ? '' : esc(name)}">
       <span class="o-name">${esc(label)}</span><span class="o-prize num">${man(t.prize)}万円</span></button>`;
   };
   const ranked = [...state.data.owners].sort((a, b) => ownerTotals(b).prize - ownerTotals(a).prize);
   document.getElementById('owners').innerHTML = btn(null, '全員') + ranked.map(o => btn(o, o)).join('');
 }
 
+function ownerClass(name) {
+  const i = state.data.owners.indexOf(name);
+  return i >= 0 ? `o${i % 8}` : '';
+}
 function finClass(f) {
   const n = finishNum(f);
   return n === 1 ? 'win' : (n === 2 || n === 3) ? 'place' : 'other';
@@ -171,9 +192,15 @@ function horseCard(h, showOwner) {
     ? `<ul class="races">${h.races.map(e => `<li>
         <span class="r-date num">${esc(e.date.slice(5).replace('-', '/'))}</span>
         <span class="r-race">${esc(e.race)}</span>
+        <span class="r-pop">${e.pop ? `${esc(e.pop)}人気` : ''}</span>
         <span class="fin ${finClass(e.finish)}">${esc(e.finish)}</span></li>`).join('')}</ul>`
     : '<div class="noruns">未出走</div>';
-  return `<article class="horse">
+  const links = h.netkeibaId
+    ? `<div class="h-links">
+        <a href="https://db.netkeiba.com/horse/${esc(h.netkeibaId)}/" target="_blank" rel="noopener">馬名</a>
+        <a href="https://db.netkeiba.com/horse/bbs/${esc(h.netkeibaId)}/" target="_blank" rel="noopener">掲示板</a></div>`
+    : `<div class="h-links"><a href="https://db.netkeiba.com/?pid=horse_list&word=${encodeURIComponent(h.name)}" target="_blank" rel="noopener">馬名で検索</a></div>`;
+  return `<article class="horse ${ownerClass(h.owner)}">
     <div class="h-top">
       <div class="h-main">
         ${showOwner ? `<span class="h-owner">${esc(h.owner)}</span>` : ''}
@@ -184,6 +211,7 @@ function horseCard(h, showOwner) {
     </div>
     <div class="tally"><span class="label">戦績</span><span class="rec num">${r.join('-')}</span><span class="runs">${runs}戦</span></div>
     ${races}
+    ${links}
   </article>`;
 }
 
