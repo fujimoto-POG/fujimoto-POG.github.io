@@ -474,7 +474,7 @@ function renderInfo() {
     .sort((a, b) => b.date.localeCompare(a.date));
   document.getElementById('title').textContent = state.owner === null ? '情報（全員）' : `${state.owner}の情報`;
   document.getElementById('stats').textContent = `${items.length}件・新しい順`;
-  const kc = { '故障': 'k-injury', '抹消': 'k-retired', '登録抹消': 'k-retired', '放牧': 'k-rest', '確定': 'k-fixed', '出走予定': 'k-plan' };
+  const kc = { '故障': 'k-injury', '抹消': 'k-retired', '登録抹消': 'k-retired', '放牧': 'k-rest', '確定': 'k-fixed', '出走予定': 'k-plan', '馬名決定': 'k-fixed' };
   let html = '<p class="legend">故障・放牧・登録抹消・出走予定など、集めた情報を確認した日ごとに並べています。</p>', day = '';
   for (const x of items) {
     const h = byName[x.horse];
@@ -531,7 +531,7 @@ document.getElementById('list').addEventListener('click', e => {
 const ADMIN_JOBS = {
   schedule: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の出走予定を更新して。JRA出馬表の確定、ニュースからの予定、故障・放牧・抹消の状態も確認して。',
   results: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の成績を更新して。',
-  status: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の指名馬の状態（故障・放牧・抹消）を確認して更新して。',
+  status: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の指名馬の状態（故障・放牧・抹消）と、仮名の馬の正式な馬名が決まったかを確認して更新して。',
   free: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）について：',
 };
 const admin = document.getElementById('admin');

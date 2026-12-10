@@ -9,7 +9,7 @@
 - `tools/pog.py` — 情報収集ツール（Python 3 標準ライブラリのみ。追加インストール不要）。リポジトリのルートで実行する。
   - `python3 tools/pog.py results 開始日 終了日` … その期間の netkeiba 結果から指名馬の出走を探して表示（人気・本賞金・raceId・JRA リンクまで）。`--write` を付けると data.json に追加し、本賞金を加算、`updatedAt` を終了日にし、過ぎた出走予定を消す。
   - `python3 tools/pog.py entries 日付…` … その日の出馬表／特別登録に指名馬がいるか。「出馬表（枠順確定）」なら確定、「登録（枠順前）」なら予定として扱う。
-  - `python3 tools/pog.py status` … netkeiba の 現役／抹消 と、data.json の status を並べて表示。
+  - `python3 tools/pog.py status` … 仮名の馬の正式名が決まっていれば data.json の馬名を書き換え、netkeiba の 現役／抹消 と data.json の status を並べて表示。
   - `python3 tools/pog.py news 14` … デイリー「うま屋」の直近14日の記事本文から指名馬の記述を抜き出す（次走・故障・放牧の手がかり）。
   - `python3 tools/pog.py findid 馬名` … netkeiba の馬ID を探す。
   ツールの結果だけで足りないとき（スポニチ・報知・日刊・サンスポ・東スポ、クラブ近況など）は WebSearch で補う。
@@ -21,6 +21,7 @@
 - `.github/workflows/auto-update.yml` が `python3 tools/pog.py auto` を実行し、変更があれば `main` に push する。
 - 日本時間：土 20:30・日 20:30・月 7:00（成績）、木 19:30・金 19:30（出馬表）。どの回も成績・出走予定（今日から6日先の出馬表／特別登録）・抹消をまとめて確認する。
   - 出走予定はその週の木曜17時以降に出馬表にあれば「確定」（同じ馬の「予定」は消す）、それより前は「予定」（source "JRA特別登録"）。
+  - 仮名の馬の正式名も確認して書き換える。
   - ニュースからの「予定」と故障・放牧は扱わない（Claude に頼む）。
 - GitHub の「Actions」→「自動更新」→「Run workflow」で手動実行もできる。
 - 自動更新のコミットがあるので、作業前に必ず `git pull` する。
@@ -110,6 +111,7 @@
 4. commit して push する（公開前の確認は不要）。そのあと一覧を報告する。
 
 ### 馬の状態（出走予定を集めるときに一緒に確認）
+- 馬名：仮名（`provisional: true`）の馬は `netkeibaId` で netkeiba に登録済み（名前が決まるまで「母名の2024」と表示）。`python3 tools/pog.py status`（と自動更新の `auto`）が正式名を見つけると、`name` を新しい名前に、`formerName` に仮名を入れ、`provisional` を消し、schedule・info の馬名も書き換え、info に kind "馬名決定" を足す。
 - 抹消：netkeiba の馬ページ `db.netkeiba.com/horse/<ID>/` の `<p class="txt_01">` が「抹消」なら `status.label = "抹消"`（「現役」は問題なし。未登録の馬は性別だけが出る）。
 - 故障・放牧：ニュースや掲示板、クラブの近況で「骨折」「故障」「放牧」「休養」などが出ていれば入れる。`note` に内容、`source`・`checkedAt`・分かれば `url`。
 - 放牧から帰厩した、復帰した、などで状態が終わったら `status` を消し、`info` に kind "復帰" で記録する。

@@ -303,6 +303,37 @@ def cmd_status_auto():
     print('抹消:', '、'.join(changed) if changed else '新たな抹消なし')
 
 
+def cmd_names_auto():
+    """仮名（provisional）の馬の正式名が netkeiba に出ていたら、名前を書き換える。
+    netkeiba では名前が決まるまで「母名の2024」と表示される。"""
+    d = load()
+    today = now_jst().date().isoformat()
+    changed = []
+    for h in d['horses']:
+        if not h.get('provisional'):
+            continue
+        if not h.get('netkeibaId'):
+            print(f"IDなし {h['name']}（findid で母名「{h['dam']}」から探す）")
+            continue
+        s = get(f"https://db.netkeiba.com/horse/{h['netkeibaId']}/")
+        m = re.search(r'horse_title">\s*<h1>\s*(.*?)\s*</h1>', s, re.S)
+        new = N(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
+        if not new or new.endswith('の2024') or new == h['name']:
+            continue
+        old = h['name']
+        h['name'], h['formerName'] = new, old
+        del h['provisional']
+        for x in d.get('schedule', []) + d.get('info', []):
+            if x['horse'] == old:
+                x['horse'] = new
+        add_info(d, today, new, '馬名決定', f'馬名が「{new}」に決定（旧：{old}）', 'netkeiba',
+                 f"https://db.netkeiba.com/horse/{h['netkeibaId']}/")
+        changed.append(f'{old} → {new}')
+    if changed:
+        save(d)
+    print('馬名:', '、'.join(changed) if changed else '新たな馬名決定なし')
+
+
 def cmd_status():
     d = load()
     for h in d['horses']:
@@ -369,6 +400,7 @@ if __name__ == '__main__':
         sys.exit(1)
     c, rest = args[0], args[1:]
     if c == 'auto':
+        cmd_names_auto()
         cmd_results_auto()
         cmd_entries_auto()
         cmd_status_auto()
@@ -377,6 +409,7 @@ if __name__ == '__main__':
     elif c == 'entries':
         cmd_entries(*rest)
     elif c == 'status':
+        cmd_names_auto()
         cmd_status()
     elif c == 'news':
         cmd_news(*rest)
