@@ -1,6 +1,7 @@
 {
  "season": "2026-2027",
  "updatedAt": "2026-12-10",
+ "infoUpdatedAt": "2026-12-10",
  "owners": [
   "だーはまww",
   "コージマン",
@@ -121,6 +122,176 @@
    "source": "デイリースポーツ",
    "checkedAt": "2026-12-07",
    "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
+  }
+ ],
+ "info": [
+  {
+   "date": "2026-12-10",
+   "horse": "エルドボルグ",
+   "kind": "故障",
+   "text": "右前脚膝の橈骨遠位端骨折・全治6カ月以上（東スポ杯2歳S回避後に判明）",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/11/13/0021028009.shtml"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "アルデオリエンス",
+   "kind": "確定",
+   "text": "12/12 阪神9R エリカ賞（1勝クラス）に出走確定（JRA出馬表）（幸英明騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030920261212/BD"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "キューティボンド",
+   "kind": "放牧",
+   "text": "デイリー杯2歳S後に放牧、年内は使わない予定",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/11/18/0021045374.shtml"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "シェーンリヒト",
+   "kind": "放牧",
+   "text": "山元トレセンへ放牧、次は年明けの予定",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "ジャスティンモナコ",
+   "kind": "確定",
+   "text": "12/12 中京5R 2歳新馬に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0107202604030520261212/24"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "スタニスラス",
+   "kind": "確定",
+   "text": "12/12 阪神3R 2歳未勝利に出走確定（JRA出馬表）（坂井瑠星騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030320261212/7F"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "タクティシアン",
+   "kind": "確定",
+   "text": "12/12 中山9R 黒松賞（1勝クラス）に出走確定（JRA出馬表）（T.マーカンド騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605030920261212/DF"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "ダノンデスティニー",
+   "kind": "確定",
+   "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）（川田将雅騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "ノイエルング",
+   "kind": "確定",
+   "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "ハッピーダイフゴー",
+   "kind": "確定",
+   "text": "12/13 中山5R 2歳新馬に出走確定（JRA出馬表）（横山武史騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605040520261213/3B"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "プルヴィナル",
+   "kind": "確定",
+   "text": "12/13 阪神11R 阪神JF（GI）に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605041120261213/97"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "ベルコート",
+   "kind": "確定",
+   "text": "12/12 阪神1R 2歳未勝利に出走確定（JRA出馬表）（北村友一騎乗・枠順は未発表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030120261212/15"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "エクアトーレ",
+   "kind": "故障",
+   "text": "右前脚の骨折で全治6カ月以上（シルク発表）",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/11/04/0021000059.shtml"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "アルデオリエンス",
+   "kind": "出走予定",
+   "text": "12/12 阪神9R エリカ賞（1勝クラス）へ（特別登録）",
+   "source": "JRA特別登録",
+   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050309"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "オンユアマークス",
+   "kind": "出走予定",
+   "text": "12/26 中山 ホープフルS（GI）へ",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "ジャスティンモナコ",
+   "kind": "出走予定",
+   "text": "12/12 中京5R 2歳新馬でデビュー予定（ルメール騎乗予定）",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/04/0021101059.shtml"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "タクティシアン",
+   "kind": "出走予定",
+   "text": "12/12 中山9R 黒松賞（1勝クラス）へ（特別登録）",
+   "source": "JRA特別登録",
+   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202606050309"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "ノヴァヴェローチェ",
+   "kind": "出走予定",
+   "text": "12/26 中山 ホープフルS（GI）へ（状態に問題がなければ）",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/02/0021094556.shtml"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "プルヴィナル",
+   "kind": "出走予定",
+   "text": "12/13 阪神11R 阪神JF（GI）へ（引き続きルメール騎乗予定）",
+   "source": "JRA特別登録・デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/11/28/0021080925.shtml"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "ミッドナイトフレア",
+   "kind": "抹消",
+   "text": "JRA登録抹消",
+   "source": "netkeiba",
+   "url": "https://db.netkeiba.com/horse/2024106494/"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "ヴェルバーニア",
+   "kind": "抹消",
+   "text": "JRA登録抹消",
+   "source": "netkeiba",
+   "url": "https://db.netkeiba.com/horse/2024106139/"
   }
  ],
  "horses": [

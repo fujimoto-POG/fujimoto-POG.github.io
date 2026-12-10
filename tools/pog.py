@@ -203,6 +203,20 @@ def now_jst():
     return dt.datetime.now(JST)
 
 
+def add_info(d, date, horse, kind, text, source=None, url=None):
+    """情報タブ用の履歴（data.json の info、新しい順）に1件足す。同じ内容が既にあれば足さない。"""
+    info = d.setdefault('info', [])
+    if any(x['horse'] == horse and x['kind'] == kind and x['text'] == text for x in info):
+        return
+    e = {'date': date, 'horse': horse, 'kind': kind, 'text': text}
+    if source:
+        e['source'] = source
+    if url:
+        e['url'] = url
+    info.insert(0, e)
+    info.sort(key=lambda x: x['date'], reverse=True)
+
+
 def cmd_results_auto():
     """updatedAt の翌日から、今日（17時以降）または昨日までを取り込んで書き込む。"""
     d = load()
@@ -251,18 +265,21 @@ def cmd_entries_auto():
                     sched[:] = [x for x in sched if not (x['horse'] == hn and x['type'] == '予定')]
                     sched.append({'horse': hn, 'date': day.isoformat(), 'race': race, 'type': '確定',
                                   'checkedAt': today.isoformat(), 'url': url})
+                    add_info(d, today.isoformat(), hn, '確定', f'{day.month}/{day.day} {race}に出走確定（出馬表）', 'netkeiba出馬表', url)
                     changed.append(f'確定 {day} {race} {hn}')
                 else:
                     if same_day:
                         continue
                     sched.append({'horse': hn, 'date': day.isoformat(), 'race': race, 'type': '予定',
                                   'source': 'JRA特別登録', 'checkedAt': today.isoformat(), 'url': url})
+                    add_info(d, today.isoformat(), hn, '出走予定', f'{day.month}/{day.day} {race}へ（特別登録）', 'JRA特別登録', url)
                     changed.append(f'予定 {day} {race} {hn}（特別登録）')
     kept = [x for x in sched if x['date'] > d['updatedAt']]
-    if changed or len(kept) != len(sched):
-        sched[:] = kept
+    sched[:] = kept
+    if changed:
         sched.sort(key=lambda x: (x['date'], x['race'], x['horse']))
-        save(d)
+    d['infoUpdatedAt'] = today.isoformat()
+    save(d)
     print('出走予定:', '、'.join(changed) if changed else '変更なし')
 
 
@@ -280,8 +297,9 @@ def cmd_status_auto():
             h['status'] = {'label': '抹消', 'note': 'JRA登録抹消', 'source': 'netkeiba', 'checkedAt': today,
                            'url': f"https://db.netkeiba.com/horse/{h['netkeibaId']}/"}
             changed.append(h['name'])
-    if changed:
-        save(d)
+            add_info(d, today, h['name'], '抹消', 'JRA登録抹消', 'netkeiba', h['status']['url'])
+    d['infoUpdatedAt'] = today
+    save(d)
     print('抹消:', '、'.join(changed) if changed else '新たな抹消なし')
 
 

@@ -71,9 +71,9 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
   border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px rgba(20, 71, 58, .05);
 }
 .bar .wrap { padding-block: 10px; display: flex; flex-direction: column; gap: 8px; }
-.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
 .tab {
-  appearance: none; border: 0; background: transparent; color: var(--green); font: inherit; font-size: 14px; font-weight: 900; letter-spacing: -.02em; white-space: nowrap;
+  appearance: none; border: 0; background: transparent; color: var(--green); font: inherit; font-size: 13px; font-weight: 900; letter-spacing: -.04em; white-space: nowrap;
   padding: 7px 0; border-radius: 9px; cursor: pointer; text-decoration: none; text-align: center;
 }
 .tab[aria-current="page"] { background: var(--green); color: var(--cream); }
@@ -175,6 +175,15 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
 .legend { font-size: 11px; color: var(--fg2); margin: 0 0 10px; line-height: 2; }
 .legend .badge { font-size: 10px; margin-right: 4px; }
 .src { font-size: 11px; color: var(--fg3); }
+.info-kind { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+.info-kind.k-injury { color: #fff; background: #c0392b; }
+.info-kind.k-retired { color: #fff; background: #5b6460; }
+.info-kind.k-rest { color: #1e6b3a; background: #e3f1e6; border: 1px solid #9cc9a8; }
+.info-kind.k-fixed { background: var(--green); color: var(--cream); }
+.info-kind.k-plan { color: #8a6400; background: #fff6dc; border: 1px dashed #d9b04a; }
+.info-kind.k-other { color: var(--fg2); background: var(--out-bg); }
+.info-text { font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+@media (min-width: 480px) { .tab { font-size: 14px; } }
 .msg { padding: 40px 0; text-align: center; color: var(--fg3); }
 .o0 { --oc: var(--o0); } .o1 { --oc: var(--o1); } .o2 { --oc: var(--o2); } .o3 { --oc: var(--o3); }
 .o4 { --oc: var(--o4); } .o5 { --oc: var(--o5); } .o6 { --oc: var(--o6); } .o7 { --oc: var(--o7); }
@@ -186,7 +195,7 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
   <div class="wrap">
     <div class="eyebrow">PAPER OWNER GAME</div>
     <h1>みんなのPOG改</h1>
-    <div class="meta"><span><b>シーズン</b><span id="season" class="num"></span></span><span><b>成績</b><span id="updated"></span></span></div>
+    <div class="meta"><span><b>シーズン</b><span id="season" class="num"></span></span><span><b>成績</b><span id="updated"></span></span><span><b>情報</b><span id="infoUpdated"></span></span></div>
     <button class="admin-btn" id="adminOpen" type="button">管理</button>
   </div>
 </header>
@@ -213,8 +222,9 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
     <div class="tabs">
       <a class="tab" href="#" data-view="horses">指名馬</a>
       <a class="tab" href="#ranking" data-view="ranking">順位</a>
-      <a class="tab" href="#results" data-view="results">レース結果</a>
+      <a class="tab" href="#results" data-view="results">結果</a>
       <a class="tab" href="#schedule" data-view="schedule">出走予定</a>
+      <a class="tab" href="#info" data-view="info">情報</a>
     </div>
     <div class="owner-grid" id="owners"></div>
   </div>
@@ -456,15 +466,48 @@ function renderSchedule() {
   document.getElementById('list').innerHTML = html + '<div style="height: calc(env(safe-area-inset-bottom, 0px) + 32px)"></div>';
 }
 
+function renderInfo() {
+  const WD = ['日', '月', '火', '水', '木', '金', '土'];
+  const byName = Object.fromEntries(state.data.horses.map(h => [h.name, h]));
+  const items = (state.data.info || [])
+    .filter(x => byName[x.horse] && (state.owner === null || byName[x.horse].owner === state.owner))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('title').textContent = state.owner === null ? '情報（全員）' : `${state.owner}の情報`;
+  document.getElementById('stats').textContent = `${items.length}件・新しい順`;
+  const kc = { '故障': 'k-injury', '抹消': 'k-retired', '登録抹消': 'k-retired', '放牧': 'k-rest', '確定': 'k-fixed', '出走予定': 'k-plan' };
+  let html = '<p class="legend">故障・放牧・登録抹消・出走予定など、集めた情報を確認した日ごとに並べています。</p>', day = '';
+  for (const x of items) {
+    const h = byName[x.horse];
+    if (x.date !== day) {
+      day = x.date;
+      const [y, m, dd] = day.split('-').map(Number);
+      html += `<div class="day"><span class="num">${m}/${dd}</span>（${WD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}）<span class="cnt">${items.filter(i => i.date === day).length}件</span></div>`;
+    }
+    html += `<article class="res ${ownerClass(h.owner)}">
+      <div class="res-main">
+        <div class="res-horse">${esc(h.name)}</div>
+        <span></span>
+        <span class="info-kind ${kc[x.kind] || 'k-other'}">${esc(x.kind)}</span>
+      </div>
+      <div class="info-text">${esc(x.text)}</div>
+      <div class="res-owner"><span class="h-owner">${esc(h.owner)}</span> <span class="src">${esc(x.source || '')}</span></div>
+      <div class="h-links">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">情報元</a>` : ''}${horseLinks(h)}</div>
+    </article>`;
+  }
+  if (!items.length) html += '<div class="msg">まだ情報はありません</div>';
+  document.getElementById('list').innerHTML = html + '<div style="height: calc(env(safe-area-inset-bottom, 0px) + 32px)"></div>';
+}
+
 function render() {
   renderTabs();
   if (state.view === 'ranking') renderRanking();
   else if (state.view === 'results') renderResults();
   else if (state.view === 'schedule') renderSchedule();
+  else if (state.view === 'info') renderInfo();
   else renderHorses();
 }
 
-function viewFromHash() { return { '#ranking': 'ranking', '#results': 'results', '#schedule': 'schedule' }[location.hash] || 'horses'; }
+function viewFromHash() { return { '#ranking': 'ranking', '#results': 'results', '#schedule': 'schedule', '#info': 'info' }[location.hash] || 'horses'; }
 window.addEventListener('hashchange', () => { state.view = viewFromHash(); if (state.data) render(); window.scrollTo({ top: 0 }); });
 
 document.getElementById('owners').addEventListener('click', e => {
@@ -522,7 +565,9 @@ fetch('data.json', { cache: 'no-cache' })
   .then(d => {
     state.data = d;
     document.getElementById('season').textContent = d.season;
-    document.getElementById('updated').textContent = `${d.updatedAt.replace(/-/g, '/')} 時点`;
+    const md = v => v ? `${Number(v.slice(5, 7))}/${Number(v.slice(8))} 時点` : '—';
+    document.getElementById('updated').textContent = md(d.updatedAt);
+    document.getElementById('infoUpdated').textContent = md(d.infoUpdatedAt);
     render();
   })
   .catch(() => {
