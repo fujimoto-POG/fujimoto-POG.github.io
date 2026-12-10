@@ -8,6 +8,7 @@
   python3 tools/pog.py status                                  # netkeiba で 現役／抹消 を確認
   python3 tools/pog.py news 14                                 # デイリー「うま屋」直近14日の記事から指名馬の記述を抜き出す
   python3 tools/pog.py findid 馬名                              # netkeiba の馬ID を探す
+  python3 tools/pog.py auto                                    # 自動更新（GitHub Actions 用）：成績・出走予定（確定／特別登録）・抹消を data.json に書き込む
 """
 import datetime as dt
 import json
@@ -195,6 +196,95 @@ def cmd_entries(*dates):
                 print(f'{day} {venue}{rno}R {name} | {n}（{names[n]}） | {len(listed)}頭 {gate} | https://race.netkeiba.com/race/shutuba.html?race_id={rid}')
 
 
+JST = dt.timezone(dt.timedelta(hours=9))
+
+
+def now_jst():
+    return dt.datetime.now(JST)
+
+
+def cmd_results_auto():
+    """updatedAt の翌日から、今日（17時以降）または昨日までを取り込んで書き込む。"""
+    d = load()
+    n = now_jst()
+    end = n.date() if n.hour >= 17 else n.date() - dt.timedelta(days=1)
+    start = dt.date.fromisoformat(d['updatedAt']) + dt.timedelta(days=1)
+    if start > end:
+        print(f'成績: 対象日なし（updatedAt={d["updatedAt"]}）')
+        return
+    cmd_results(start.isoformat(), end.isoformat(), True)
+
+
+def cmd_entries_auto():
+    """今日から6日先までの出馬表・特別登録を見て schedule を書き込む。
+    その週の木曜17時以降に載っていれば「確定」（出馬投票済み）、それより前は「予定」（JRA特別登録）。"""
+    d = load()
+    names = {h['name'] for h in d['horses']}
+    n = now_jst()
+    today = n.date()
+    sched = d.setdefault('schedule', [])
+    changed = []
+    for i in range(7):
+        day = today + dt.timedelta(days=i)
+        thu = day - dt.timedelta(days=(day.weekday() - 3) % 7)
+        confirmed = today > thu or (today == thu and n.hour >= 17)
+        for rid in race_ids(day.isoformat()):
+            s = get(f'https://race.netkeiba.com/race/shutuba.html?race_id={rid}')
+            t = re.search(r'<title>(.*?)</title>', s)
+            if not t:
+                continue
+            listed = set(re.findall(r'class="HorseName"[^>]*>.*?title="([^"]+)"', s, re.S))
+            mine = sorted(x for x in names if x in listed)
+            if not mine:
+                continue
+            try:
+                venue, rno, name = race_name(t.group(1))
+            except AttributeError:
+                venue, rno, name = '?', int(rid[10:]), N(t.group(1))
+            race = f'{venue}{rno}R {name}'
+            url = f'https://race.netkeiba.com/race/shutuba.html?race_id={rid}'
+            for hn in mine:
+                same_day = [x for x in sched if x['horse'] == hn and x['date'] == day.isoformat()]
+                if confirmed:
+                    if any(x['type'] == '確定' for x in same_day):
+                        continue
+                    sched[:] = [x for x in sched if not (x['horse'] == hn and x['type'] == '予定')]
+                    sched.append({'horse': hn, 'date': day.isoformat(), 'race': race, 'type': '確定',
+                                  'checkedAt': today.isoformat(), 'url': url})
+                    changed.append(f'確定 {day} {race} {hn}')
+                else:
+                    if same_day:
+                        continue
+                    sched.append({'horse': hn, 'date': day.isoformat(), 'race': race, 'type': '予定',
+                                  'source': 'JRA特別登録', 'checkedAt': today.isoformat(), 'url': url})
+                    changed.append(f'予定 {day} {race} {hn}（特別登録）')
+    kept = [x for x in sched if x['date'] > d['updatedAt']]
+    if changed or len(kept) != len(sched):
+        sched[:] = kept
+        sched.sort(key=lambda x: (x['date'], x['race'], x['horse']))
+        save(d)
+    print('出走予定:', '、'.join(changed) if changed else '変更なし')
+
+
+def cmd_status_auto():
+    """netkeiba で「抹消」になった馬に status を付ける（他の status は触らない）。"""
+    d = load()
+    today = now_jst().date().isoformat()
+    changed = []
+    for h in d['horses']:
+        if not h.get('netkeibaId') or (h.get('status') or {}).get('label') == '抹消':
+            continue
+        s = get(f"https://db.netkeiba.com/horse/{h['netkeibaId']}/")
+        m = re.search(r'<p class="txt_01">\s*(\S+)', s)
+        if m and m.group(1) == '抹消':
+            h['status'] = {'label': '抹消', 'note': 'JRA登録抹消', 'source': 'netkeiba', 'checkedAt': today,
+                           'url': f"https://db.netkeiba.com/horse/{h['netkeibaId']}/"}
+            changed.append(h['name'])
+    if changed:
+        save(d)
+    print('抹消:', '、'.join(changed) if changed else '新たな抹消なし')
+
+
 def cmd_status():
     d = load()
     for h in d['horses']:
@@ -260,7 +350,11 @@ if __name__ == '__main__':
         print(__doc__)
         sys.exit(1)
     c, rest = args[0], args[1:]
-    if c == 'results':
+    if c == 'auto':
+        cmd_results_auto()
+        cmd_entries_auto()
+        cmd_status_auto()
+    elif c == 'results':
         cmd_results(rest[0], rest[1] if len(rest) > 1 and not rest[1].startswith('--') else rest[0], '--write' in rest)
     elif c == 'entries':
         cmd_entries(*rest)
