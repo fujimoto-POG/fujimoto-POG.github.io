@@ -32,6 +32,34 @@ body {
 }
 
 header { background: var(--green); color: var(--cream); }
+header .wrap { position: relative; }
+.admin-btn {
+  position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(16px, env(safe-area-inset-right, 0px));
+  appearance: none; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .04em; cursor: pointer;
+  color: var(--cream); background: transparent; border: 1px solid color-mix(in srgb, var(--cream) 45%, transparent);
+  border-radius: 99px; padding: 3px 10px;
+}
+.admin-btn:active { background: color-mix(in srgb, var(--cream) 15%, transparent); }
+.admin-bg { position: fixed; inset: 0; z-index: 20; background: rgba(15, 30, 25, .45); display: flex; align-items: flex-end; justify-content: center; }
+.admin-panel {
+  background: var(--card); width: 100%; max-width: 560px; border-radius: 16px 16px 0 0;
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 18px) max(16px, env(safe-area-inset-left, 0px));
+  display: flex; flex-direction: column; gap: 12px; max-height: 90vh; overflow-y: auto;
+}
+@media (min-width: 600px) { .admin-bg { align-items: center; } .admin-panel { border-radius: 16px; } }
+.admin-panel h2 { margin: 0; font-size: 17px; font-weight: 900; color: var(--green); display: flex; justify-content: space-between; align-items: center; }
+.admin-panel .x { appearance: none; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--fg3); cursor: pointer; padding: 0 4px; }
+.admin-panel p { margin: 0; font-size: 12px; color: var(--fg2); }
+.admin-panel label { font-size: 12px; font-weight: 700; color: var(--fg2); }
+.admin-panel textarea { width: 100%; min-height: 64px; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; margin-top: 4px; }
+.admin-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.admin-acts button {
+  appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  border: 0; border-radius: 10px; padding: 12px 4px; background: var(--green); color: var(--cream);
+}
+.admin-acts button.sub { background: var(--cream); color: var(--green); border: 1px solid var(--line); }
+.admin-msg { font-size: 12px; color: var(--green); min-height: 1.4em; }
+.admin-copy { width: 100%; font: inherit; font-size: 12px; border: 1px dashed var(--line); border-radius: 8px; padding: 8px; color: var(--fg2); background: var(--bg); }
 header .wrap { padding-block: calc(env(safe-area-inset-top, 0px) + 18px) 16px; }
 .eyebrow { font-size: 11px; letter-spacing: .14em; color: var(--gold); font-weight: 700; }
 h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; line-height: 1.25; text-wrap: balance; }
@@ -159,8 +187,27 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
     <div class="eyebrow">PAPER OWNER GAME</div>
     <h1>みんなのPOG改</h1>
     <div class="meta"><span><b>シーズン</b><span id="season" class="num"></span></span><span><b>成績</b><span id="updated"></span></span></div>
+    <button class="admin-btn" id="adminOpen" type="button">管理</button>
   </div>
 </header>
+<div class="admin-bg" id="admin" hidden>
+  <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <h2><span id="adminTitle">管理（Claudeで更新）</span><button class="x" id="adminClose" type="button" aria-label="閉じる">×</button></h2>
+    <p>ボタンを押すと、頼む文章がコピーされて Claude の Code 画面が開きます。入力欄に貼り付けて送信してください（Mac を選ぶか、クラウドなら fujimoto-POG.github.io を選ぶ）。</p>
+    <div>
+      <label for="adminExtra">追加の条件（任意）</label>
+      <textarea id="adminExtra" placeholder="例：ノヴァヴェローチェの次走を詳しく／確認なしで公開して"></textarea>
+    </div>
+    <div class="admin-acts">
+      <button type="button" data-job="schedule">出走予定を更新</button>
+      <button type="button" data-job="results">成績を更新</button>
+      <button type="button" class="sub" data-job="status">馬の状態を確認</button>
+      <button type="button" class="sub" data-job="free">条件だけで頼む</button>
+    </div>
+    <div class="admin-msg" id="adminMsg" aria-live="polite"></div>
+    <textarea class="admin-copy" id="adminCopy" readonly hidden></textarea>
+  </div>
+</div>
 <nav class="bar">
   <div class="wrap">
     <div class="tabs">
@@ -435,6 +482,38 @@ document.getElementById('list').addEventListener('click', e => {
   state.view = 'horses';
   render();
   window.scrollTo({ top: 0 });
+});
+
+// ---- 管理: 頼む文章をコピーして Claude Code を開く ----
+const ADMIN_JOBS = {
+  schedule: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の出走予定を更新して。JRA出馬表の確定、ニュースからの予定、故障・放牧・抹消の状態も確認して。',
+  results: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の成績を更新して。',
+  status: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の指名馬の状態（故障・放牧・抹消）を確認して更新して。',
+  free: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）について：',
+};
+const admin = document.getElementById('admin');
+const adminMsg = document.getElementById('adminMsg');
+const adminCopy = document.getElementById('adminCopy');
+document.getElementById('adminOpen').addEventListener('click', () => { admin.hidden = false; adminMsg.textContent = ''; adminCopy.hidden = true; });
+document.getElementById('adminClose').addEventListener('click', () => { admin.hidden = true; });
+admin.addEventListener('click', e => { if (e.target === admin) admin.hidden = true; });
+admin.querySelector('.admin-acts').addEventListener('click', e => {
+  const b = e.target.closest('button[data-job]');
+  if (!b) return;
+  const extra = document.getElementById('adminExtra').value.trim();
+  if (b.dataset.job === 'free' && !extra) { adminMsg.textContent = '追加の条件を入力してください。'; return; }
+  const text = ADMIN_JOBS[b.dataset.job] + (extra ? (b.dataset.job === 'free' ? extra : `\n追加の条件：${extra}`) : '');
+  const open = () => { location.href = 'https://claude.ai/code'; };
+  const fallback = () => {
+    adminCopy.hidden = false; adminCopy.value = text; adminCopy.focus(); adminCopy.select();
+    adminMsg.textContent = '自動コピーできませんでした。下の文章を長押しでコピーしてから、Claude を開いてください。';
+  };
+  try {
+    navigator.clipboard.writeText(text).then(() => {
+      adminMsg.textContent = 'コピーしました。Claude を開きます…';
+      setTimeout(open, 600);
+    }, fallback);
+  } catch (err) { fallback(); }
 });
 
 state.view = viewFromHash();
