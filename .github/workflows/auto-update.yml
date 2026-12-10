@@ -32,7 +32,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: データを更新
-        run: python3 tools/pog.py auto
+        run: |
+          set -o pipefail
+          python3 tools/pog.py auto 2>&1 | tee result.txt
+          { echo '### 自動更新の結果'; echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm result.txt
       - name: 変更があれば公開
         env:
           GH_TOKEN: ${{ github.token }}
