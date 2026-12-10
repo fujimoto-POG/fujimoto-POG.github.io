@@ -23,13 +23,41 @@
  },
  "schedule": [
   {
+   "horse": "ジャスティンモナコ",
+   "date": "2026-12-12",
+   "race": "中京5R 2歳新馬（芝2000m）",
+   "type": "予定",
+   "source": "デイリースポーツ",
+   "checkedAt": "2026-12-10",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/04/0021101059.shtml",
+   "note": "ルメール騎乗予定でデビュー"
+  },
+  {
    "horse": "タクティシアン",
    "date": "2026-12-12",
    "race": "中山9R 黒松賞（1勝クラス）",
    "type": "予定",
    "source": "JRA特別登録",
-   "checkedAt": "2026-12-07",
+   "checkedAt": "2026-12-10",
    "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202606050309"
+  },
+  {
+   "horse": "ベルコート",
+   "date": "2026-12-12",
+   "race": "阪神1R 2歳未勝利",
+   "type": "予定",
+   "source": "JRA特別登録",
+   "checkedAt": "2026-12-10",
+   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050301"
+  },
+  {
+   "horse": "スタニスラス",
+   "date": "2026-12-12",
+   "race": "阪神3R 2歳未勝利",
+   "type": "予定",
+   "source": "JRA特別登録",
+   "checkedAt": "2026-12-10",
+   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050303"
   },
   {
    "horse": "アルデオリエンス",
@@ -37,18 +65,17 @@
    "race": "阪神9R エリカ賞（1勝クラス）",
    "type": "予定",
    "source": "JRA特別登録",
-   "checkedAt": "2026-12-07",
+   "checkedAt": "2026-12-10",
    "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050309"
   },
   {
-   "horse": "ジャスティンモナコ",
-   "date": "2026-12-12",
-   "race": "中京5R 2歳新馬（芝2000m）",
+   "horse": "ハッピーダイフゴー",
+   "date": "2026-12-13",
+   "race": "中山5R 2歳新馬",
    "type": "予定",
-   "source": "デイリースポーツ",
-   "checkedAt": "2026-12-07",
-   "url": "https://www.daily.co.jp/umaya/news/2026/12/04/0021101059.shtml",
-   "note": "ルメール騎乗予定でデビュー"
+   "source": "JRA特別登録",
+   "checkedAt": "2026-12-10",
+   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202606050405"
   },
   {
    "horse": "プルヴィナル",
@@ -56,9 +83,27 @@
    "race": "阪神11R 阪神JF（GI）",
    "type": "予定",
    "source": "JRA特別登録・デイリースポーツ",
-   "checkedAt": "2026-12-07",
+   "checkedAt": "2026-12-10",
    "url": "https://www.daily.co.jp/umaya/news/2026/11/28/0021080925.shtml",
    "note": "引き続きルメール騎乗予定"
+  },
+  {
+   "horse": "ダノンデスティニー",
+   "date": "2026-12-13",
+   "race": "阪神4R 2歳未勝利",
+   "type": "予定",
+   "source": "JRA特別登録",
+   "checkedAt": "2026-12-10",
+   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050404"
+  },
+  {
+   "horse": "ノイエルング",
+   "date": "2026-12-13",
+   "race": "阪神4R 2歳未勝利",
+   "type": "予定",
+   "source": "JRA特別登録",
+   "checkedAt": "2026-12-10",
+   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050404"
   },
   {
    "horse": "ノヴァヴェローチェ",
