@@ -36,6 +36,7 @@ jobs:
           set -o pipefail
           python3 tools/pog.py auto 2>&1 | tee result.txt
           { echo '### 自動更新の結果'; echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -v '^[0-9-]*: [0-9]* races' result.txt | while IFS= read -r l; do echo "::notice title=自動更新::$l"; done
           rm result.txt
       - name: 変更があれば公開
         env:
