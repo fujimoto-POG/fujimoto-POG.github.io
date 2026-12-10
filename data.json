@@ -1,6 +1,6 @@
 {
  "season": "2026-2027",
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-10",
  "owners": [
   "だーはまww",
   "コージマン",
@@ -834,7 +834,14 @@
      "jra": "pw01sde1008202604030520261010/99"
     }
    ],
-   "netkeibaId": "2024106316"
+   "netkeibaId": "2024106316",
+   "status": {
+    "label": "放牧",
+    "note": "デイリー杯2歳S後に放牧、年内は使わない予定",
+    "source": "デイリースポーツ",
+    "checkedAt": "2026-12-10",
+    "url": "https://www.daily.co.jp/umaya/news/2026/11/18/0021045374.shtml"
+   }
   },
   {
    "name": "ジーティーギャング",
@@ -1086,7 +1093,14 @@
      "jra": "pw01sde1004202602030220260801/13"
     }
    ],
-   "netkeibaId": "2024105874"
+   "netkeibaId": "2024105874",
+   "status": {
+    "label": "放牧",
+    "note": "山元トレセンへ放牧、次は年明けの予定",
+    "source": "デイリースポーツ",
+    "checkedAt": "2026-12-10",
+    "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
+   }
   },
   {
    "name": "スタニスラス",
