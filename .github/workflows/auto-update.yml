@@ -1,4 +1,4 @@
-# みんなのPOG改 自動更新（成績・出走予定の確定／特別登録・抹消）
+# みんなのPOG改 自動更新（成績・出走予定の確定／特別登録・馬名・抹消。データは JRA 公式サイトから）
 # 時刻は UTC。日本時間 = UTC + 9 時間。
 name: 自動更新
 
@@ -10,6 +10,9 @@ on:
     - cron: '30 10 * * 4'   # 木 19:30 出馬表（確定）
     - cron: '30 10 * * 5'   # 金 19:30 出馬表（確定）の取りこぼし
   workflow_dispatch: {}     # GitHub の画面から手動でも実行できる
+  push:                     # ツールや設定を変えたときにも1回動かして確認する
+    branches: [main]
+    paths: ['tools/**', '.github/workflows/**']
 
 permissions:
   contents: write

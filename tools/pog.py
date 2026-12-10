@@ -4,8 +4,8 @@
 使い方（リポジトリのルートで実行）:
   python3 tools/pog.py results 2026-12-12 2026-12-13           # 成績の確認だけ（data.json は変えない）
   python3 tools/pog.py results 2026-12-12 2026-12-13 --write   # data.json に追加・本賞金加算・updatedAt 更新・過ぎた予定を削除
-  python3 tools/pog.py entries 2026-12-12 2026-12-13           # 出馬表／特別登録に指名馬がいるか
-  python3 tools/pog.py status                                  # netkeiba で 現役／抹消 を確認
+  python3 tools/pog.py entries                                 # 今週の JRA 出馬表（確定）／特別登録（予定）に指名馬がいるか
+  python3 tools/pog.py status                                  # 仮名の馬の正式名・抹消を JRA 一覧で確認して書き込む（Mac なら netkeiba でも確認）
   python3 tools/pog.py news 14                                 # デイリー「うま屋」直近14日の記事から指名馬の記述を抜き出す
   python3 tools/pog.py findid 馬名                              # netkeiba の馬ID を探す
   python3 tools/pog.py auto                                    # 自動更新（GitHub Actions 用）：成績・出走予定（確定／特別登録）・抹消を data.json に書き込む
@@ -61,53 +61,130 @@ def days(a, b):
         x += dt.timedelta(days=1)
 
 
-def race_ids(day):
-    s = get(f'https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={day.replace("-", "")}')
-    return sorted(set(re.findall(r'race_id=(\d{12})', s)))
-
-
-def race_name(title):
-    """'東スポ杯２歳Ｓ(G2) 結果・払戻 | 2026年11月23日 東京11R ...' -> ('東京', 11, '東スポ杯2歳S（GII）')"""
-    m = re.match(r'(.*?) (?:結果・払戻|出馬表) \| \d+年\d+月\d+日 (\S+?)(\d+)R', title)
-    name = N(m.group(1))
-    name = re.sub(r'\(G(\d)\)', lambda g: f'（G{ROMAN[g.group(1)]}）', name)
-    name = re.sub(r'\((L|OP)\)', r'（\1）', name)
-    name = re.sub(r'\([^)]*クラス\)', '', name)
-    return m.group(2), int(m.group(3)), name.strip()
-
-
-# ---------- JRA 公式結果ページの CNAME ----------
-CODE = re.compile(r'pw01s[a-z]{2}[0-9a-z]+/[0-9A-F]{2}')
+# ---------- JRA 公式サイト（クラウドからも接続できる） ----------
+# ページは https://www.jra.go.jp/JRADB/access{種類}.html に cname を POST して取る（cp932）。
+#   S=レース結果  D=出馬表  T=特別レース登録馬
+# cname の末尾2桁はチェック値で計算できないので、一覧ページからたどって取る。
+VENUE = {'01': '札幌', '02': '函館', '03': '福島', '04': '新潟', '05': '東京',
+         '06': '中山', '07': '中京', '08': '京都', '09': '阪神', '10': '小倉'}
+GRADE = {'g1': '（GI）', 'g2': '（GII）', 'g3': '（GIII）', 'listed': '（L）'}
 _jra = {}
 
 
-def jra(cname):
-    if cname not in _jra:
+def jra(cname, kind='S'):
+    if (kind, cname) not in _jra:
         body = urllib.parse.urlencode({'cname': cname}).encode()
-        _jra[cname] = get('https://www.jra.go.jp/JRADB/accessS.html', data=body, enc='cp932')
-    return _jra[cname]
+        _jra[(kind, cname)] = get(f'https://www.jra.go.jp/JRADB/access{kind}.html', data=body, enc='cp932')
+    return _jra[(kind, cname)]
 
 
-def jra_cname(race_id, date):
-    pp, yy, kk, dd, rr = race_id[4:6], race_id[0:4], race_id[6:8], race_id[8:10], race_id[10:12]
-    d8 = date.replace('-', '')
-    want_day, want_race, ym = f'pw01srl10{pp}{yy}{kk}{dd}{d8}', f'pw01sde10{pp}{yy}{kk}{dd}{rr}{d8}', d8[:6]
+def jcodes(s, prefix):
+    return sorted(set(re.findall(re.escape(prefix) + r'[0-9A-Za-z]*/[0-9A-F]{2}', s)))
+
+
+def jra_title(block):
+    """レース見出しから「エリカ賞（1勝クラス）」「東京スポーツ杯2歳ステークス（GII）」「2歳新馬」などを作る。"""
+    m = re.search(r'<span class="race_name">(.*?)</span>', block, re.S)
+    raw = m.group(1) if m else ''
+    name = N(re.sub(r'<[^>]+>', '', raw)).strip()
+    g = re.search(r'icon_grade_(\w+)\.png', raw)
+    cat = re.search(r'<div class="cell category">(.*?)</div>', block, re.S)
+    cls = re.search(r'<div class="cell class">(.*?)</div>', block, re.S)
+    cat = N(re.sub(r'<[^>]+>', '', cat.group(1))).strip() if cat else ''
+    cls = N(re.sub(r'<[^>]+>', '', cls.group(1))).strip() if cls else ''
+    if name.startswith('メイクデビュー'):
+        return f'{cat}新馬'
+    if g and g.group(1) in GRADE:
+        return name + GRADE[g.group(1)]
+    if 'クラス' in cls and cls not in name:
+        return f'{name}（{cls}）'
+    return name
+
+
+def jra_result_days(d8):
+    """その日の開催（場ごと）の結果一覧ページの cname。直近は一覧から、古い日は月別ページからたどる。"""
+    found = [c for c in jcodes(jra('pw01sli00/AF'), 'pw01srl10') if c[19:27] == d8]
+    if found:
+        return found
     seen, todo = set(), ['pw01skl00999999/B3']
     while todo:
         c = todo.pop()
         if c in seen:
             continue
         seen.add(c)
-        for x in set(CODE.findall(jra(c))):
-            if x.startswith(want_day):
-                for y in CODE.findall(jra(x)):
-                    if y.startswith(want_race):
-                        return y
-                return None
-            m = re.match(r'pw01skl[01]0(\d{6})/', x)
-            if m and m.group(1) == ym and x not in seen:
-                todo.append(x)
-    return None
+        s = jra(c)
+        found = [x for x in jcodes(s, 'pw01srl10') if x[19:27] == d8]
+        if found:
+            return found
+        todo += [x for x in jcodes(s, 'pw01skl') if x[9:15] == d8[:6] and x not in seen]
+    return []
+
+
+def jra_results(day):
+    """その日の全レースの結果: [{raceId, jra, venue, rno, title, prizes, rows:[{horse, place, pop}]}]"""
+    d8 = day.replace('-', '')
+    out = []
+    for dc in jra_result_days(d8):
+        for rc in jcodes(jra(dc), 'pw01sde10'):
+            m = re.match(r'pw01sde10(\d\d)(\d{4})(\d\d)(\d\d)(\d\d)(\d{8})/', rc)
+            if not m or m.group(6) != d8:
+                continue
+            pp, yy, kk, dd, rr = m.group(1, 2, 3, 4, 5)
+            s = jra(rc)
+            if '<td class="place">' not in s:
+                continue
+            pu = re.search(r'<ul class="prize">(.*?)</ul>\s*</div>', s, re.S)
+            prizes = [int(x.replace(',', '')) * 10000 for x in re.findall(r'<span class="num">([\d,]+)</span>', pu.group(1))][:5] if pu else []
+            rows = []
+            for tr in re.findall(r'<tr>\s*<td class="place">.*?</tr>', s, re.S):
+                hn = re.search(r'<td class="horse">.*?>([^<>]+)</a>', tr, re.S)
+                pl = re.search(r'<td class="place">\s*(.*?)\s*</td>', tr, re.S)
+                po = re.search(r'<td class="pop">\s*(\d+)', tr)
+                if hn:
+                    rows.append({'horse': N(hn.group(1)).strip(), 'place': N(re.sub(r'<[^>]+>', '', pl.group(1))).strip() if pl else '',
+                                 'pop': int(po.group(1)) if po else None})
+            out.append({'raceId': f'{yy}{pp}{kk}{dd}{rr}', 'jra': rc, 'venue': VENUE.get(pp, pp), 'rno': int(rr),
+                        'title': jra_title(s), 'prizes': prizes, 'rows': rows})
+    return out
+
+
+def jra_entries():
+    """今週の出馬表（木曜16時ごろ発表）: [{date, venue, rno, title, url, horses}]"""
+    out = []
+    for drl in jcodes(jra('pw01dli00/F3', 'D'), 'pw01drl00'):
+        s = jra(drl, 'D')
+        d8 = drl[19:27]
+        date = f'{d8[:4]}-{d8[4:6]}-{d8[6:]}'
+        dde = {c[19:21]: c for c in jcodes(s, 'pw01dde01')}
+        des = jcodes(s, 'pw01des01')
+        if not des:
+            continue
+        page = jra(des[0], 'D')
+        for blk in re.split(r'<li id="syutsuba_', page)[1:]:
+            rno = re.match(r'(\d+)R', blk)
+            if not rno:
+                continue
+            rr = f'{int(rno.group(1)):02d}'
+            horses = [N(x).strip() for x in re.findall(r'<td class="horse">.*?>([^<>]+)</a>', blk, re.S)]
+            url = f'https://www.jra.go.jp/JRADB/accessD.html?CNAME={dde[rr]}' if rr in dde else ''
+            out.append({'date': date, 'venue': VENUE.get(drl[9:11], drl[9:11]), 'rno': int(rr),
+                        'title': jra_title(blk), 'url': url, 'horses': horses})
+    return out
+
+
+def jra_tokubetsu():
+    """特別レース登録馬（日曜発表）: [{date, venue, rno, title, url, horses}]"""
+    out = []
+    for c in jcodes(jra('pw03trl00/29', 'T'), 'pw03tde00'):
+        m = re.match(r'pw03tde00(\d\d)(\d\d)(\d\d)(\d\d)(\d{8})/', c)
+        if not m:
+            continue
+        s = jra(c, 'T')
+        d8 = m.group(5)
+        horses = [N(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'<td class="horse">(.*?)</td>', s, re.S)]
+        out.append({'date': f'{d8[:4]}-{d8[4:6]}-{d8[6:]}', 'venue': VENUE.get(m.group(1), m.group(1)), 'rno': int(m.group(4)),
+                    'title': jra_title(s), 'url': f'https://www.jra.go.jp/JRADB/accessT.html?CNAME={c}', 'horses': horses})
+    return out
 
 
 # ---------- commands ----------
@@ -116,24 +193,14 @@ def cmd_results(a, b, write=False):
     by = {h['name']: h for h in d['horses']}
     found = []
     for day in days(a, b):
-        ids = race_ids(day)
-        print(f'{day}: {len(ids)} races', file=sys.stderr)
-        for rid in ids:
-            s = get(f'https://race.netkeiba.com/race/result.html?race_id={rid}')
-            if 'HorseList' not in s:
-                continue
-            venue, rno, name = race_name(re.search(r'<title>(.*?)</title>', s).group(1))
-            d2 = re.search(r'class="RaceData02"[^>]*>(.*?)</div>', s, re.S)
-            pm = re.search(r'本賞金:([\d,]+)万円', d2.group(1) if d2 else '')
-            prizes = [int(x) * 10000 for x in pm.group(1).split(',')] if pm else []
-            for row in re.findall(r'<tr[^>]*HorseList[^>]*>.*?</tr>', s, re.S):
-                hn = re.search(r'class="HorseNameSpan"[^>]*>\s*([^<]+?)\s*<', row)
-                if not hn or hn.group(1) not in by:
-                    continue
-                rank = re.search(r'class="Rank"[^>]*>\s*([^<\s]*)', row).group(1)
-                pop = re.search(r'class="OddsPeople"[^>]*>\s*(\d+)', row)
-                found.append({'horse': hn.group(1), 'date': day, 'race': f'{venue} {name}', 'rank': rank,
-                              'pop': int(pop.group(1)) if pop else None, 'raceId': rid, 'prizes': prizes})
+        races = jra_results(day)
+        print(f'{day}: {len(races)} races', file=sys.stderr)
+        for r in races:
+            for row in r['rows']:
+                if row['horse'] in by:
+                    found.append({'horse': row['horse'], 'date': day, 'race': f"{r['venue']} {r['title']}",
+                                  'rank': row['place'], 'pop': row['pop'], 'raceId': r['raceId'],
+                                  'jra': r['jra'], 'prizes': r['prizes']})
     added = []
     for f in found:
         h = by[f['horse']]
@@ -146,18 +213,18 @@ def cmd_results(a, b, write=False):
             finish, n = '中止', None
         elif '取' in f['rank']:
             finish, n = '取消', None
-        else:
+        elif '除' in f['rank']:
             finish, n = '除外', None
+        else:
+            finish, n = (f['rank'] or '着外'), None
         prize = f['prizes'][n - 1] if n and n <= len(f['prizes']) else 0
         e = {'date': f['date'], 'race': f['race'], 'finish': finish}
         if f['pop']:
             e['pop'] = f['pop']
         e['raceId'] = f['raceId']
-        c = jra_cname(f['raceId'], f['date'])
-        if c:
-            e['jra'] = c
+        e['jra'] = f['jra']
         added.append((h, e, prize))
-        print(f"追加 {h['owner']} {h['name']} {e['date']} {e['race']} {finish} {e.get('pop', '-')}人気 本賞金+{prize // 10000}万円 jra={'あり' if c else 'なし'}")
+        print(f"追加 {h['owner']} {h['name']} {e['date']} {e['race']} {finish} {e.get('pop', '-')}人気 本賞金+{prize // 10000}万円")
     if write:
         for h, e, prize in added:
             if e['finish'] in ('取消', '除外'):
@@ -174,26 +241,15 @@ def cmd_results(a, b, write=False):
         print(f'確認のみ: {len(added)}件（--write で data.json に反映）')
 
 
-def cmd_entries(*dates):
+def cmd_entries():
+    """今週の出馬表（確定）と特別登録（予定）に指名馬がいるかを表示する（data.json は変えない）。"""
     d = load()
     names = {h['name']: h['owner'] for h in d['horses']}
-    for day in dates:
-        for rid in race_ids(day):
-            s = get(f'https://race.netkeiba.com/race/shutuba.html?race_id={rid}')
-            t = re.search(r'<title>(.*?)</title>', s)
-            if not t:
-                continue
-            listed = set(re.findall(r'class="HorseName"[^>]*>.*?title="([^"]+)"', s, re.S))
-            mine = sorted(n for n in names if n in listed)
-            if not mine:
-                continue
-            try:
-                venue, rno, name = race_name(t.group(1))
-            except AttributeError:
-                venue, rno, name = '?', int(rid[10:]), N(t.group(1))
-            gate = '出馬表（枠順確定）' if re.search(r'class="Waku\d', s) else '登録（枠順前）'
-            for n in mine:
-                print(f'{day} {venue}{rno}R {name} | {n}（{names[n]}） | {len(listed)}頭 {gate} | https://race.netkeiba.com/race/shutuba.html?race_id={rid}')
+    for kind, races in (('確定（出馬表）', jra_entries()), ('予定（特別登録）', jra_tokubetsu())):
+        for r in races:
+            for hn in r['horses']:
+                if hn in names:
+                    print(f"{kind} {r['date']} {r['venue']}{r['rno']}R {r['title']} | {hn}（{names[hn]}） | {len(r['horses'])}頭 | {r['url']}")
 
 
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -230,108 +286,114 @@ def cmd_results_auto():
 
 
 def cmd_entries_auto():
-    """今日から6日先までの出馬表・特別登録を見て schedule を書き込む。
-    その週の木曜17時以降に載っていれば「確定」（出馬投票済み）、それより前は「予定」（JRA特別登録）。"""
+    """JRA の出馬表（木曜16時ごろ発表）にいる馬は「確定」、特別登録（日曜発表）にいる馬は「予定」として schedule に書き込む。"""
     d = load()
     names = {h['name'] for h in d['horses']}
-    n = now_jst()
-    today = n.date()
+    today = now_jst().date().isoformat()
     sched = d.setdefault('schedule', [])
     changed = []
-    for i in range(7):
-        day = today + dt.timedelta(days=i)
-        thu = day - dt.timedelta(days=(day.weekday() - 3) % 7)
-        confirmed = today > thu or (today == thu and n.hour >= 17)
-        for rid in race_ids(day.isoformat()):
-            s = get(f'https://race.netkeiba.com/race/shutuba.html?race_id={rid}')
-            t = re.search(r'<title>(.*?)</title>', s)
-            if not t:
+    entries = jra_entries()
+    entered = {(r['date'], hn) for r in entries for hn in r['horses']}
+    for r in entries:
+        race = f"{r['venue']}{r['rno']}R {r['title']}"
+        for hn in r['horses']:
+            if hn not in names:
                 continue
-            listed = set(re.findall(r'class="HorseName"[^>]*>.*?title="([^"]+)"', s, re.S))
-            mine = sorted(x for x in names if x in listed)
-            if not mine:
+            if any(x['horse'] == hn and x['date'] == r['date'] and x['type'] == '確定' for x in sched):
                 continue
-            try:
-                venue, rno, name = race_name(t.group(1))
-            except AttributeError:
-                venue, rno, name = '?', int(rid[10:]), N(t.group(1))
-            race = f'{venue}{rno}R {name}'
-            url = f'https://race.netkeiba.com/race/shutuba.html?race_id={rid}'
-            for hn in mine:
-                same_day = [x for x in sched if x['horse'] == hn and x['date'] == day.isoformat()]
-                if confirmed:
-                    if any(x['type'] == '確定' for x in same_day):
-                        continue
-                    sched[:] = [x for x in sched if not (x['horse'] == hn and x['type'] == '予定')]
-                    sched.append({'horse': hn, 'date': day.isoformat(), 'race': race, 'type': '確定',
-                                  'checkedAt': today.isoformat(), 'url': url})
-                    add_info(d, today.isoformat(), hn, '確定', f'{day.month}/{day.day} {race}に出走確定（出馬表）', 'netkeiba出馬表', url)
-                    changed.append(f'確定 {day} {race} {hn}')
-                else:
-                    if same_day:
-                        continue
-                    sched.append({'horse': hn, 'date': day.isoformat(), 'race': race, 'type': '予定',
-                                  'source': 'JRA特別登録', 'checkedAt': today.isoformat(), 'url': url})
-                    add_info(d, today.isoformat(), hn, '出走予定', f'{day.month}/{day.day} {race}へ（特別登録）', 'JRA特別登録', url)
-                    changed.append(f'予定 {day} {race} {hn}（特別登録）')
-    kept = [x for x in sched if x['date'] > d['updatedAt']]
-    sched[:] = kept
+            sched[:] = [x for x in sched if not (x['horse'] == hn and x['type'] == '予定')]
+            sched.append({'horse': hn, 'date': r['date'], 'race': race, 'type': '確定', 'checkedAt': today, 'url': r['url']})
+            m, dd = int(r['date'][5:7]), int(r['date'][8:])
+            add_info(d, today, hn, '確定', f'{m}/{dd} {race}に出走確定（JRA出馬表）', 'JRA出馬表', r['url'])
+            changed.append(f"確定 {r['date']} {race} {hn}")
+    for r in jra_tokubetsu():
+        race = f"{r['venue']}{r['rno']}R {r['title']}"
+        for hn in r['horses']:
+            if hn not in names or (r['date'], hn) in entered:
+                continue
+            if any(x['horse'] == hn and x['date'] == r['date'] for x in sched):
+                continue
+            if any(x['horse'] == hn and x['type'] == '確定' and x['date'] >= today for x in sched):
+                continue
+            sched.append({'horse': hn, 'date': r['date'], 'race': race, 'type': '予定', 'source': 'JRA特別登録',
+                          'checkedAt': today, 'url': r['url']})
+            m, dd = int(r['date'][5:7]), int(r['date'][8:])
+            add_info(d, today, hn, '出走予定', f'{m}/{dd} {race}へ（特別登録）', 'JRA特別登録', r['url'])
+            changed.append(f"予定 {r['date']} {race} {hn}（特別登録）")
+    sched[:] = [x for x in sched if x['date'] > d['updatedAt']]
     if changed:
         sched.sort(key=lambda x: (x['date'], x['race'], x['horse']))
-    d['infoUpdatedAt'] = today.isoformat()
+    d['infoUpdatedAt'] = today
     save(d)
     print('出走予定:', '、'.join(changed) if changed else '変更なし')
 
 
-def cmd_status_auto():
-    """netkeiba で「抹消」になった馬に status を付ける（他の status は触らない）。"""
-    d = load()
-    today = now_jst().date().isoformat()
-    changed = []
-    for h in d['horses']:
-        if not h.get('netkeibaId') or (h.get('status') or {}).get('label') == '抹消':
-            continue
-        s = get(f"https://db.netkeiba.com/horse/{h['netkeibaId']}/")
-        m = re.search(r'<p class="txt_01">\s*(\S+)', s)
-        if m and m.group(1) == '抹消':
-            h['status'] = {'label': '抹消', 'note': 'JRA登録抹消', 'source': 'netkeiba', 'checkedAt': today,
-                           'url': f"https://db.netkeiba.com/horse/{h['netkeibaId']}/"}
-            changed.append(h['name'])
-            add_info(d, today, h['name'], '抹消', 'JRA登録抹消', 'netkeiba', h['status']['url'])
-    d['infoUpdatedAt'] = today
-    save(d)
-    print('抹消:', '、'.join(changed) if changed else '新たな抹消なし')
+def jra_lists():
+    """JRA「競走馬登録・抹消一覧」: (登録 [{name, sire, dam, date}], 抹消 [{name, sire, dam, date}])。直近1か月ほど。"""
+    idx = jra('pv156liH1/98', 'V')
+    reg, gone = [], []
+    for c in sorted(set(re.findall(r'pv1[56][a-z]{3}10\d{8}/[0-9A-F]{2}', idx))):
+        s = jra(c, 'V')
+        d8 = c[9:17]
+        date = f'{d8[:4]}-{d8[4:6]}-{d8[6:]}'
+        for tr in re.findall(r'<tr>\s*<th scope="row">.*?</tr>', s, re.S):
+            name = N(re.sub(r'<[^>]+>', '', re.search(r'<th scope="row">(.*?)</th>', tr, re.S).group(1))).strip()
+            par = re.search(r'<div class="parent">(.*?)</div>', tr, re.S)
+            pa = [N(x).strip() for x in re.split(r'<br\s*/?>|</span>\s*<span>', re.sub(r'^\s*<span>|</span>\s*$', '', par.group(1).strip()))] if par else []
+            pa = [re.sub(r'<[^>]+>', '', x).strip() for x in pa]
+            e = {'name': name, 'sire': pa[0] if pa else '', 'dam': pa[1] if len(pa) > 1 else '', 'date': date}
+            (reg if c.startswith('pv15') else gone).append(e)
+    return reg, gone
 
 
 def cmd_names_auto():
-    """仮名（provisional）の馬の正式名が netkeiba に出ていたら、名前を書き換える。
-    netkeiba では名前が決まるまで「母名の2024」と表示される。"""
+    """仮名（provisional）の馬の正式名を JRA の競走馬登録一覧（父・母で照合）から探して書き換える。"""
     d = load()
     today = now_jst().date().isoformat()
+    reg, _ = jra_lists()
     changed = []
     for h in d['horses']:
         if not h.get('provisional'):
             continue
-        if not h.get('netkeibaId'):
-            print(f"IDなし {h['name']}（findid で母名「{h['dam']}」から探す）")
+        hit = [r for r in reg if r['sire'] == h['sire'] and r['dam'] == h['dam']]
+        if not hit:
             continue
-        s = get(f"https://db.netkeiba.com/horse/{h['netkeibaId']}/")
-        m = re.search(r'horse_title">\s*<h1>\s*(.*?)\s*</h1>', s, re.S)
-        new = N(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
-        if not new or new.endswith('の2024') or new == h['name']:
-            continue
-        old = h['name']
+        old, new = h['name'], hit[0]['name']
         h['name'], h['formerName'] = new, old
         del h['provisional']
         for x in d.get('schedule', []) + d.get('info', []):
             if x['horse'] == old:
                 x['horse'] = new
-        add_info(d, today, new, '馬名決定', f'馬名が「{new}」に決定（旧：{old}）', 'netkeiba',
-                 f"https://db.netkeiba.com/horse/{h['netkeibaId']}/")
+        url = f"https://db.netkeiba.com/horse/{h['netkeibaId']}/" if h.get('netkeibaId') else None
+        add_info(d, today, new, '馬名決定', f'馬名が「{new}」に決定（旧：{old}、{hit[0]["date"][5:].replace("-", "/")}JRA登録）', 'JRA競走馬登録', url)
         changed.append(f'{old} → {new}')
     if changed:
         save(d)
     print('馬名:', '、'.join(changed) if changed else '新たな馬名決定なし')
+
+
+def cmd_status_auto():
+    """JRA の抹消一覧に載った指名馬に status「抹消」を付ける（他の status は触らない）。"""
+    d = load()
+    today = now_jst().date().isoformat()
+    _, gone = jra_lists()
+    changed = []
+    for h in d['horses']:
+        if (h.get('status') or {}).get('label') == '抹消':
+            continue
+        hit = [g for g in gone if g['name'] == h['name'] and (not g['dam'] or g['dam'] == h['dam'])]
+        if not hit:
+            continue
+        url = f"https://db.netkeiba.com/horse/{h['netkeibaId']}/" if h.get('netkeibaId') else None
+        h['status'] = {'label': '抹消', 'note': f"JRA登録抹消（{hit[0]['date'][5:].replace('-', '/')}）", 'source': 'JRA抹消一覧',
+                       'checkedAt': today}
+        if url:
+            h['status']['url'] = url
+        add_info(d, today, h['name'], '抹消', f"JRA登録抹消（{hit[0]['date'][5:].replace('-', '/')}）", 'JRA抹消一覧', url)
+        changed.append(h['name'])
+    d['infoUpdatedAt'] = today
+    save(d)
+    print('抹消:', '、'.join(changed) if changed else '新たな抹消なし')
 
 
 def cmd_status():
@@ -400,17 +462,23 @@ if __name__ == '__main__':
         sys.exit(1)
     c, rest = args[0], args[1:]
     if c == 'auto':
-        cmd_names_auto()
-        cmd_results_auto()
-        cmd_entries_auto()
-        cmd_status_auto()
+        # 成績・出走予定は JRA 公式（クラウドから接続可）。馬名・抹消は netkeiba（クラウドからは拒否されるので失敗しても続ける）
+        for step in (cmd_results_auto, cmd_entries_auto, cmd_names_auto, cmd_status_auto):
+            try:
+                step()
+            except Exception as e:  # noqa: BLE001
+                print(f'{step.__name__}: 失敗（{e}）')
     elif c == 'results':
         cmd_results(rest[0], rest[1] if len(rest) > 1 and not rest[1].startswith('--') else rest[0], '--write' in rest)
     elif c == 'entries':
-        cmd_entries(*rest)
+        cmd_entries()
     elif c == 'status':
         cmd_names_auto()
-        cmd_status()
+        cmd_status_auto()
+        try:
+            cmd_status()
+        except Exception as e:  # noqa: BLE001
+            print(f'netkeiba の確認は省略（{e}）')
     elif c == 'news':
         cmd_news(*rest)
     elif c == 'findid':
