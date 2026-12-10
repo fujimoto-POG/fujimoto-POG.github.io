@@ -1,1989 +1,2004 @@
 {
- "season": "2026-2027",
- "updatedAt": "2026-12-10",
- "infoUpdatedAt": "2026-12-10",
- "owners": [
-  "だーはまww",
-  "コージマン",
-  "みっつんペーパー",
-  "カノン3476",
-  "しとだ",
-  "武yan",
-  "うのやん",
-  "ふじえもん"
- ],
- "ownerColors": {
-  "ふじえもん": 0,
-  "コージマン": 1,
-  "だーはまww": 2,
-  "うのやん": 3,
-  "武yan": 4,
-  "みっつんペーパー": 5,
-  "しとだ": 6,
-  "カノン3476": 7
- },
- "schedule": [
-  {
-   "horse": "ジャスティンモナコ",
-   "date": "2026-12-12",
-   "race": "中京5R 2歳新馬",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0107202604030520261212/24",
-   "note": "C.ルメール騎乗・枠順は未発表"
+  "season": "2026-2027",
+  "updatedAt": "2026-12-10",
+  "infoUpdatedAt": "2026-12-10",
+  "owners": [
+    "だーはまww",
+    "コージマン",
+    "みっつんペーパー",
+    "カノン3476",
+    "しとだ",
+    "武yan",
+    "うのやん",
+    "ふじえもん"
+  ],
+  "ownerColors": {
+    "ふじえもん": 0,
+    "コージマン": 1,
+    "だーはまww": 2,
+    "うのやん": 3,
+    "武yan": 4,
+    "みっつんペーパー": 5,
+    "しとだ": 6,
+    "カノン3476": 7
   },
-  {
-   "horse": "タクティシアン",
-   "date": "2026-12-12",
-   "race": "中山9R 黒松賞（1勝クラス）",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605030920261212/DF",
-   "note": "T.マーカンド騎乗・枠順は未発表"
-  },
-  {
-   "horse": "ベルコート",
-   "date": "2026-12-12",
-   "race": "阪神1R 2歳未勝利",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030120261212/15",
-   "note": "北村友一騎乗・枠順は未発表"
-  },
-  {
-   "horse": "スタニスラス",
-   "date": "2026-12-12",
-   "race": "阪神3R 2歳未勝利",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030320261212/7F",
-   "note": "坂井瑠星騎乗・枠順は未発表"
-  },
-  {
-   "horse": "アルデオリエンス",
-   "date": "2026-12-12",
-   "race": "阪神9R エリカ賞（1勝クラス）",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030920261212/BD",
-   "note": "幸英明騎乗・枠順は未発表"
-  },
-  {
-   "horse": "ハッピーダイフゴー",
-   "date": "2026-12-13",
-   "race": "中山5R 2歳新馬",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605040520261213/3B",
-   "note": "横山武史騎乗・枠順は未発表"
-  },
-  {
-   "horse": "プルヴィナル",
-   "date": "2026-12-13",
-   "race": "阪神11R 阪神JF（GI）",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605041120261213/97",
-   "note": "C.ルメール騎乗・枠順は未発表"
-  },
-  {
-   "horse": "ダノンデスティニー",
-   "date": "2026-12-13",
-   "race": "阪神4R 2歳未勝利",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64",
-   "note": "川田将雅騎乗・枠順は未発表"
-  },
-  {
-   "horse": "ノイエルング",
-   "date": "2026-12-13",
-   "race": "阪神4R 2歳未勝利",
-   "type": "確定",
-   "checkedAt": "2026-12-10",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64",
-   "note": "C.ルメール騎乗・枠順は未発表"
-  },
-  {
-   "horse": "ノヴァヴェローチェ",
-   "date": "2026-12-26",
-   "race": "中山 ホープフルS（GI）",
-   "type": "予定",
-   "source": "デイリースポーツ",
-   "checkedAt": "2026-12-07",
-   "url": "https://www.daily.co.jp/umaya/news/2026/12/02/0021094556.shtml",
-   "note": "状態に問題がなければ"
-  },
-  {
-   "horse": "オンユアマークス",
-   "date": "2026-12-26",
-   "race": "中山 ホープフルS（GI）",
-   "type": "予定",
-   "source": "デイリースポーツ",
-   "checkedAt": "2026-12-07",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
-  }
- ],
- "info": [
-  {
-   "date": "2026-12-10",
-   "horse": "エルドボルグ",
-   "kind": "故障",
-   "text": "右前脚膝の橈骨遠位端骨折・全治6カ月以上（東スポ杯2歳S回避後に判明）",
-   "source": "デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/13/0021028009.shtml"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "アルデオリエンス",
-   "kind": "確定",
-   "text": "12/12 阪神9R エリカ賞（1勝クラス）に出走確定（JRA出馬表）（幸英明騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030920261212/BD"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "キューティボンド",
-   "kind": "放牧",
-   "text": "デイリー杯2歳S後に放牧、年内は使わない予定",
-   "source": "デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/18/0021045374.shtml"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "シェーンリヒト",
-   "kind": "放牧",
-   "text": "山元トレセンへ放牧、次は年明けの予定",
-   "source": "デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "ジャスティンモナコ",
-   "kind": "確定",
-   "text": "12/12 中京5R 2歳新馬に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0107202604030520261212/24"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "スタニスラス",
-   "kind": "確定",
-   "text": "12/12 阪神3R 2歳未勝利に出走確定（JRA出馬表）（坂井瑠星騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030320261212/7F"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "タクティシアン",
-   "kind": "確定",
-   "text": "12/12 中山9R 黒松賞（1勝クラス）に出走確定（JRA出馬表）（T.マーカンド騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605030920261212/DF"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "ダノンデスティニー",
-   "kind": "確定",
-   "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）（川田将雅騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "ノイエルング",
-   "kind": "確定",
-   "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "ハッピーダイフゴー",
-   "kind": "確定",
-   "text": "12/13 中山5R 2歳新馬に出走確定（JRA出馬表）（横山武史騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605040520261213/3B"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "プルヴィナル",
-   "kind": "確定",
-   "text": "12/13 阪神11R 阪神JF（GI）に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605041120261213/97"
-  },
-  {
-   "date": "2026-12-10",
-   "horse": "ベルコート",
-   "kind": "確定",
-   "text": "12/12 阪神1R 2歳未勝利に出走確定（JRA出馬表）（北村友一騎乗・枠順は未発表）",
-   "source": "JRA出馬表",
-   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030120261212/15"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "エクアトーレ",
-   "kind": "故障",
-   "text": "右前脚の骨折で全治6カ月以上（シルク発表）",
-   "source": "デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/04/0021000059.shtml"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "アルデオリエンス",
-   "kind": "出走予定",
-   "text": "12/12 阪神9R エリカ賞（1勝クラス）へ（特別登録）",
-   "source": "JRA特別登録",
-   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050309"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "オンユアマークス",
-   "kind": "出走予定",
-   "text": "12/26 中山 ホープフルS（GI）へ",
-   "source": "デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "ジャスティンモナコ",
-   "kind": "出走予定",
-   "text": "12/12 中京5R 2歳新馬でデビュー予定（ルメール騎乗予定）",
-   "source": "デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/12/04/0021101059.shtml"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "タクティシアン",
-   "kind": "出走予定",
-   "text": "12/12 中山9R 黒松賞（1勝クラス）へ（特別登録）",
-   "source": "JRA特別登録",
-   "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202606050309"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "ノヴァヴェローチェ",
-   "kind": "出走予定",
-   "text": "12/26 中山 ホープフルS（GI）へ（状態に問題がなければ）",
-   "source": "デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/12/02/0021094556.shtml"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "プルヴィナル",
-   "kind": "出走予定",
-   "text": "12/13 阪神11R 阪神JF（GI）へ（引き続きルメール騎乗予定）",
-   "source": "JRA特別登録・デイリースポーツ",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/28/0021080925.shtml"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "ミッドナイトフレア",
-   "kind": "抹消",
-   "text": "JRA登録抹消",
-   "source": "netkeiba",
-   "url": "https://db.netkeiba.com/horse/2024106494/"
-  },
-  {
-   "date": "2026-12-07",
-   "horse": "ヴェルバーニア",
-   "kind": "抹消",
-   "text": "JRA登録抹消",
-   "source": "netkeiba",
-   "url": "https://db.netkeiba.com/horse/2024106139/"
-  }
- ],
- "horses": [
-  {
-   "name": "アンベールフォート",
-   "owner": "ふじえもん",
-   "sire": "イスラボニータ",
-   "dam": "インディアマントゥアナ",
-   "prize": 1200000,
-   "races": [
+  "schedule": [
     {
-     "date": "2026-11-23",
-     "race": "東京 2歳新馬",
-     "finish": "4着",
-     "pop": 3,
-     "raceId": "202605050605",
-     "jra": "pw01sde1005202605060520261123/51"
-    }
-   ],
-   "netkeibaId": "2024105756"
-  },
-  {
-   "name": "コルシャヴィート",
-   "owner": "ふじえもん",
-   "sire": "モーリス",
-   "dam": "ケイティーズハート",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106304"
-  },
-  {
-   "name": "サンタンジェロ",
-   "owner": "ふじえもん",
-   "sire": "エピファネイア",
-   "dam": "モアナアネラ",
-   "prize": 9300000,
-   "races": [
-    {
-     "date": "2026-08-30",
-     "race": "中京 中京2歳S（GIII）",
-     "finish": "5着",
-     "pop": 3,
-     "raceId": "202607030407",
-     "jra": "pw01sde1007202603040720260830/6F"
+      "horse": "ジャスティンモナコ",
+      "date": "2026-12-12",
+      "race": "中京5R 2歳新馬",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0107202604030520261212/24",
+      "note": "C.ルメール騎乗・枠順は未発表"
     },
     {
-     "date": "2026-07-26",
-     "race": "中京 2歳未勝利",
-     "finish": "1着",
-     "pop": 4,
-     "raceId": "202607020201",
-     "jra": "pw01sde1007202602020120260726/B3"
+      "horse": "タクティシアン",
+      "date": "2026-12-12",
+      "race": "中山9R 黒松賞（1勝クラス）",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605030920261212/DF",
+      "note": "T.マーカンド騎乗・枠順は未発表"
     },
     {
-     "date": "2026-06-20",
-     "race": "阪神 2歳新馬",
-     "finish": "6着",
-     "pop": 2,
-     "raceId": "202609030505",
-     "jra": "pw01sde1009202603050520260620/BC"
-    }
-   ],
-   "netkeibaId": "2024106654"
-  },
-  {
-   "name": "スノーウィスパー",
-   "owner": "ふじえもん",
-   "sire": "ニューイヤーズデイ",
-   "dam": "ブチコ",
-   "prize": 0,
-   "races": [
-    {
-     "date": "2026-06-20",
-     "race": "函館 2歳新馬",
-     "finish": "6着",
-     "pop": 5,
-     "raceId": "202602010305",
-     "jra": "pw01sde1002202601030520260620/6E"
-    }
-   ],
-   "netkeibaId": "2024106556"
-  },
-  {
-   "name": "ソブリオ",
-   "owner": "ふじえもん",
-   "sire": "キタサンブラック",
-   "dam": "ノームコア",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-11-14",
-     "race": "京都5R 新馬",
-     "finish": "1着",
-     "pop": 2,
-     "raceId": "202608050305",
-     "jra": "pw01sde1008202605030520261114/39"
-    }
-   ],
-   "netkeibaId": "2024106496"
-  },
-  {
-   "name": "ノヴァヴェローチェ",
-   "owner": "ふじえもん",
-   "sire": "エフフォーリア",
-   "dam": "チャイマックス",
-   "prize": 21800000,
-   "races": [
-    {
-     "date": "2026-11-28",
-     "race": "京都 京都2歳S（GIII）",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202608050711",
-     "jra": "pw01sde1008202605071120261128/D1"
+      "horse": "ベルコート",
+      "date": "2026-12-12",
+      "race": "阪神1R 2歳未勝利",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030120261212/15",
+      "note": "北村友一騎乗・枠順は未発表"
     },
     {
-     "date": "2026-07-26",
-     "race": "札幌 2歳新馬",
-     "finish": "1着",
-     "pop": 3,
-     "raceId": "202601010205",
-     "jra": "pw01sde1001202601020520260726/9A"
-    }
-   ],
-   "netkeibaId": "2024106455"
-  },
-  {
-   "name": "ヒシホライゾン",
-   "owner": "ふじえもん",
-   "sire": "コントレイル",
-   "dam": "イスパニダ",
-   "prize": 3690000,
-   "races": [
-    {
-     "date": "2026-10-25",
-     "race": "東京 2歳未勝利",
-     "finish": "5着",
-     "pop": 1,
-     "raceId": "202605040903",
-     "jra": "pw01sde1005202604090320261025/0E"
+      "horse": "スタニスラス",
+      "date": "2026-12-12",
+      "race": "阪神3R 2歳未勝利",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030320261212/7F",
+      "note": "坂井瑠星騎乗・枠順は未発表"
     },
     {
-     "date": "2026-10-03",
-     "race": "東京 2歳新馬",
-     "finish": "2着",
-     "pop": 2,
-     "raceId": "202605040105",
-     "jra": "pw01sde1005202604010520261003/B2"
-    }
-   ],
-   "netkeibaId": "2024106170"
-  },
-  {
-   "name": "ヤングリッチ",
-   "owner": "ふじえもん",
-   "sire": "レイデオロ",
-   "dam": "フォエヴァーダーリング",
-   "prize": 2000000,
-   "races": [
-    {
-     "date": "2026-10-18",
-     "race": "京都 2歳新馬",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202608040705",
-     "jra": "pw01sde1008202604070520261018/4D"
-    }
-   ],
-   "netkeibaId": "2024106542"
-  },
-  {
-   "name": "ユタライト",
-   "owner": "ふじえもん",
-   "sire": "ロードカナロア",
-   "dam": "ユナカイト",
-   "prize": 0,
-   "races": [
-    {
-     "date": "2026-11-08",
-     "race": "福島 2歳未勝利",
-     "finish": "16着",
-     "pop": 7,
-     "raceId": "202603030202",
-     "jra": "pw01sde1003202603020220261108/6D"
+      "horse": "アルデオリエンス",
+      "date": "2026-12-12",
+      "race": "阪神9R エリカ賞（1勝クラス）",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030920261212/BD",
+      "note": "幸英明騎乗・枠順は未発表"
     },
     {
-     "date": "2026-08-16",
-     "race": "新潟 2歳未勝利",
-     "finish": "13着",
-     "pop": 5,
-     "raceId": "202604020801",
-     "jra": "pw01sde1004202602080120260816/A8"
+      "horse": "ハッピーダイフゴー",
+      "date": "2026-12-13",
+      "race": "中山5R 2歳新馬",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605040520261213/3B",
+      "note": "横山武史騎乗・枠順は未発表"
     },
     {
-     "date": "2026-06-13",
-     "race": "東京 2歳新馬",
-     "finish": "6着",
-     "pop": 2,
-     "raceId": "202605030305",
-     "jra": "pw01sde1005202603030520260613/8B"
-    }
-   ],
-   "netkeibaId": "2024106664"
-  },
-  {
-   "name": "母ミュージアムヒル24",
-   "owner": "ふじえもん",
-   "sire": "ロードカナロア",
-   "dam": "ミュージアムヒル",
-   "provisional": true,
-   "prize": 0,
-   "netkeibaId": "2024106641",
-   "races": []
-  },
-  {
-   "name": "アステリアドンナ",
-   "owner": "コージマン",
-   "sire": "エピファネイア",
-   "dam": "ジェンティルドンナ",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106381"
-  },
-  {
-   "name": "キングリア",
-   "owner": "コージマン",
-   "sire": "エピファネイア",
-   "dam": "リアアメリア",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-11-23",
-     "race": "東京 東スポ杯2歳S（GII）",
-     "finish": "7着",
-     "pop": 5,
-     "raceId": "202605050611",
-     "jra": "pw01sde1005202605061120261123/CF"
+      "horse": "プルヴィナル",
+      "date": "2026-12-13",
+      "race": "阪神11R 阪神JF（GI）",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605041120261213/97",
+      "note": "C.ルメール騎乗・枠順は未発表"
     },
     {
-     "date": "2026-09-21",
-     "race": "阪神 2歳新馬",
-     "finish": "1着",
-     "pop": 2,
-     "raceId": "202609040705",
-     "jra": "pw01sde1009202604070520260921/01"
-    }
-   ],
-   "netkeibaId": "2024106684"
-  },
-  {
-   "name": "ダノンダックス",
-   "owner": "コージマン",
-   "sire": "サートゥルナーリア",
-   "dam": "ヤンキーローズ",
-   "prize": 9000000,
-   "races": [
-    {
-     "date": "2026-11-23",
-     "race": "東京 東スポ杯2歳S（GII）",
-     "finish": "10着",
-     "pop": 2,
-     "raceId": "202605050611",
-     "jra": "pw01sde1005202605061120261123/CF"
+      "horse": "ダノンデスティニー",
+      "date": "2026-12-13",
+      "race": "阪神4R 2歳未勝利",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64",
+      "note": "川田将雅騎乗・枠順は未発表"
     },
     {
-     "date": "2026-10-04",
-     "race": "東京 2歳未勝利",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605040201",
-     "jra": "pw01sde1005202604020120261004/0E"
+      "horse": "ノイエルング",
+      "date": "2026-12-13",
+      "race": "阪神4R 2歳未勝利",
+      "type": "確定",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64",
+      "note": "C.ルメール騎乗・枠順は未発表"
     },
     {
-     "date": "2026-07-26",
-     "race": "新潟 2歳新馬",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202604020202",
-     "jra": "pw01sde1004202602020220260726/8A"
-    }
-   ],
-   "netkeibaId": "2024106662"
-  },
-  {
-   "name": "ダノンチャンピオン",
-   "owner": "コージマン",
-   "sire": "ホットロッドチャーリー",
-   "dam": "トップデサイル",
-   "prize": 2090000,
-   "races": [
-    {
-     "date": "2026-11-07",
-     "race": "京都3R 2歳未勝利",
-     "finish": "6着",
-     "pop": 3,
-     "raceId": "202608050103",
-     "jra": "pw01sde1008202605010320261107/C6"
+      "horse": "ノヴァヴェローチェ",
+      "date": "2026-12-26",
+      "race": "中山 ホープフルS（GI）",
+      "type": "予定",
+      "source": "デイリースポーツ",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.daily.co.jp/umaya/news/2026/12/02/0021094556.shtml",
+      "note": "状態に問題がなければ"
     },
     {
-     "date": "2026-10-18",
-     "race": "京都 2歳未勝利",
-     "finish": "4着",
-     "pop": 2,
-     "raceId": "202608040702",
-     "jra": "pw01sde1008202604070220261018/2E"
+      "horse": "オンユアマークス",
+      "date": "2026-12-26",
+      "race": "中山 ホープフルS（GI）",
+      "type": "予定",
+      "source": "デイリースポーツ",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
+    }
+  ],
+  "info": [
+    {
+      "date": "2026-12-11",
+      "horse": "スノーウィスパー",
+      "kind": "放牧",
+      "text": "6/20函館新馬6着後に放牧。須貝師「次はダートのレースを考えます」。帰厩・次走は未発表（須貝尚介厩舎・栗東）",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/06/20/0020497926.shtml"
     },
     {
-     "date": "2026-07-26",
-     "race": "中京 2歳新馬",
-     "finish": "4着",
-     "pop": 1,
-     "raceId": "202607020202",
-     "jra": "pw01sde1007202602020220260726/68"
-    }
-   ],
-   "netkeibaId": "2024105963"
-  },
-  {
-   "name": "ディヴァインスペル",
-   "owner": "コージマン",
-   "sire": "エピファネイア",
-   "dam": "フローレスマジック",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106553"
-  },
-  {
-   "name": "ノイエルング",
-   "owner": "コージマン",
-   "sire": "サートゥルナーリア",
-   "dam": "クロノジェネシス",
-   "prize": 3100000,
-   "races": [
-    {
-     "date": "2026-10-25",
-     "race": "京都 2歳新馬",
-     "finish": "2着",
-     "pop": 2,
-     "raceId": "202608040905",
-     "jra": "pw01sde1008202604090520261025/56"
-    }
-   ],
-   "netkeibaId": "2024106292"
-  },
-  {
-   "name": "ミッドナイトフレア",
-   "owner": "コージマン",
-   "sire": "ポエティックフレア",
-   "dam": "ノチェブランカ",
-   "prize": 0,
-   "races": [
-    {
-     "date": "2026-07-05",
-     "race": "福島 2歳新馬",
-     "finish": "6着",
-     "pop": 3,
-     "raceId": "202603020405",
-     "jra": "pw01sde1003202602040520260705/D4"
-    }
-   ],
-   "netkeibaId": "2024106494",
-   "status": {
-    "label": "抹消",
-    "note": "JRA登録抹消",
-    "source": "netkeiba",
-    "checkedAt": "2026-12-10",
-    "url": "https://db.netkeiba.com/horse/2024106494/"
-   }
-  },
-  {
-   "name": "カマラデロボス",
-   "owner": "コージマン",
-   "sire": "リオンディーズ",
-   "dam": "ロカ",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106748"
-  },
-  {
-   "name": "ラニアケア",
-   "owner": "コージマン",
-   "sire": "キタサンブラック",
-   "dam": "サザンスターズ",
-   "prize": 1500000,
-   "races": [
-    {
-     "date": "2026-11-01",
-     "race": "東京 2歳未勝利",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202605041103",
-     "jra": "pw01sde1005202604110320261101/59"
+      "date": "2026-12-10",
+      "horse": "エルドボルグ",
+      "kind": "故障",
+      "text": "右前脚膝の橈骨遠位端骨折・全治6カ月以上（東スポ杯2歳S回避後に判明）",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/11/13/0021028009.shtml"
     },
     {
-     "date": "2026-10-11",
-     "race": "東京 2歳新馬",
-     "finish": "6着",
-     "pop": 1,
-     "raceId": "202605040405",
-     "jra": "pw01sde1005202604040520261011/EB"
-    }
-   ],
-   "netkeibaId": "2024105859"
-  },
-  {
-   "name": "フロムザブルー",
-   "owner": "コージマン",
-   "sire": "マカヒキ",
-   "dam": "デロングスター",
-   "formerName": "母デロングスター24",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024105962"
-  },
-  {
-   "name": "アルデオリエンス",
-   "owner": "だーはまww",
-   "sire": "キタサンブラック",
-   "dam": "エトワール2",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-11-22",
-     "race": "京都 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202608050605",
-     "jra": "pw01sde1008202605060520261122/72"
-    }
-   ],
-   "netkeibaId": "2024107148"
-  },
-  {
-   "name": "ジャスティンモナコ",
-   "owner": "だーはまww",
-   "sire": "キタサンブラック",
-   "dam": "アントパール",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024104316"
-  },
-  {
-   "name": "ジュンキング",
-   "owner": "だーはまww",
-   "sire": "キタサンブラック",
-   "dam": "ジャウスター",
-   "prize": 1200000,
-   "races": [
-    {
-     "date": "2026-10-04",
-     "race": "京都 2歳新馬",
-     "finish": "4着",
-     "pop": 1,
-     "raceId": "202608040205",
-     "jra": "pw01sde1008202604020520261004/C0"
-    }
-   ],
-   "netkeibaId": "2024106382"
-  },
-  {
-   "name": "セントベルナール",
-   "owner": "だーはまww",
-   "sire": "キズナ",
-   "dam": "ヴォーセル",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106211"
-  },
-  {
-   "name": "フェニックスロール",
-   "owner": "だーはまww",
-   "sire": "コントレイル",
-   "dam": "コスモポリタンクイーン",
-   "prize": 7100000,
-   "races": [
-    {
-     "date": "2026-11-14",
-     "race": "東京2R 2歳未勝利",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605050302",
-     "jra": "pw01sde1005202605030220261114/3C"
+      "date": "2026-12-10",
+      "horse": "アルデオリエンス",
+      "kind": "確定",
+      "text": "12/12 阪神9R エリカ賞（1勝クラス）に出走確定（JRA出馬表）（幸英明騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030920261212/BD"
     },
     {
-     "date": "2026-10-24",
-     "race": "東京 2歳新馬",
-     "finish": "4着",
-     "pop": 1,
-     "raceId": "202605040805",
-     "jra": "pw01sde1005202604080520261024/48"
-    }
-   ],
-   "netkeibaId": "2024106308"
-  },
-  {
-   "name": "ブレイクガール",
-   "owner": "だーはまww",
-   "sire": "キズナ",
-   "dam": "ラッキーダイム",
-   "prize": 9500000,
-   "races": [
-    {
-     "date": "2026-10-25",
-     "race": "京都 萩ステークス",
-     "finish": "7着",
-     "pop": 2,
-     "raceId": "202608040909",
-     "jra": "pw01sde1008202604090920261025/2A"
+      "date": "2026-12-10",
+      "horse": "キューティボンド",
+      "kind": "放牧",
+      "text": "デイリー杯2歳S後に放牧、年内は使わない予定",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/11/18/0021045374.shtml"
     },
     {
-     "date": "2026-09-13",
-     "race": "阪神 2歳未勝利",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202609040402",
-     "jra": "pw01sde1009202604040220260913/A9"
+      "date": "2026-12-10",
+      "horse": "シェーンリヒト",
+      "kind": "放牧",
+      "text": "山元トレセンへ放牧、次は年明けの予定",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
     },
     {
-     "date": "2026-07-18",
-     "race": "小倉 2歳未勝利",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202610020702",
-     "jra": "pw01sde1010202602070220260718/EA"
+      "date": "2026-12-10",
+      "horse": "ジャスティンモナコ",
+      "kind": "確定",
+      "text": "12/12 中京5R 2歳新馬に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0107202604030520261212/24"
     },
     {
-     "date": "2026-06-21",
-     "race": "阪神 2歳新馬",
-     "finish": "4着",
-     "pop": 2,
-     "raceId": "202609030605",
-     "jra": "pw01sde1009202603060520260621/EC"
-    }
-   ],
-   "netkeibaId": "2024106674"
-  },
-  {
-   "name": "ベラジオパンテーラ",
-   "owner": "だーはまww",
-   "sire": "キズナ",
-   "dam": "ダイワダッチェス",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024107026"
-  },
-  {
-   "name": "メアグローリア",
-   "owner": "だーはまww",
-   "sire": "サリオス",
-   "dam": "アンティフォナ",
-   "prize": 4600000,
-   "races": [
-    {
-     "date": "2026-07-26",
-     "race": "中京 2歳未勝利",
-     "finish": "3着",
-     "pop": 1,
-     "raceId": "202607020201",
-     "jra": "pw01sde1007202602020120260726/B3"
+      "date": "2026-12-10",
+      "horse": "スタニスラス",
+      "kind": "確定",
+      "text": "12/12 阪神3R 2歳未勝利に出走確定（JRA出馬表）（坂井瑠星騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030320261212/7F"
     },
     {
-     "date": "2026-06-13",
-     "race": "阪神 2歳新馬",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202609030305",
-     "jra": "pw01sde1009202603030520260613/B3"
-    }
-   ],
-   "netkeibaId": "2024106969"
-  },
-  {
-   "name": "ラガリーガ",
-   "owner": "だーはまww",
-   "sire": "キズナ",
-   "dam": "ラサルダン",
-   "prize": 5900000,
-   "races": [
-    {
-     "date": "2026-10-17",
-     "race": "東京 アイビーS",
-     "finish": "7着",
-     "pop": 3,
-     "raceId": "202605040609",
-     "jra": "pw01sde1005202604060920261017/13"
+      "date": "2026-12-10",
+      "horse": "タクティシアン",
+      "kind": "確定",
+      "text": "12/12 中山9R 黒松賞（1勝クラス）に出走確定（JRA出馬表）（T.マーカンド騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605030920261212/DF"
     },
     {
-     "date": "2026-08-09",
-     "race": "新潟 2歳未勝利",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202604020601",
-     "jra": "pw01sde1004202602060120260809/9F"
+      "date": "2026-12-10",
+      "horse": "ダノンデスティニー",
+      "kind": "確定",
+      "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）（川田将雅騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
     },
     {
-     "date": "2026-06-21",
-     "race": "東京 2歳新馬",
-     "finish": "8着",
-     "pop": 1,
-     "raceId": "202605030605",
-     "jra": "pw01sde1005202603060520260621/C4"
-    }
-   ],
-   "netkeibaId": "2024106670"
-  },
-  {
-   "name": "レジューノワール",
-   "owner": "だーはまww",
-   "sire": "キタサンブラック",
-   "dam": "アーモンドアイ",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-11-29",
-     "race": "東京 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605050806",
-     "jra": "pw01sde1005202605080620261129/5A"
-    }
-   ],
-   "netkeibaId": "2024106164"
-  },
-  {
-   "name": "ウィクフォード",
-   "owner": "うのやん",
-   "sire": "キタサンブラック",
-   "dam": "ウィクトーリア",
-   "prize": 3690000,
-   "races": [
-    {
-     "date": "2026-10-03",
-     "race": "京都 2歳未勝利",
-     "finish": "5着",
-     "pop": 2,
-     "raceId": "202608040102",
-     "jra": "pw01sde1008202604010220261003/71"
+      "date": "2026-12-10",
+      "horse": "ノイエルング",
+      "kind": "確定",
+      "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
     },
     {
-     "date": "2026-07-12",
-     "race": "福島 2歳新馬",
-     "finish": "2着",
-     "pop": 2,
-     "raceId": "202603020605",
-     "jra": "pw01sde1003202602060520260712/DD"
-    }
-   ],
-   "netkeibaId": "2024106183"
-  },
-  {
-   "name": "ヴェルバーニア",
-   "owner": "うのやん",
-   "sire": "キタサンブラック",
-   "dam": "アドマイヤローザ",
-   "prize": 5000000,
-   "races": [
-    {
-     "date": "2026-10-25",
-     "race": "東京 2歳未勝利",
-     "finish": "3着",
-     "pop": 1,
-     "raceId": "202605040902",
-     "jra": "pw01sde1005202604090220261025/59"
+      "date": "2026-12-10",
+      "horse": "ハッピーダイフゴー",
+      "kind": "確定",
+      "text": "12/13 中山5R 2歳新馬に出走確定（JRA出馬表）（横山武史騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605040520261213/3B"
     },
     {
-     "date": "2026-10-11",
-     "race": "東京 2歳未勝利",
-     "finish": "3着",
-     "pop": 1,
-     "raceId": "202605040403",
-     "jra": "pw01sde1005202604040320261011/81"
+      "date": "2026-12-10",
+      "horse": "プルヴィナル",
+      "kind": "確定",
+      "text": "12/13 阪神11R 阪神JF（GI）に出走確定（JRA出馬表）（C.ルメール騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605041120261213/97"
     },
     {
-     "date": "2026-07-19",
-     "race": "福島 2歳新馬",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202603020805",
-     "jra": "pw01sde1003202602080520260719/EE"
-    }
-   ],
-   "netkeibaId": "2024106139",
-   "status": {
-    "label": "抹消",
-    "note": "JRA登録抹消",
-    "source": "netkeiba",
-    "checkedAt": "2026-12-10",
-    "url": "https://db.netkeiba.com/horse/2024106139/"
-   }
-  },
-  {
-   "name": "キューティボンド",
-   "owner": "うのやん",
-   "sire": "サートゥルナーリア",
-   "dam": "コーステッド",
-   "prize": 13800000,
-   "races": [
-    {
-     "date": "2026-11-14",
-     "race": "京都 デイリー杯2歳S（GII）",
-     "finish": "4着",
-     "pop": 2,
-     "raceId": "202608050311",
-     "jra": "pw01sde1008202605031120261114/B7"
+      "date": "2026-12-10",
+      "horse": "ベルコート",
+      "kind": "確定",
+      "text": "12/12 阪神1R 2歳未勝利に出走確定（JRA出馬表）（北村友一騎乗・枠順は未発表）",
+      "source": "JRA出馬表",
+      "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605030120261212/15"
     },
     {
-     "date": "2026-10-10",
-     "race": "京都 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202608040305",
-     "jra": "pw01sde1008202604030520261010/99"
-    }
-   ],
-   "netkeibaId": "2024106316",
-   "status": {
-    "label": "放牧",
-    "note": "デイリー杯2歳S後に放牧、年内は使わない予定",
-    "source": "デイリースポーツ",
-    "checkedAt": "2026-12-10",
-    "url": "https://www.daily.co.jp/umaya/news/2026/11/18/0021045374.shtml"
-   }
-  },
-  {
-   "name": "ジーティーギャング",
-   "owner": "うのやん",
-   "sire": "キタサンブラック",
-   "dam": "セリエンホルデ",
-   "prize": 2000000,
-   "races": [
-    {
-     "date": "2026-12-05",
-     "race": "阪神 2歳未勝利",
-     "finish": "7着",
-     "pop": 3,
-     "raceId": "202609050104",
-     "jra": "pw01sde1009202605010420261205/C6"
+      "date": "2026-12-07",
+      "horse": "エクアトーレ",
+      "kind": "故障",
+      "text": "右前脚の骨折で全治6カ月以上（シルク発表）",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/11/04/0021000059.shtml"
     },
     {
-     "date": "2026-10-04",
-     "race": "京都 2歳新馬",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202608040205",
-     "jra": "pw01sde1008202604020520261004/C0"
-    }
-   ],
-   "netkeibaId": "2024106422"
-  },
-  {
-   "name": "ジャンゴッド",
-   "owner": "うのやん",
-   "sire": "キタサンブラック",
-   "dam": "マーゴットディド",
-   "prize": 5990000,
-   "races": [
-    {
-     "date": "2026-12-05",
-     "race": "中京 2歳未勝利",
-     "finish": "3着",
-     "pop": 4,
-     "raceId": "202607040104",
-     "jra": "pw01sde1007202604010420261205/01"
+      "date": "2026-12-07",
+      "horse": "アルデオリエンス",
+      "kind": "出走予定",
+      "text": "12/12 阪神9R エリカ賞（1勝クラス）へ（特別登録）",
+      "source": "JRA特別登録",
+      "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202609050309"
     },
     {
-     "date": "2026-11-21",
-     "race": "京都 2歳未勝利",
-     "finish": "3着",
-     "pop": 3,
-     "raceId": "202608050504",
-     "jra": "pw01sde1008202605050420261121/8D"
+      "date": "2026-12-07",
+      "horse": "オンユアマークス",
+      "kind": "出走予定",
+      "text": "12/26 中山 ホープフルS（GI）へ",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
     },
     {
-     "date": "2026-10-10",
-     "race": "京都 2歳未勝利",
-     "finish": "2着",
-     "pop": 5,
-     "raceId": "202608040303",
-     "jra": "pw01sde1008202604030320261010/2F"
+      "date": "2026-12-07",
+      "horse": "ジャスティンモナコ",
+      "kind": "出走予定",
+      "text": "12/12 中京5R 2歳新馬でデビュー予定（ルメール騎乗予定）",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/12/04/0021101059.shtml"
     },
     {
-     "date": "2026-10-04",
-     "race": "京都 2歳未勝利",
-     "finish": "5着",
-     "pop": 3,
-     "raceId": "202608040202",
-     "jra": "pw01sde1008202604020220261004/A1"
+      "date": "2026-12-07",
+      "horse": "タクティシアン",
+      "kind": "出走予定",
+      "text": "12/12 中山9R 黒松賞（1勝クラス）へ（特別登録）",
+      "source": "JRA特別登録",
+      "url": "https://race.netkeiba.com/race/shutuba.html?race_id=202606050309"
     },
     {
-     "date": "2026-07-05",
-     "race": "小倉 2歳新馬",
-     "finish": "8着",
-     "pop": 1,
-     "raceId": "202610020405",
-     "jra": "pw01sde1010202602040520260705/1F"
-    }
-   ],
-   "netkeibaId": "2024106624"
-  },
-  {
-   "name": "タクティシアン",
-   "owner": "うのやん",
-   "sire": "サリオス",
-   "dam": "モルジアナ",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-10-18",
-     "race": "東京 2歳1勝クラス",
-     "finish": "6着",
-     "pop": 2,
-     "raceId": "202605040706",
-     "jra": "pw01sde1005202604070620261018/24"
+      "date": "2026-12-07",
+      "horse": "ノヴァヴェローチェ",
+      "kind": "出走予定",
+      "text": "12/26 中山 ホープフルS（GI）へ（状態に問題がなければ）",
+      "source": "デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/12/02/0021094556.shtml"
     },
     {
-     "date": "2026-06-21",
-     "race": "東京 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605030604",
-     "jra": "pw01sde1005202603060420260621/0F"
-    }
-   ],
-   "netkeibaId": "2024106657"
-  },
-  {
-   "name": "プロテウス",
-   "owner": "うのやん",
-   "sire": "キタサンブラック",
-   "dam": "アットザシーサイド",
-   "prize": 1200000,
-   "races": [
-    {
-     "date": "2026-08-23",
-     "race": "新潟 2歳新馬",
-     "finish": "4着",
-     "pop": 4,
-     "raceId": "202604030202",
-     "jra": "pw01sde1004202603020220260823/FF"
-    }
-   ],
-   "netkeibaId": "2024105729"
-  },
-  {
-   "name": "ベルコート",
-   "owner": "うのやん",
-   "sire": "サートゥルナーリア",
-   "dam": "ウェイヴェルアベニュー",
-   "prize": 2000000,
-   "races": [
-    {
-     "date": "2026-08-02",
-     "race": "中京 2歳新馬",
-     "finish": "3着",
-     "pop": 3,
-     "raceId": "202607020403",
-     "jra": "pw01sde1007202602040320260802/D6"
-    }
-   ],
-   "netkeibaId": "2024106187"
-  },
-  {
-   "name": "ラトナジャーラ",
-   "owner": "うのやん",
-   "sire": "サートゥルナーリア",
-   "dam": "シンハライト",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106366"
-  },
-  {
-   "name": "クロワゼレドワ",
-   "owner": "うのやん",
-   "sire": "キタサンブラック",
-   "dam": "ブラインドラック",
-   "formerName": "ブラインドラックの24",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106923"
-  },
-  {
-   "name": "エリカプロヴァンス",
-   "owner": "武yan",
-   "sire": "キタサンブラック",
-   "dam": "チェロキーメイドン",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024104337"
-  },
-  {
-   "name": "キトゥンズクラフト",
-   "owner": "武yan",
-   "sire": "オルフェーヴル",
-   "dam": "ダンスウィズキトゥン",
-   "prize": 8940000,
-   "races": [
-    {
-     "date": "2026-11-15",
-     "race": "京都9R 黄菊賞",
-     "finish": "5着",
-     "pop": 3,
-     "raceId": "202608050409",
-     "jra": "pw01sde1008202605040920261115/3D"
+      "date": "2026-12-07",
+      "horse": "プルヴィナル",
+      "kind": "出走予定",
+      "text": "12/13 阪神11R 阪神JF（GI）へ（引き続きルメール騎乗予定）",
+      "source": "JRA特別登録・デイリースポーツ",
+      "url": "https://www.daily.co.jp/umaya/news/2026/11/28/0021080925.shtml"
     },
     {
-     "date": "2026-08-23",
-     "race": "中京 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202607030202",
-     "jra": "pw01sde1007202603020220260823/DD"
-    }
-   ],
-   "netkeibaId": "2024107027"
-  },
-  {
-   "name": "クロダテ",
-   "owner": "武yan",
-   "sire": "キタサンブラック",
-   "dam": "ファッショニスタ",
-   "prize": 11400000,
-   "races": [
-    {
-     "date": "2026-11-28",
-     "race": "東京 2歳未勝利",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605050702",
-     "jra": "pw01sde1005202605070220261128/56"
+      "date": "2026-12-07",
+      "horse": "ミッドナイトフレア",
+      "kind": "抹消",
+      "text": "JRA登録抹消",
+      "source": "netkeiba",
+      "url": "https://db.netkeiba.com/horse/2024106494/"
     },
     {
-     "date": "2026-11-14",
-     "race": "東京3R 2歳未勝利",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202605050303",
-     "jra": "pw01sde1005202605030320261114/F1"
+      "date": "2026-12-07",
+      "horse": "ヴェルバーニア",
+      "kind": "抹消",
+      "text": "JRA登録抹消",
+      "source": "netkeiba",
+      "url": "https://db.netkeiba.com/horse/2024106139/"
+    }
+  ],
+  "horses": [
+    {
+      "name": "アンベールフォート",
+      "owner": "ふじえもん",
+      "sire": "イスラボニータ",
+      "dam": "インディアマントゥアナ",
+      "prize": 1200000,
+      "races": [
+        {
+          "date": "2026-11-23",
+          "race": "東京 2歳新馬",
+          "finish": "4着",
+          "pop": 3,
+          "raceId": "202605050605",
+          "jra": "pw01sde1005202605060520261123/51"
+        }
+      ],
+      "netkeibaId": "2024105756"
     },
     {
-     "date": "2026-07-04",
-     "race": "福島 2歳新馬",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202603020306",
-     "jra": "pw01sde1003202602030620260704/59"
-    }
-   ],
-   "netkeibaId": "2024100686"
-  },
-  {
-   "name": "シェーンリヒト",
-   "owner": "武yan",
-   "sire": "エフフォーリア",
-   "dam": "シェーングランツ",
-   "prize": 7900000,
-   "races": [
-    {
-     "date": "2026-11-08",
-     "race": "東京3R 2歳未勝利",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605050203",
-     "jra": "pw01sde1005202605020320261108/18"
+      "name": "コルシャヴィート",
+      "owner": "ふじえもん",
+      "sire": "モーリス",
+      "dam": "ケイティーズハート",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106304"
     },
     {
-     "date": "2026-08-01",
-     "race": "新潟 2歳新馬",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202604020302",
-     "jra": "pw01sde1004202602030220260801/13"
-    }
-   ],
-   "netkeibaId": "2024105874",
-   "status": {
-    "label": "放牧",
-    "note": "山元トレセンへ放牧、次は年明けの予定",
-    "source": "デイリースポーツ",
-    "checkedAt": "2026-12-10",
-    "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
-   }
-  },
-  {
-   "name": "スタニスラス",
-   "owner": "武yan",
-   "sire": "キタサンブラック",
-   "dam": "マルシュロレーヌ",
-   "prize": 5500000,
-   "races": [
-    {
-     "date": "2026-11-21",
-     "race": "京都 2歳未勝利",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202608050502",
-     "jra": "pw01sde1008202605050220261121/23"
+      "name": "サンタンジェロ",
+      "owner": "ふじえもん",
+      "sire": "エピファネイア",
+      "dam": "モアナアネラ",
+      "prize": 9300000,
+      "races": [
+        {
+          "date": "2026-08-30",
+          "race": "中京 中京2歳S（GIII）",
+          "finish": "5着",
+          "pop": 3,
+          "raceId": "202607030407",
+          "jra": "pw01sde1007202603040720260830/6F"
+        },
+        {
+          "date": "2026-07-26",
+          "race": "中京 2歳未勝利",
+          "finish": "1着",
+          "pop": 4,
+          "raceId": "202607020201",
+          "jra": "pw01sde1007202602020120260726/B3"
+        },
+        {
+          "date": "2026-06-20",
+          "race": "阪神 2歳新馬",
+          "finish": "6着",
+          "pop": 2,
+          "raceId": "202609030505",
+          "jra": "pw01sde1009202603050520260620/BC"
+        }
+      ],
+      "netkeibaId": "2024106654"
     },
     {
-     "date": "2026-11-07",
-     "race": "京都6R 2歳新馬",
-     "finish": "2着",
-     "pop": 3,
-     "raceId": "202608050106",
-     "jra": "pw01sde1008202605010620261107/E5"
-    }
-   ],
-   "netkeibaId": "2024106622"
-  },
-  {
-   "name": "ヒシレガシー",
-   "owner": "武yan",
-   "sire": "キタサンブラック",
-   "dam": "ラビットラン",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106063"
-  },
-  {
-   "name": "ポーラールート",
-   "owner": "武yan",
-   "sire": "キタサンブラック",
-   "dam": "ジェットセッティング",
-   "prize": 0,
-   "races": [
-    {
-     "date": "2026-12-06",
-     "race": "阪神 2歳未勝利",
-     "finish": "11着",
-     "pop": 4,
-     "raceId": "202609050203",
-     "jra": "pw01sde1009202605020320261206/41"
+      "name": "スノーウィスパー",
+      "owner": "ふじえもん",
+      "sire": "ニューイヤーズデイ",
+      "dam": "ブチコ",
+      "prize": 0,
+      "races": [
+        {
+          "date": "2026-06-20",
+          "race": "函館 2歳新馬",
+          "finish": "6着",
+          "pop": 5,
+          "raceId": "202602010305",
+          "jra": "pw01sde1002202601030520260620/6E"
+        }
+      ],
+      "netkeibaId": "2024106556",
+      "status": {
+        "label": "放牧",
+        "note": "6/20函館新馬6着後に放牧。須貝師「次はダートのレースを考えます」。帰厩・次走は未発表",
+        "source": "デイリースポーツ",
+        "checkedAt": "2026-12-11",
+        "url": "https://www.daily.co.jp/umaya/news/2026/06/20/0020497926.shtml"
+      }
     },
     {
-     "date": "2026-09-05",
-     "race": "札幌 2歳新馬",
-     "finish": "8着",
-     "pop": 1,
-     "raceId": "202601020505",
-     "jra": "pw01sde1001202602050520260905/A9"
-    }
-   ],
-   "netkeibaId": "2024106379"
-  },
-  {
-   "name": "母フューチャーベース24",
-   "owner": "武yan",
-   "sire": "ポエティックフレア",
-   "dam": "フューチャーベース",
-   "provisional": true,
-   "prize": 0,
-   "netkeibaId": "2024106009",
-   "races": []
-  },
-  {
-   "name": "ログポーズ",
-   "owner": "武yan",
-   "sire": "キタサンブラック",
-   "dam": "プティフォリー",
-   "formerName": "母プティフォリー24",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106564"
-  },
-  {
-   "name": "マルケジーナ",
-   "owner": "武yan",
-   "sire": "キタサンブラック",
-   "dam": "マルケッサ",
-   "formerName": "母マルケッサ24",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106620"
-  },
-  {
-   "name": "イルリサット",
-   "owner": "みっつんペーパー",
-   "sire": "キズナ",
-   "dam": "アエロリット",
-   "prize": 3100000,
-   "races": [
-    {
-     "date": "2026-08-30",
-     "race": "札幌 2歳新馬",
-     "finish": "2着",
-     "pop": 2,
-     "raceId": "202601020405",
-     "jra": "pw01sde1001202602040520260830/18"
-    }
-   ],
-   "netkeibaId": "2024106115"
-  },
-  {
-   "name": "エターナルバラード",
-   "owner": "みっつんペーパー",
-   "sire": "ロードカナロア",
-   "dam": "バラーディスト",
-   "prize": 0,
-   "races": [
-    {
-     "date": "2026-11-07",
-     "race": "東京 2歳未勝利",
-     "finish": "8着",
-     "pop": 3,
-     "raceId": "202605050103",
-     "jra": "pw01sde1005202605010320261107/E8"
+      "name": "ソブリオ",
+      "owner": "ふじえもん",
+      "sire": "キタサンブラック",
+      "dam": "ノームコア",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-11-14",
+          "race": "京都5R 新馬",
+          "finish": "1着",
+          "pop": 2,
+          "raceId": "202608050305",
+          "jra": "pw01sde1008202605030520261114/39"
+        }
+      ],
+      "netkeibaId": "2024106496"
     },
     {
-     "date": "2026-09-27",
-     "race": "阪神 2歳新馬",
-     "finish": "8着",
-     "pop": 1,
-     "raceId": "202609040905",
-     "jra": "pw01sde1009202604090520260927/55"
-    }
-   ],
-   "netkeibaId": "2024106505"
-  },
-  {
-   "name": "オールシティキング",
-   "owner": "みっつんペーパー",
-   "sire": "Flightline",
-   "dam": "セルフレスリー",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106425"
-  },
-  {
-   "name": "ダイナマイク",
-   "owner": "みっつんペーパー",
-   "sire": "キタサンブラック",
-   "dam": "シンプリーラヴィシング",
-   "prize": 2090000,
-   "races": [
-    {
-     "date": "2026-09-27",
-     "race": "阪神 2歳未勝利",
-     "finish": "4着",
-     "pop": 2,
-     "raceId": "202609040904",
-     "jra": "pw01sde1009202604090420260927/A0"
+      "name": "ノヴァヴェローチェ",
+      "owner": "ふじえもん",
+      "sire": "エフフォーリア",
+      "dam": "チャイマックス",
+      "prize": 21800000,
+      "races": [
+        {
+          "date": "2026-11-28",
+          "race": "京都 京都2歳S（GIII）",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202608050711",
+          "jra": "pw01sde1008202605071120261128/D1"
+        },
+        {
+          "date": "2026-07-26",
+          "race": "札幌 2歳新馬",
+          "finish": "1着",
+          "pop": 3,
+          "raceId": "202601010205",
+          "jra": "pw01sde1001202601020520260726/9A"
+        }
+      ],
+      "netkeibaId": "2024106455"
     },
     {
-     "date": "2026-06-14",
-     "race": "阪神 2歳新馬",
-     "finish": "4着",
-     "pop": 1,
-     "raceId": "202609030405",
-     "jra": "pw01sde1009202603040520260614/E3"
-    }
-   ],
-   "netkeibaId": "2024106368"
-  },
-  {
-   "name": "ハッピーダイフゴー",
-   "owner": "みっつんペーパー",
-   "sire": "キズナ",
-   "dam": "リリーズキャンドル",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106704"
-  },
-  {
-   "name": "ホウオウモノポリー",
-   "owner": "みっつんペーパー",
-   "sire": "キズナ",
-   "dam": "インカーヴィル",
-   "prize": 9600000,
-   "races": [
-    {
-     "date": "2026-10-17",
-     "race": "東京 アイビーS（L）",
-     "finish": "5着",
-     "pop": 6,
-     "raceId": "202605040609",
-     "jra": "pw01sde1005202604060920261017/13"
+      "name": "ヒシホライゾン",
+      "owner": "ふじえもん",
+      "sire": "コントレイル",
+      "dam": "イスパニダ",
+      "prize": 3690000,
+      "races": [
+        {
+          "date": "2026-10-25",
+          "race": "東京 2歳未勝利",
+          "finish": "5着",
+          "pop": 1,
+          "raceId": "202605040903",
+          "jra": "pw01sde1005202604090320261025/0E"
+        },
+        {
+          "date": "2026-10-03",
+          "race": "東京 2歳新馬",
+          "finish": "2着",
+          "pop": 2,
+          "raceId": "202605040105",
+          "jra": "pw01sde1005202604010520261003/B2"
+        }
+      ],
+      "netkeibaId": "2024106170"
     },
     {
-     "date": "2026-08-01",
-     "race": "新潟 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202604020302",
-     "jra": "pw01sde1004202602030220260801/13"
-    }
-   ],
-   "netkeibaId": "2024106175"
-  },
-  {
-   "name": "マルスレジーナ",
-   "owner": "みっつんペーパー",
-   "sire": "サートゥルナーリア",
-   "dam": "マルシアーノ",
-   "prize": 2380000,
-   "races": [
-    {
-     "date": "2026-12-05",
-     "race": "中山 2歳未勝利",
-     "finish": "5着",
-     "pop": 2,
-     "raceId": "202606050102",
-     "jra": "pw01sde1006202605010220261205/7E"
+      "name": "ヤングリッチ",
+      "owner": "ふじえもん",
+      "sire": "レイデオロ",
+      "dam": "フォエヴァーダーリング",
+      "prize": 2000000,
+      "races": [
+        {
+          "date": "2026-10-18",
+          "race": "京都 2歳新馬",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202608040705",
+          "jra": "pw01sde1008202604070520261018/4D"
+        }
+      ],
+      "netkeibaId": "2024106542"
     },
     {
-     "date": "2026-10-12",
-     "race": "東京 2歳未勝利",
-     "finish": "5着",
-     "pop": 1,
-     "raceId": "202605040503",
-     "jra": "pw01sde1005202604050320261012/B1"
+      "name": "ユタライト",
+      "owner": "ふじえもん",
+      "sire": "ロードカナロア",
+      "dam": "ユナカイト",
+      "prize": 0,
+      "races": [
+        {
+          "date": "2026-11-08",
+          "race": "福島 2歳未勝利",
+          "finish": "16着",
+          "pop": 7,
+          "raceId": "202603030202",
+          "jra": "pw01sde1003202603020220261108/6D"
+        },
+        {
+          "date": "2026-08-16",
+          "race": "新潟 2歳未勝利",
+          "finish": "13着",
+          "pop": 5,
+          "raceId": "202604020801",
+          "jra": "pw01sde1004202602080120260816/A8"
+        },
+        {
+          "date": "2026-06-13",
+          "race": "東京 2歳新馬",
+          "finish": "6着",
+          "pop": 2,
+          "raceId": "202605030305",
+          "jra": "pw01sde1005202603030520260613/8B"
+        }
+      ],
+      "netkeibaId": "2024106664"
     },
     {
-     "date": "2026-08-16",
-     "race": "新潟 2歳新馬",
-     "finish": "4着",
-     "pop": 1,
-     "raceId": "202604020804",
-     "jra": "pw01sde1004202602080420260816/C7"
-    }
-   ],
-   "netkeibaId": "2024106621"
-  },
-  {
-   "name": "リボンロード",
-   "owner": "みっつんペーパー",
-   "sire": "リオンディーズ",
-   "dam": "ジュベルアリ",
-   "prize": 6680000,
-   "races": [
-    {
-     "date": "2026-12-06",
-     "race": "中山 2歳未勝利",
-     "finish": "1着",
-     "pop": 3,
-     "raceId": "202606050203",
-     "jra": "pw01sde1006202605020320261206/63"
+      "name": "母ミュージアムヒル24",
+      "owner": "ふじえもん",
+      "sire": "ロードカナロア",
+      "dam": "ミュージアムヒル",
+      "provisional": true,
+      "prize": 0,
+      "netkeibaId": "2024106641",
+      "races": []
     },
     {
-     "date": "2026-08-15",
-     "race": "新潟 2歳新馬",
-     "finish": "5着",
-     "pop": 1,
-     "raceId": "202604020703",
-     "jra": "pw01sde1004202602070320260815/E2"
-    }
-   ],
-   "netkeibaId": "2024107154"
-  },
-  {
-   "name": "レッジェランツァ",
-   "owner": "みっつんペーパー",
-   "sire": "シスキン",
-   "dam": "エレヴァテッツァ",
-   "prize": 1200000,
-   "races": [
-    {
-     "date": "2026-10-10",
-     "race": "東京 2歳未勝利",
-     "finish": "7着",
-     "pop": 4,
-     "raceId": "202605040303",
-     "jra": "pw01sde1005202604030320261010/51"
+      "name": "アステリアドンナ",
+      "owner": "コージマン",
+      "sire": "エピファネイア",
+      "dam": "ジェンティルドンナ",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106381"
     },
     {
-     "date": "2026-06-28",
-     "race": "福島 2歳新馬",
-     "finish": "4着",
-     "pop": 1,
-     "raceId": "202603020205",
-     "jra": "pw01sde1003202602020520260628/5E"
-    }
-   ],
-   "netkeibaId": "2024106982"
-  },
-  {
-   "name": "エムズビヨンド",
-   "owner": "みっつんペーパー",
-   "sire": "キタサンブラック",
-   "dam": "モシーン",
-   "formerName": "母モシーン24",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106655"
-  },
-  {
-   "name": "エウゲニオス",
-   "owner": "しとだ",
-   "sire": "エフフォーリア",
-   "dam": "ローズノーブル",
-   "prize": 3100000,
-   "races": [
-    {
-     "date": "2026-11-08",
-     "race": "東京5R 2歳新馬",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202605050205",
-     "jra": "pw01sde1005202605020520261108/82"
-    }
-   ],
-   "netkeibaId": "2024106757"
-  },
-  {
-   "name": "エクアトーレ",
-   "owner": "しとだ",
-   "sire": "キタサンブラック",
-   "dam": "シャトーブランシュ",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-10-31",
-     "race": "東京5R 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605041005",
-     "jra": "pw01sde1005202604100520261031/E3"
-    }
-   ],
-   "netkeibaId": "2024106349",
-   "status": {
-    "label": "故障",
-    "note": "右前脚の骨折で全治6カ月以上（シルク発表）",
-    "source": "デイリースポーツ",
-    "checkedAt": "2026-12-10",
-    "url": "https://www.daily.co.jp/umaya/news/2026/11/04/0021000059.shtml"
-   }
-  },
-  {
-   "name": "ククイプカ",
-   "owner": "しとだ",
-   "sire": "マカヒキ",
-   "dam": "アパパネ",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106142"
-  },
-  {
-   "name": "ジェニスタ",
-   "owner": "しとだ",
-   "sire": "サートゥルナーリア",
-   "dam": "キラーグレイシス",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106266"
-  },
-  {
-   "name": "スターリーフライト",
-   "owner": "しとだ",
-   "sire": "コントレイル",
-   "dam": "ヤングスター",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024106663"
-  },
-  {
-   "name": "スプレマレイナ",
-   "owner": "しとだ",
-   "sire": "モーリス",
-   "dam": "グランアレグリア",
-   "prize": 3100000,
-   "races": [
-    {
-     "date": "2026-11-14",
-     "race": "東京6R 2歳新馬",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202605050306",
-     "jra": "pw01sde1005202605030620261114/10"
-    }
-   ],
-   "netkeibaId": "2024106297"
-  },
-  {
-   "name": "ダノンデスティニー",
-   "owner": "しとだ",
-   "sire": "キタサンブラック",
-   "dam": "コンヴィクション2",
-   "prize": 2000000,
-   "races": [
-    {
-     "date": "2026-11-08",
-     "race": "京都5R 2歳新馬",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202608050205",
-     "jra": "pw01sde1008202605020520261108/60"
-    }
-   ],
-   "netkeibaId": "2024106313"
-  },
-  {
-   "name": "ドラゴンバルド",
-   "owner": "しとだ",
-   "sire": "コントレイル",
-   "dam": "メチャコルタ",
-   "prize": 12400000,
-   "races": [
-    {
-     "date": "2026-11-28",
-     "race": "京都 京都2歳S（GIII）",
-     "finish": "7着",
-     "pop": 2,
-     "raceId": "202608050711",
-     "jra": "pw01sde1008202605071120261128/D1"
+      "name": "キングリア",
+      "owner": "コージマン",
+      "sire": "エピファネイア",
+      "dam": "リアアメリア",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-11-23",
+          "race": "東京 東スポ杯2歳S（GII）",
+          "finish": "7着",
+          "pop": 5,
+          "raceId": "202605050611",
+          "jra": "pw01sde1005202605061120261123/CF"
+        },
+        {
+          "date": "2026-09-21",
+          "race": "阪神 2歳新馬",
+          "finish": "1着",
+          "pop": 2,
+          "raceId": "202609040705",
+          "jra": "pw01sde1009202604070520260921/01"
+        }
+      ],
+      "netkeibaId": "2024106684"
     },
     {
-     "date": "2026-10-10",
-     "race": "京都 紫菊賞",
-     "finish": "2着",
-     "pop": 1,
-     "raceId": "202608040308",
-     "jra": "pw01sde1008202604030820261010/B8"
+      "name": "ダノンダックス",
+      "owner": "コージマン",
+      "sire": "サートゥルナーリア",
+      "dam": "ヤンキーローズ",
+      "prize": 9000000,
+      "races": [
+        {
+          "date": "2026-11-23",
+          "race": "東京 東スポ杯2歳S（GII）",
+          "finish": "10着",
+          "pop": 2,
+          "raceId": "202605050611",
+          "jra": "pw01sde1005202605061120261123/CF"
+        },
+        {
+          "date": "2026-10-04",
+          "race": "東京 2歳未勝利",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605040201",
+          "jra": "pw01sde1005202604020120261004/0E"
+        },
+        {
+          "date": "2026-07-26",
+          "race": "新潟 2歳新馬",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202604020202",
+          "jra": "pw01sde1004202602020220260726/8A"
+        }
+      ],
+      "netkeibaId": "2024106662"
     },
     {
-     "date": "2026-08-09",
-     "race": "中京 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202607020603",
-     "jra": "pw01sde1007202602060320260809/E7"
-    }
-   ],
-   "netkeibaId": "2024106649"
-  },
-  {
-   "name": "プルヴィナル",
-   "owner": "しとだ",
-   "sire": "モーリス",
-   "dam": "クルミナル",
-   "prize": 39800000,
-   "races": [
-    {
-     "date": "2026-10-24",
-     "race": "東京 アルテミスS（GIII）",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605040811",
-     "jra": "pw01sde1005202604081120261024/C6"
+      "name": "ダノンチャンピオン",
+      "owner": "コージマン",
+      "sire": "ホットロッドチャーリー",
+      "dam": "トップデサイル",
+      "prize": 2090000,
+      "races": [
+        {
+          "date": "2026-11-07",
+          "race": "京都3R 2歳未勝利",
+          "finish": "6着",
+          "pop": 3,
+          "raceId": "202608050103",
+          "jra": "pw01sde1008202605010320261107/C6"
+        },
+        {
+          "date": "2026-10-18",
+          "race": "京都 2歳未勝利",
+          "finish": "4着",
+          "pop": 2,
+          "raceId": "202608040702",
+          "jra": "pw01sde1008202604070220261018/2E"
+        },
+        {
+          "date": "2026-07-26",
+          "race": "中京 2歳新馬",
+          "finish": "4着",
+          "pop": 1,
+          "raceId": "202607020202",
+          "jra": "pw01sde1007202602020220260726/68"
+        }
+      ],
+      "netkeibaId": "2024105963"
     },
     {
-     "date": "2026-09-19",
-     "race": "中山 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202606040505",
-     "jra": "pw01sde1006202604050520260919/CB"
-    }
-   ],
-   "netkeibaId": "2024106287"
-  },
-  {
-   "name": "ラッキースパークル",
-   "owner": "しとだ",
-   "sire": "エピファネイア",
-   "dam": "ラッキーライラック",
-   "prize": 2000000,
-   "races": [
-    {
-     "date": "2026-06-28",
-     "race": "福島 2歳新馬",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202603020205",
-     "jra": "pw01sde1003202602020520260628/5E"
-    }
-   ],
-   "netkeibaId": "2024106675"
-  },
-  {
-   "name": "アスクレコードモア",
-   "owner": "カノン3476",
-   "sire": "エピファネイア",
-   "dam": "カリーナミア",
-   "prize": 0,
-   "races": [],
-   "netkeibaId": "2024105811"
-  },
-  {
-   "name": "エルドボルグ",
-   "owner": "カノン3476",
-   "sire": "キタサンブラック",
-   "dam": "コンサートホール",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-07-12",
-     "race": "小倉 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202610020605",
-     "jra": "pw01sde1010202602060520260712/28"
-    }
-   ],
-   "netkeibaId": "2024106314",
-   "status": {
-    "label": "故障",
-    "note": "右前脚膝の橈骨遠位端骨折・全治6カ月以上（東スポ杯2歳S回避後に判明）",
-    "source": "デイリースポーツ",
-    "checkedAt": "2026-12-10",
-    "url": "https://www.daily.co.jp/umaya/news/2026/11/13/0021028009.shtml"
-   }
-  },
-  {
-   "name": "オンユアマークス",
-   "owner": "カノン3476",
-   "sire": "キズナ",
-   "dam": "トレンドハンター",
-   "prize": 47900000,
-   "races": [
-    {
-     "date": "2026-11-23",
-     "race": "東京 東スポ杯2歳S（GII）",
-     "finish": "1着",
-     "pop": 6,
-     "raceId": "202605050611",
-     "jra": "pw01sde1005202605061120261123/CF"
+      "name": "ディヴァインスペル",
+      "owner": "コージマン",
+      "sire": "エピファネイア",
+      "dam": "フローレスマジック",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106553"
     },
     {
-     "date": "2026-10-11",
-     "race": "京都 2歳未勝利",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202608040402",
-     "jra": "pw01sde1008202604040220261011/AA"
+      "name": "ノイエルング",
+      "owner": "コージマン",
+      "sire": "サートゥルナーリア",
+      "dam": "クロノジェネシス",
+      "prize": 3100000,
+      "races": [
+        {
+          "date": "2026-10-25",
+          "race": "京都 2歳新馬",
+          "finish": "2着",
+          "pop": 2,
+          "raceId": "202608040905",
+          "jra": "pw01sde1008202604090520261025/56"
+        }
+      ],
+      "netkeibaId": "2024106292"
     },
     {
-     "date": "2026-06-14",
-     "race": "阪神 2歳新馬",
-     "finish": "3着",
-     "pop": 2,
-     "raceId": "202609030405",
-     "jra": "pw01sde1009202603040520260614/E3"
-    }
-   ],
-   "netkeibaId": "2024104698"
-  },
-  {
-   "name": "チェスティーノ",
-   "owner": "カノン3476",
-   "sire": "エフフォーリア",
-   "dam": "チェッキーノ",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-08-30",
-     "race": "新潟 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202604030404",
-     "jra": "pw01sde1004202603040420260830/72"
-    }
-   ],
-   "netkeibaId": "2024106452"
-  },
-  {
-   "name": "チャランダマルツ",
-   "owner": "カノン3476",
-   "sire": "サートゥルナーリア",
-   "dam": "マイエンフェルト",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-07-19",
-     "race": "福島 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202603020806",
-     "jra": "pw01sde1003202602080620260719/A3"
-    }
-   ],
-   "netkeibaId": "2024106609"
-  },
-  {
-   "name": "トゥーレジット",
-   "owner": "カノン3476",
-   "sire": "シスキン",
-   "dam": "レネットグルーヴ",
-   "prize": 3100000,
-   "races": [
-    {
-     "date": "2026-08-02",
-     "race": "中京 2歳新馬",
-     "finish": "2着",
-     "pop": 2,
-     "raceId": "202607020403",
-     "jra": "pw01sde1007202602040320260802/D6"
-    }
-   ],
-   "netkeibaId": "2024106741"
-  },
-  {
-   "name": "ノヴァルクス",
-   "owner": "カノン3476",
-   "sire": "エフフォーリア",
-   "dam": "ブランノワール",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-10-25",
-     "race": "東京 2歳新馬",
-     "finish": "1着",
-     "pop": 1,
-     "raceId": "202605040905",
-     "jra": "pw01sde1005202604090520261025/78"
-    }
-   ],
-   "netkeibaId": "2024106557"
-  },
-  {
-   "name": "フォーセブンライズ",
-   "owner": "カノン3476",
-   "sire": "Kingman",
-   "dam": "ドリームローパー",
-   "prize": 0,
-   "races": [
-    {
-     "date": "2026-11-15",
-     "race": "京都 2歳新馬",
-     "finish": "9着",
-     "pop": 2,
-     "raceId": "202608050405",
-     "jra": "pw01sde1008202605040520261115/69"
-    }
-   ],
-   "netkeibaId": "2024106489"
-  },
-  {
-   "name": "リスグロワール",
-   "owner": "カノン3476",
-   "sire": "サートゥルナーリア",
-   "dam": "リスグラシュー",
-   "prize": 7800000,
-   "races": [
-    {
-     "date": "2026-10-24",
-     "race": "東京 アルテミスS（GIII）",
-     "finish": "8着",
-     "pop": 2,
-     "raceId": "202605040811",
-     "jra": "pw01sde1005202604081120261024/C6"
+      "name": "ミッドナイトフレア",
+      "owner": "コージマン",
+      "sire": "ポエティックフレア",
+      "dam": "ノチェブランカ",
+      "prize": 0,
+      "races": [
+        {
+          "date": "2026-07-05",
+          "race": "福島 2歳新馬",
+          "finish": "6着",
+          "pop": 3,
+          "raceId": "202603020405",
+          "jra": "pw01sde1003202602040520260705/D4"
+        }
+      ],
+      "netkeibaId": "2024106494",
+      "status": {
+        "label": "抹消",
+        "note": "JRA登録抹消",
+        "source": "netkeiba",
+        "checkedAt": "2026-12-10",
+        "url": "https://db.netkeiba.com/horse/2024106494/"
+      }
     },
     {
-     "date": "2026-09-06",
-     "race": "阪神 2歳新馬",
-     "finish": "1着",
-     "pop": 2,
-     "raceId": "202609040205",
-     "jra": "pw01sde1009202604020520260906/BF"
+      "name": "カマラデロボス",
+      "owner": "コージマン",
+      "sire": "リオンディーズ",
+      "dam": "ロカ",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106748"
+    },
+    {
+      "name": "ラニアケア",
+      "owner": "コージマン",
+      "sire": "キタサンブラック",
+      "dam": "サザンスターズ",
+      "prize": 1500000,
+      "races": [
+        {
+          "date": "2026-11-01",
+          "race": "東京 2歳未勝利",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202605041103",
+          "jra": "pw01sde1005202604110320261101/59"
+        },
+        {
+          "date": "2026-10-11",
+          "race": "東京 2歳新馬",
+          "finish": "6着",
+          "pop": 1,
+          "raceId": "202605040405",
+          "jra": "pw01sde1005202604040520261011/EB"
+        }
+      ],
+      "netkeibaId": "2024105859"
+    },
+    {
+      "name": "フロムザブルー",
+      "owner": "コージマン",
+      "sire": "マカヒキ",
+      "dam": "デロングスター",
+      "formerName": "母デロングスター24",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024105962"
+    },
+    {
+      "name": "アルデオリエンス",
+      "owner": "だーはまww",
+      "sire": "キタサンブラック",
+      "dam": "エトワール2",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-11-22",
+          "race": "京都 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202608050605",
+          "jra": "pw01sde1008202605060520261122/72"
+        }
+      ],
+      "netkeibaId": "2024107148"
+    },
+    {
+      "name": "ジャスティンモナコ",
+      "owner": "だーはまww",
+      "sire": "キタサンブラック",
+      "dam": "アントパール",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024104316"
+    },
+    {
+      "name": "ジュンキング",
+      "owner": "だーはまww",
+      "sire": "キタサンブラック",
+      "dam": "ジャウスター",
+      "prize": 1200000,
+      "races": [
+        {
+          "date": "2026-10-04",
+          "race": "京都 2歳新馬",
+          "finish": "4着",
+          "pop": 1,
+          "raceId": "202608040205",
+          "jra": "pw01sde1008202604020520261004/C0"
+        }
+      ],
+      "netkeibaId": "2024106382"
+    },
+    {
+      "name": "セントベルナール",
+      "owner": "だーはまww",
+      "sire": "キズナ",
+      "dam": "ヴォーセル",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106211"
+    },
+    {
+      "name": "フェニックスロール",
+      "owner": "だーはまww",
+      "sire": "コントレイル",
+      "dam": "コスモポリタンクイーン",
+      "prize": 7100000,
+      "races": [
+        {
+          "date": "2026-11-14",
+          "race": "東京2R 2歳未勝利",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605050302",
+          "jra": "pw01sde1005202605030220261114/3C"
+        },
+        {
+          "date": "2026-10-24",
+          "race": "東京 2歳新馬",
+          "finish": "4着",
+          "pop": 1,
+          "raceId": "202605040805",
+          "jra": "pw01sde1005202604080520261024/48"
+        }
+      ],
+      "netkeibaId": "2024106308"
+    },
+    {
+      "name": "ブレイクガール",
+      "owner": "だーはまww",
+      "sire": "キズナ",
+      "dam": "ラッキーダイム",
+      "prize": 9500000,
+      "races": [
+        {
+          "date": "2026-10-25",
+          "race": "京都 萩ステークス",
+          "finish": "7着",
+          "pop": 2,
+          "raceId": "202608040909",
+          "jra": "pw01sde1008202604090920261025/2A"
+        },
+        {
+          "date": "2026-09-13",
+          "race": "阪神 2歳未勝利",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202609040402",
+          "jra": "pw01sde1009202604040220260913/A9"
+        },
+        {
+          "date": "2026-07-18",
+          "race": "小倉 2歳未勝利",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202610020702",
+          "jra": "pw01sde1010202602070220260718/EA"
+        },
+        {
+          "date": "2026-06-21",
+          "race": "阪神 2歳新馬",
+          "finish": "4着",
+          "pop": 2,
+          "raceId": "202609030605",
+          "jra": "pw01sde1009202603060520260621/EC"
+        }
+      ],
+      "netkeibaId": "2024106674"
+    },
+    {
+      "name": "ベラジオパンテーラ",
+      "owner": "だーはまww",
+      "sire": "キズナ",
+      "dam": "ダイワダッチェス",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024107026"
+    },
+    {
+      "name": "メアグローリア",
+      "owner": "だーはまww",
+      "sire": "サリオス",
+      "dam": "アンティフォナ",
+      "prize": 4600000,
+      "races": [
+        {
+          "date": "2026-07-26",
+          "race": "中京 2歳未勝利",
+          "finish": "3着",
+          "pop": 1,
+          "raceId": "202607020201",
+          "jra": "pw01sde1007202602020120260726/B3"
+        },
+        {
+          "date": "2026-06-13",
+          "race": "阪神 2歳新馬",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202609030305",
+          "jra": "pw01sde1009202603030520260613/B3"
+        }
+      ],
+      "netkeibaId": "2024106969"
+    },
+    {
+      "name": "ラガリーガ",
+      "owner": "だーはまww",
+      "sire": "キズナ",
+      "dam": "ラサルダン",
+      "prize": 5900000,
+      "races": [
+        {
+          "date": "2026-10-17",
+          "race": "東京 アイビーS",
+          "finish": "7着",
+          "pop": 3,
+          "raceId": "202605040609",
+          "jra": "pw01sde1005202604060920261017/13"
+        },
+        {
+          "date": "2026-08-09",
+          "race": "新潟 2歳未勝利",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202604020601",
+          "jra": "pw01sde1004202602060120260809/9F"
+        },
+        {
+          "date": "2026-06-21",
+          "race": "東京 2歳新馬",
+          "finish": "8着",
+          "pop": 1,
+          "raceId": "202605030605",
+          "jra": "pw01sde1005202603060520260621/C4"
+        }
+      ],
+      "netkeibaId": "2024106670"
+    },
+    {
+      "name": "レジューノワール",
+      "owner": "だーはまww",
+      "sire": "キタサンブラック",
+      "dam": "アーモンドアイ",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-11-29",
+          "race": "東京 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605050806",
+          "jra": "pw01sde1005202605080620261129/5A"
+        }
+      ],
+      "netkeibaId": "2024106164"
+    },
+    {
+      "name": "ウィクフォード",
+      "owner": "うのやん",
+      "sire": "キタサンブラック",
+      "dam": "ウィクトーリア",
+      "prize": 3690000,
+      "races": [
+        {
+          "date": "2026-10-03",
+          "race": "京都 2歳未勝利",
+          "finish": "5着",
+          "pop": 2,
+          "raceId": "202608040102",
+          "jra": "pw01sde1008202604010220261003/71"
+        },
+        {
+          "date": "2026-07-12",
+          "race": "福島 2歳新馬",
+          "finish": "2着",
+          "pop": 2,
+          "raceId": "202603020605",
+          "jra": "pw01sde1003202602060520260712/DD"
+        }
+      ],
+      "netkeibaId": "2024106183"
+    },
+    {
+      "name": "ヴェルバーニア",
+      "owner": "うのやん",
+      "sire": "キタサンブラック",
+      "dam": "アドマイヤローザ",
+      "prize": 5000000,
+      "races": [
+        {
+          "date": "2026-10-25",
+          "race": "東京 2歳未勝利",
+          "finish": "3着",
+          "pop": 1,
+          "raceId": "202605040902",
+          "jra": "pw01sde1005202604090220261025/59"
+        },
+        {
+          "date": "2026-10-11",
+          "race": "東京 2歳未勝利",
+          "finish": "3着",
+          "pop": 1,
+          "raceId": "202605040403",
+          "jra": "pw01sde1005202604040320261011/81"
+        },
+        {
+          "date": "2026-07-19",
+          "race": "福島 2歳新馬",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202603020805",
+          "jra": "pw01sde1003202602080520260719/EE"
+        }
+      ],
+      "netkeibaId": "2024106139",
+      "status": {
+        "label": "抹消",
+        "note": "JRA登録抹消",
+        "source": "netkeiba",
+        "checkedAt": "2026-12-10",
+        "url": "https://db.netkeiba.com/horse/2024106139/"
+      }
+    },
+    {
+      "name": "キューティボンド",
+      "owner": "うのやん",
+      "sire": "サートゥルナーリア",
+      "dam": "コーステッド",
+      "prize": 13800000,
+      "races": [
+        {
+          "date": "2026-11-14",
+          "race": "京都 デイリー杯2歳S（GII）",
+          "finish": "4着",
+          "pop": 2,
+          "raceId": "202608050311",
+          "jra": "pw01sde1008202605031120261114/B7"
+        },
+        {
+          "date": "2026-10-10",
+          "race": "京都 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202608040305",
+          "jra": "pw01sde1008202604030520261010/99"
+        }
+      ],
+      "netkeibaId": "2024106316",
+      "status": {
+        "label": "放牧",
+        "note": "デイリー杯2歳S後に放牧、年内は使わない予定",
+        "source": "デイリースポーツ",
+        "checkedAt": "2026-12-10",
+        "url": "https://www.daily.co.jp/umaya/news/2026/11/18/0021045374.shtml"
+      }
+    },
+    {
+      "name": "ジーティーギャング",
+      "owner": "うのやん",
+      "sire": "キタサンブラック",
+      "dam": "セリエンホルデ",
+      "prize": 2000000,
+      "races": [
+        {
+          "date": "2026-12-05",
+          "race": "阪神 2歳未勝利",
+          "finish": "7着",
+          "pop": 3,
+          "raceId": "202609050104",
+          "jra": "pw01sde1009202605010420261205/C6"
+        },
+        {
+          "date": "2026-10-04",
+          "race": "京都 2歳新馬",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202608040205",
+          "jra": "pw01sde1008202604020520261004/C0"
+        }
+      ],
+      "netkeibaId": "2024106422"
+    },
+    {
+      "name": "ジャンゴッド",
+      "owner": "うのやん",
+      "sire": "キタサンブラック",
+      "dam": "マーゴットディド",
+      "prize": 5990000,
+      "races": [
+        {
+          "date": "2026-12-05",
+          "race": "中京 2歳未勝利",
+          "finish": "3着",
+          "pop": 4,
+          "raceId": "202607040104",
+          "jra": "pw01sde1007202604010420261205/01"
+        },
+        {
+          "date": "2026-11-21",
+          "race": "京都 2歳未勝利",
+          "finish": "3着",
+          "pop": 3,
+          "raceId": "202608050504",
+          "jra": "pw01sde1008202605050420261121/8D"
+        },
+        {
+          "date": "2026-10-10",
+          "race": "京都 2歳未勝利",
+          "finish": "2着",
+          "pop": 5,
+          "raceId": "202608040303",
+          "jra": "pw01sde1008202604030320261010/2F"
+        },
+        {
+          "date": "2026-10-04",
+          "race": "京都 2歳未勝利",
+          "finish": "5着",
+          "pop": 3,
+          "raceId": "202608040202",
+          "jra": "pw01sde1008202604020220261004/A1"
+        },
+        {
+          "date": "2026-07-05",
+          "race": "小倉 2歳新馬",
+          "finish": "8着",
+          "pop": 1,
+          "raceId": "202610020405",
+          "jra": "pw01sde1010202602040520260705/1F"
+        }
+      ],
+      "netkeibaId": "2024106624"
+    },
+    {
+      "name": "タクティシアン",
+      "owner": "うのやん",
+      "sire": "サリオス",
+      "dam": "モルジアナ",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-10-18",
+          "race": "東京 2歳1勝クラス",
+          "finish": "6着",
+          "pop": 2,
+          "raceId": "202605040706",
+          "jra": "pw01sde1005202604070620261018/24"
+        },
+        {
+          "date": "2026-06-21",
+          "race": "東京 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605030604",
+          "jra": "pw01sde1005202603060420260621/0F"
+        }
+      ],
+      "netkeibaId": "2024106657"
+    },
+    {
+      "name": "プロテウス",
+      "owner": "うのやん",
+      "sire": "キタサンブラック",
+      "dam": "アットザシーサイド",
+      "prize": 1200000,
+      "races": [
+        {
+          "date": "2026-08-23",
+          "race": "新潟 2歳新馬",
+          "finish": "4着",
+          "pop": 4,
+          "raceId": "202604030202",
+          "jra": "pw01sde1004202603020220260823/FF"
+        }
+      ],
+      "netkeibaId": "2024105729"
+    },
+    {
+      "name": "ベルコート",
+      "owner": "うのやん",
+      "sire": "サートゥルナーリア",
+      "dam": "ウェイヴェルアベニュー",
+      "prize": 2000000,
+      "races": [
+        {
+          "date": "2026-08-02",
+          "race": "中京 2歳新馬",
+          "finish": "3着",
+          "pop": 3,
+          "raceId": "202607020403",
+          "jra": "pw01sde1007202602040320260802/D6"
+        }
+      ],
+      "netkeibaId": "2024106187"
+    },
+    {
+      "name": "ラトナジャーラ",
+      "owner": "うのやん",
+      "sire": "サートゥルナーリア",
+      "dam": "シンハライト",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106366"
+    },
+    {
+      "name": "クロワゼレドワ",
+      "owner": "うのやん",
+      "sire": "キタサンブラック",
+      "dam": "ブラインドラック",
+      "formerName": "ブラインドラックの24",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106923"
+    },
+    {
+      "name": "エリカプロヴァンス",
+      "owner": "武yan",
+      "sire": "キタサンブラック",
+      "dam": "チェロキーメイドン",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024104337"
+    },
+    {
+      "name": "キトゥンズクラフト",
+      "owner": "武yan",
+      "sire": "オルフェーヴル",
+      "dam": "ダンスウィズキトゥン",
+      "prize": 8940000,
+      "races": [
+        {
+          "date": "2026-11-15",
+          "race": "京都9R 黄菊賞",
+          "finish": "5着",
+          "pop": 3,
+          "raceId": "202608050409",
+          "jra": "pw01sde1008202605040920261115/3D"
+        },
+        {
+          "date": "2026-08-23",
+          "race": "中京 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202607030202",
+          "jra": "pw01sde1007202603020220260823/DD"
+        }
+      ],
+      "netkeibaId": "2024107027"
+    },
+    {
+      "name": "クロダテ",
+      "owner": "武yan",
+      "sire": "キタサンブラック",
+      "dam": "ファッショニスタ",
+      "prize": 11400000,
+      "races": [
+        {
+          "date": "2026-11-28",
+          "race": "東京 2歳未勝利",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605050702",
+          "jra": "pw01sde1005202605070220261128/56"
+        },
+        {
+          "date": "2026-11-14",
+          "race": "東京3R 2歳未勝利",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202605050303",
+          "jra": "pw01sde1005202605030320261114/F1"
+        },
+        {
+          "date": "2026-07-04",
+          "race": "福島 2歳新馬",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202603020306",
+          "jra": "pw01sde1003202602030620260704/59"
+        }
+      ],
+      "netkeibaId": "2024100686"
+    },
+    {
+      "name": "シェーンリヒト",
+      "owner": "武yan",
+      "sire": "エフフォーリア",
+      "dam": "シェーングランツ",
+      "prize": 7900000,
+      "races": [
+        {
+          "date": "2026-11-08",
+          "race": "東京3R 2歳未勝利",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605050203",
+          "jra": "pw01sde1005202605020320261108/18"
+        },
+        {
+          "date": "2026-08-01",
+          "race": "新潟 2歳新馬",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202604020302",
+          "jra": "pw01sde1004202602030220260801/13"
+        }
+      ],
+      "netkeibaId": "2024105874",
+      "status": {
+        "label": "放牧",
+        "note": "山元トレセンへ放牧、次は年明けの予定",
+        "source": "デイリースポーツ",
+        "checkedAt": "2026-12-10",
+        "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
+      }
+    },
+    {
+      "name": "スタニスラス",
+      "owner": "武yan",
+      "sire": "キタサンブラック",
+      "dam": "マルシュロレーヌ",
+      "prize": 5500000,
+      "races": [
+        {
+          "date": "2026-11-21",
+          "race": "京都 2歳未勝利",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202608050502",
+          "jra": "pw01sde1008202605050220261121/23"
+        },
+        {
+          "date": "2026-11-07",
+          "race": "京都6R 2歳新馬",
+          "finish": "2着",
+          "pop": 3,
+          "raceId": "202608050106",
+          "jra": "pw01sde1008202605010620261107/E5"
+        }
+      ],
+      "netkeibaId": "2024106622"
+    },
+    {
+      "name": "ヒシレガシー",
+      "owner": "武yan",
+      "sire": "キタサンブラック",
+      "dam": "ラビットラン",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106063"
+    },
+    {
+      "name": "ポーラールート",
+      "owner": "武yan",
+      "sire": "キタサンブラック",
+      "dam": "ジェットセッティング",
+      "prize": 0,
+      "races": [
+        {
+          "date": "2026-12-06",
+          "race": "阪神 2歳未勝利",
+          "finish": "11着",
+          "pop": 4,
+          "raceId": "202609050203",
+          "jra": "pw01sde1009202605020320261206/41"
+        },
+        {
+          "date": "2026-09-05",
+          "race": "札幌 2歳新馬",
+          "finish": "8着",
+          "pop": 1,
+          "raceId": "202601020505",
+          "jra": "pw01sde1001202602050520260905/A9"
+        }
+      ],
+      "netkeibaId": "2024106379"
+    },
+    {
+      "name": "母フューチャーベース24",
+      "owner": "武yan",
+      "sire": "ポエティックフレア",
+      "dam": "フューチャーベース",
+      "provisional": true,
+      "prize": 0,
+      "netkeibaId": "2024106009",
+      "races": []
+    },
+    {
+      "name": "ログポーズ",
+      "owner": "武yan",
+      "sire": "キタサンブラック",
+      "dam": "プティフォリー",
+      "formerName": "母プティフォリー24",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106564"
+    },
+    {
+      "name": "マルケジーナ",
+      "owner": "武yan",
+      "sire": "キタサンブラック",
+      "dam": "マルケッサ",
+      "formerName": "母マルケッサ24",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106620"
+    },
+    {
+      "name": "イルリサット",
+      "owner": "みっつんペーパー",
+      "sire": "キズナ",
+      "dam": "アエロリット",
+      "prize": 3100000,
+      "races": [
+        {
+          "date": "2026-08-30",
+          "race": "札幌 2歳新馬",
+          "finish": "2着",
+          "pop": 2,
+          "raceId": "202601020405",
+          "jra": "pw01sde1001202602040520260830/18"
+        }
+      ],
+      "netkeibaId": "2024106115"
+    },
+    {
+      "name": "エターナルバラード",
+      "owner": "みっつんペーパー",
+      "sire": "ロードカナロア",
+      "dam": "バラーディスト",
+      "prize": 0,
+      "races": [
+        {
+          "date": "2026-11-07",
+          "race": "東京 2歳未勝利",
+          "finish": "8着",
+          "pop": 3,
+          "raceId": "202605050103",
+          "jra": "pw01sde1005202605010320261107/E8"
+        },
+        {
+          "date": "2026-09-27",
+          "race": "阪神 2歳新馬",
+          "finish": "8着",
+          "pop": 1,
+          "raceId": "202609040905",
+          "jra": "pw01sde1009202604090520260927/55"
+        }
+      ],
+      "netkeibaId": "2024106505"
+    },
+    {
+      "name": "オールシティキング",
+      "owner": "みっつんペーパー",
+      "sire": "Flightline",
+      "dam": "セルフレスリー",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106425"
+    },
+    {
+      "name": "ダイナマイク",
+      "owner": "みっつんペーパー",
+      "sire": "キタサンブラック",
+      "dam": "シンプリーラヴィシング",
+      "prize": 2090000,
+      "races": [
+        {
+          "date": "2026-09-27",
+          "race": "阪神 2歳未勝利",
+          "finish": "4着",
+          "pop": 2,
+          "raceId": "202609040904",
+          "jra": "pw01sde1009202604090420260927/A0"
+        },
+        {
+          "date": "2026-06-14",
+          "race": "阪神 2歳新馬",
+          "finish": "4着",
+          "pop": 1,
+          "raceId": "202609030405",
+          "jra": "pw01sde1009202603040520260614/E3"
+        }
+      ],
+      "netkeibaId": "2024106368"
+    },
+    {
+      "name": "ハッピーダイフゴー",
+      "owner": "みっつんペーパー",
+      "sire": "キズナ",
+      "dam": "リリーズキャンドル",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106704"
+    },
+    {
+      "name": "ホウオウモノポリー",
+      "owner": "みっつんペーパー",
+      "sire": "キズナ",
+      "dam": "インカーヴィル",
+      "prize": 9600000,
+      "races": [
+        {
+          "date": "2026-10-17",
+          "race": "東京 アイビーS（L）",
+          "finish": "5着",
+          "pop": 6,
+          "raceId": "202605040609",
+          "jra": "pw01sde1005202604060920261017/13"
+        },
+        {
+          "date": "2026-08-01",
+          "race": "新潟 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202604020302",
+          "jra": "pw01sde1004202602030220260801/13"
+        }
+      ],
+      "netkeibaId": "2024106175"
+    },
+    {
+      "name": "マルスレジーナ",
+      "owner": "みっつんペーパー",
+      "sire": "サートゥルナーリア",
+      "dam": "マルシアーノ",
+      "prize": 2380000,
+      "races": [
+        {
+          "date": "2026-12-05",
+          "race": "中山 2歳未勝利",
+          "finish": "5着",
+          "pop": 2,
+          "raceId": "202606050102",
+          "jra": "pw01sde1006202605010220261205/7E"
+        },
+        {
+          "date": "2026-10-12",
+          "race": "東京 2歳未勝利",
+          "finish": "5着",
+          "pop": 1,
+          "raceId": "202605040503",
+          "jra": "pw01sde1005202604050320261012/B1"
+        },
+        {
+          "date": "2026-08-16",
+          "race": "新潟 2歳新馬",
+          "finish": "4着",
+          "pop": 1,
+          "raceId": "202604020804",
+          "jra": "pw01sde1004202602080420260816/C7"
+        }
+      ],
+      "netkeibaId": "2024106621"
+    },
+    {
+      "name": "リボンロード",
+      "owner": "みっつんペーパー",
+      "sire": "リオンディーズ",
+      "dam": "ジュベルアリ",
+      "prize": 6680000,
+      "races": [
+        {
+          "date": "2026-12-06",
+          "race": "中山 2歳未勝利",
+          "finish": "1着",
+          "pop": 3,
+          "raceId": "202606050203",
+          "jra": "pw01sde1006202605020320261206/63"
+        },
+        {
+          "date": "2026-08-15",
+          "race": "新潟 2歳新馬",
+          "finish": "5着",
+          "pop": 1,
+          "raceId": "202604020703",
+          "jra": "pw01sde1004202602070320260815/E2"
+        }
+      ],
+      "netkeibaId": "2024107154"
+    },
+    {
+      "name": "レッジェランツァ",
+      "owner": "みっつんペーパー",
+      "sire": "シスキン",
+      "dam": "エレヴァテッツァ",
+      "prize": 1200000,
+      "races": [
+        {
+          "date": "2026-10-10",
+          "race": "東京 2歳未勝利",
+          "finish": "7着",
+          "pop": 4,
+          "raceId": "202605040303",
+          "jra": "pw01sde1005202604030320261010/51"
+        },
+        {
+          "date": "2026-06-28",
+          "race": "福島 2歳新馬",
+          "finish": "4着",
+          "pop": 1,
+          "raceId": "202603020205",
+          "jra": "pw01sde1003202602020520260628/5E"
+        }
+      ],
+      "netkeibaId": "2024106982"
+    },
+    {
+      "name": "エムズビヨンド",
+      "owner": "みっつんペーパー",
+      "sire": "キタサンブラック",
+      "dam": "モシーン",
+      "formerName": "母モシーン24",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106655"
+    },
+    {
+      "name": "エウゲニオス",
+      "owner": "しとだ",
+      "sire": "エフフォーリア",
+      "dam": "ローズノーブル",
+      "prize": 3100000,
+      "races": [
+        {
+          "date": "2026-11-08",
+          "race": "東京5R 2歳新馬",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202605050205",
+          "jra": "pw01sde1005202605020520261108/82"
+        }
+      ],
+      "netkeibaId": "2024106757"
+    },
+    {
+      "name": "エクアトーレ",
+      "owner": "しとだ",
+      "sire": "キタサンブラック",
+      "dam": "シャトーブランシュ",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-10-31",
+          "race": "東京5R 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605041005",
+          "jra": "pw01sde1005202604100520261031/E3"
+        }
+      ],
+      "netkeibaId": "2024106349",
+      "status": {
+        "label": "故障",
+        "note": "右前脚の骨折で全治6カ月以上（シルク発表）",
+        "source": "デイリースポーツ",
+        "checkedAt": "2026-12-10",
+        "url": "https://www.daily.co.jp/umaya/news/2026/11/04/0021000059.shtml"
+      }
+    },
+    {
+      "name": "ククイプカ",
+      "owner": "しとだ",
+      "sire": "マカヒキ",
+      "dam": "アパパネ",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106142"
+    },
+    {
+      "name": "ジェニスタ",
+      "owner": "しとだ",
+      "sire": "サートゥルナーリア",
+      "dam": "キラーグレイシス",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106266"
+    },
+    {
+      "name": "スターリーフライト",
+      "owner": "しとだ",
+      "sire": "コントレイル",
+      "dam": "ヤングスター",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024106663"
+    },
+    {
+      "name": "スプレマレイナ",
+      "owner": "しとだ",
+      "sire": "モーリス",
+      "dam": "グランアレグリア",
+      "prize": 3100000,
+      "races": [
+        {
+          "date": "2026-11-14",
+          "race": "東京6R 2歳新馬",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202605050306",
+          "jra": "pw01sde1005202605030620261114/10"
+        }
+      ],
+      "netkeibaId": "2024106297"
+    },
+    {
+      "name": "ダノンデスティニー",
+      "owner": "しとだ",
+      "sire": "キタサンブラック",
+      "dam": "コンヴィクション2",
+      "prize": 2000000,
+      "races": [
+        {
+          "date": "2026-11-08",
+          "race": "京都5R 2歳新馬",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202608050205",
+          "jra": "pw01sde1008202605020520261108/60"
+        }
+      ],
+      "netkeibaId": "2024106313"
+    },
+    {
+      "name": "ドラゴンバルド",
+      "owner": "しとだ",
+      "sire": "コントレイル",
+      "dam": "メチャコルタ",
+      "prize": 12400000,
+      "races": [
+        {
+          "date": "2026-11-28",
+          "race": "京都 京都2歳S（GIII）",
+          "finish": "7着",
+          "pop": 2,
+          "raceId": "202608050711",
+          "jra": "pw01sde1008202605071120261128/D1"
+        },
+        {
+          "date": "2026-10-10",
+          "race": "京都 紫菊賞",
+          "finish": "2着",
+          "pop": 1,
+          "raceId": "202608040308",
+          "jra": "pw01sde1008202604030820261010/B8"
+        },
+        {
+          "date": "2026-08-09",
+          "race": "中京 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202607020603",
+          "jra": "pw01sde1007202602060320260809/E7"
+        }
+      ],
+      "netkeibaId": "2024106649"
+    },
+    {
+      "name": "プルヴィナル",
+      "owner": "しとだ",
+      "sire": "モーリス",
+      "dam": "クルミナル",
+      "prize": 39800000,
+      "races": [
+        {
+          "date": "2026-10-24",
+          "race": "東京 アルテミスS（GIII）",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605040811",
+          "jra": "pw01sde1005202604081120261024/C6"
+        },
+        {
+          "date": "2026-09-19",
+          "race": "中山 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202606040505",
+          "jra": "pw01sde1006202604050520260919/CB"
+        }
+      ],
+      "netkeibaId": "2024106287"
+    },
+    {
+      "name": "ラッキースパークル",
+      "owner": "しとだ",
+      "sire": "エピファネイア",
+      "dam": "ラッキーライラック",
+      "prize": 2000000,
+      "races": [
+        {
+          "date": "2026-06-28",
+          "race": "福島 2歳新馬",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202603020205",
+          "jra": "pw01sde1003202602020520260628/5E"
+        }
+      ],
+      "netkeibaId": "2024106675"
+    },
+    {
+      "name": "アスクレコードモア",
+      "owner": "カノン3476",
+      "sire": "エピファネイア",
+      "dam": "カリーナミア",
+      "prize": 0,
+      "races": [],
+      "netkeibaId": "2024105811"
+    },
+    {
+      "name": "エルドボルグ",
+      "owner": "カノン3476",
+      "sire": "キタサンブラック",
+      "dam": "コンサートホール",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-07-12",
+          "race": "小倉 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202610020605",
+          "jra": "pw01sde1010202602060520260712/28"
+        }
+      ],
+      "netkeibaId": "2024106314",
+      "status": {
+        "label": "故障",
+        "note": "右前脚膝の橈骨遠位端骨折・全治6カ月以上（東スポ杯2歳S回避後に判明）",
+        "source": "デイリースポーツ",
+        "checkedAt": "2026-12-10",
+        "url": "https://www.daily.co.jp/umaya/news/2026/11/13/0021028009.shtml"
+      }
+    },
+    {
+      "name": "オンユアマークス",
+      "owner": "カノン3476",
+      "sire": "キズナ",
+      "dam": "トレンドハンター",
+      "prize": 47900000,
+      "races": [
+        {
+          "date": "2026-11-23",
+          "race": "東京 東スポ杯2歳S（GII）",
+          "finish": "1着",
+          "pop": 6,
+          "raceId": "202605050611",
+          "jra": "pw01sde1005202605061120261123/CF"
+        },
+        {
+          "date": "2026-10-11",
+          "race": "京都 2歳未勝利",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202608040402",
+          "jra": "pw01sde1008202604040220261011/AA"
+        },
+        {
+          "date": "2026-06-14",
+          "race": "阪神 2歳新馬",
+          "finish": "3着",
+          "pop": 2,
+          "raceId": "202609030405",
+          "jra": "pw01sde1009202603040520260614/E3"
+        }
+      ],
+      "netkeibaId": "2024104698"
+    },
+    {
+      "name": "チェスティーノ",
+      "owner": "カノン3476",
+      "sire": "エフフォーリア",
+      "dam": "チェッキーノ",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-08-30",
+          "race": "新潟 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202604030404",
+          "jra": "pw01sde1004202603040420260830/72"
+        }
+      ],
+      "netkeibaId": "2024106452"
+    },
+    {
+      "name": "チャランダマルツ",
+      "owner": "カノン3476",
+      "sire": "サートゥルナーリア",
+      "dam": "マイエンフェルト",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-07-19",
+          "race": "福島 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202603020806",
+          "jra": "pw01sde1003202602080620260719/A3"
+        }
+      ],
+      "netkeibaId": "2024106609"
+    },
+    {
+      "name": "トゥーレジット",
+      "owner": "カノン3476",
+      "sire": "シスキン",
+      "dam": "レネットグルーヴ",
+      "prize": 3100000,
+      "races": [
+        {
+          "date": "2026-08-02",
+          "race": "中京 2歳新馬",
+          "finish": "2着",
+          "pop": 2,
+          "raceId": "202607020403",
+          "jra": "pw01sde1007202602040320260802/D6"
+        }
+      ],
+      "netkeibaId": "2024106741"
+    },
+    {
+      "name": "ノヴァルクス",
+      "owner": "カノン3476",
+      "sire": "エフフォーリア",
+      "dam": "ブランノワール",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-10-25",
+          "race": "東京 2歳新馬",
+          "finish": "1着",
+          "pop": 1,
+          "raceId": "202605040905",
+          "jra": "pw01sde1005202604090520261025/78"
+        }
+      ],
+      "netkeibaId": "2024106557"
+    },
+    {
+      "name": "フォーセブンライズ",
+      "owner": "カノン3476",
+      "sire": "Kingman",
+      "dam": "ドリームローパー",
+      "prize": 0,
+      "races": [
+        {
+          "date": "2026-11-15",
+          "race": "京都 2歳新馬",
+          "finish": "9着",
+          "pop": 2,
+          "raceId": "202608050405",
+          "jra": "pw01sde1008202605040520261115/69"
+        }
+      ],
+      "netkeibaId": "2024106489"
+    },
+    {
+      "name": "リスグロワール",
+      "owner": "カノン3476",
+      "sire": "サートゥルナーリア",
+      "dam": "リスグラシュー",
+      "prize": 7800000,
+      "races": [
+        {
+          "date": "2026-10-24",
+          "race": "東京 アルテミスS（GIII）",
+          "finish": "8着",
+          "pop": 2,
+          "raceId": "202605040811",
+          "jra": "pw01sde1005202604081120261024/C6"
+        },
+        {
+          "date": "2026-09-06",
+          "race": "阪神 2歳新馬",
+          "finish": "1着",
+          "pop": 2,
+          "raceId": "202609040205",
+          "jra": "pw01sde1009202604020520260906/BF"
+        }
+      ],
+      "netkeibaId": "2024106690"
+    },
+    {
+      "name": "レイデアルマス",
+      "owner": "カノン3476",
+      "sire": "ドレフォン",
+      "dam": "タッチングスピーチ",
+      "prize": 890000,
+      "races": [
+        {
+          "date": "2026-11-23",
+          "race": "東京 2歳未勝利",
+          "finish": "4着",
+          "pop": 4,
+          "raceId": "202605050604",
+          "jra": "pw01sde1005202605060420261123/9C"
+        },
+        {
+          "date": "2026-10-03",
+          "race": "京都 2歳未勝利",
+          "finish": "9着",
+          "pop": 7,
+          "raceId": "202608040102",
+          "jra": "pw01sde1008202604010220261003/71"
+        },
+        {
+          "date": "2026-08-29",
+          "race": "中京 2歳未勝利",
+          "finish": "9着",
+          "pop": 4,
+          "raceId": "202607030301",
+          "jra": "pw01sde1007202603030120260829/09"
+        },
+        {
+          "date": "2026-06-21",
+          "race": "東京 2歳新馬",
+          "finish": "11着",
+          "pop": 3,
+          "raceId": "202605030605",
+          "jra": "pw01sde1005202603060520260621/C4"
+        }
+      ],
+      "netkeibaId": "2024106436"
     }
-   ],
-   "netkeibaId": "2024106690"
-  },
-  {
-   "name": "レイデアルマス",
-   "owner": "カノン3476",
-   "sire": "ドレフォン",
-   "dam": "タッチングスピーチ",
-   "prize": 890000,
-   "races": [
-    {
-     "date": "2026-11-23",
-     "race": "東京 2歳未勝利",
-     "finish": "4着",
-     "pop": 4,
-     "raceId": "202605050604",
-     "jra": "pw01sde1005202605060420261123/9C"
-    },
-    {
-     "date": "2026-10-03",
-     "race": "京都 2歳未勝利",
-     "finish": "9着",
-     "pop": 7,
-     "raceId": "202608040102",
-     "jra": "pw01sde1008202604010220261003/71"
-    },
-    {
-     "date": "2026-08-29",
-     "race": "中京 2歳未勝利",
-     "finish": "9着",
-     "pop": 4,
-     "raceId": "202607030301",
-     "jra": "pw01sde1007202603030120260829/09"
-    },
-    {
-     "date": "2026-06-21",
-     "race": "東京 2歳新馬",
-     "finish": "11着",
-     "pop": 3,
-     "raceId": "202605030605",
-     "jra": "pw01sde1005202603060520260621/C4"
-    }
-   ],
-   "netkeibaId": "2024106436"
-  }
- ]
+  ]
 }
