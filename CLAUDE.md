@@ -7,11 +7,13 @@
 - `index.html` — 画面。`data.json` を読んで表示するだけ。
 - `data.json` — すべてのデータ。
 - `tools/pog.py` — 情報収集ツール（Python 3 標準ライブラリのみ。追加インストール不要）。リポジトリのルートで実行する。
-  - `python3 tools/pog.py results 開始日 終了日` … その期間の netkeiba 結果から指名馬の出走を探して表示（人気・本賞金・raceId・JRA リンクまで）。`--write` を付けると data.json に追加し、本賞金を加算、`updatedAt` を終了日にし、過ぎた出走予定を消す。
-  - `python3 tools/pog.py entries 日付…` … その日の出馬表／特別登録に指名馬がいるか。「出馬表（枠順確定）」なら確定、「登録（枠順前）」なら予定として扱う。
-  - `python3 tools/pog.py status` … 仮名の馬の正式名が決まっていれば data.json の馬名を書き換え、netkeiba の 現役／抹消 と data.json の status を並べて表示。
+  - データ元は **JRA 公式サイト**（`www.jra.go.jp/JRADB/access{S|D|T|V}.html` に cname を POST）。netkeiba はクラウド（GitHub Actions・スマホの Claude）からは 403 で拒否されるため、自動の処理には使わない（拒否を回避する工夫もしない）。
+  - `python3 tools/pog.py results 開始日 終了日` … その期間の JRA 結果から指名馬の出走を探して表示（着順・人気・本賞金・raceId・JRA リンクまで）。JRA の結果ページは「払戻期間内」（約2か月）のみ。`--write` を付けると data.json に追加し、本賞金を加算、`updatedAt` を終了日にし、過ぎた出走予定を消す。
+  - `python3 tools/pog.py entries` … 今週の JRA 出馬表（木曜16時ごろ発表 → 確定）と特別レース登録馬（日曜発表 → 予定）に指名馬がいるかを表示。
+  - `python3 tools/pog.py status` … JRA「競走馬登録・抹消一覧」で、仮名の馬の正式名（父・母で照合）と抹消を確認して data.json に書き込む。Mac なら続けて netkeiba の 現役／抹消 も並べて表示（クラウドでは省略）。
   - `python3 tools/pog.py news 14` … デイリー「うま屋」の直近14日の記事本文から指名馬の記述を抜き出す（次走・故障・放牧の手がかり）。
-  - `python3 tools/pog.py findid 馬名` … netkeiba の馬ID を探す。
+  - `python3 tools/pog.py findid 馬名` … netkeiba の馬ID を探す（Mac のみ）。
+  - `python3 tools/pog.py auto` … 成績・出走予定・馬名・抹消をまとめて自動処理（GitHub Actions が使う）。
   ツールの結果だけで足りないとき（スポニチ・報知・日刊・サンスポ・東スポ、クラブ近況など）は WebSearch で補う。
 
 ## 公開の確認について
@@ -19,9 +21,11 @@
 
 ## 自動更新（GitHub Actions・Mac 不要）
 - `.github/workflows/auto-update.yml` が `python3 tools/pog.py auto` を実行し、変更があれば `main` に push する。
-- 日本時間：土 20:30・日 20:30・月 7:00（成績）、木 19:30・金 19:30（出馬表）。どの回も成績・出走予定（今日から6日先の出馬表／特別登録）・抹消をまとめて確認する。
-  - 出走予定はその週の木曜17時以降に出馬表にあれば「確定」（同じ馬の「予定」は消す）、それより前は「予定」（source "JRA特別登録"）。
-  - 仮名の馬の正式名も確認して書き換える。
+- 日本時間：土 20:30・日 20:30・月 7:00（成績）、木 19:30・金 19:30（出馬表）。どの回も成績・出走予定・馬名・抹消をまとめて確認する（すべて JRA 公式から）。
+  - JRA 出馬表に載った馬は「確定」（同じ馬の「予定」は消す）、特別レース登録馬に載った馬は「予定」（source "JRA特別登録"）。
+  - 仮名の馬は JRA の競走馬登録一覧（父・母で照合）に載ったら正式名に書き換える。抹消は JRA 抹消一覧で確認。
+  - 1つの処理が失敗しても他は続ける。結果は実行ページの Annotations（ログインなしで見られる）に出る。
+  - `tools/` かワークフローを push したときも1回動く（動作確認用）。
   - ニュースからの「予定」と故障・放牧は扱わない（Claude に頼む）。
 - GitHub の「Actions」→「自動更新」→「Run workflow」で手動実行もできる。
 - 自動更新のコミットがあるので、作業前に必ず `git pull` する。
@@ -32,7 +36,8 @@
 
 ## スマホ（クラウドの Claude Code）から作業するとき
 - このリポジトリを直接 clone した状態で動く。作業後は `main` に commit して push すれば公開される（ブランチや PR は作らない）。
-- netkeiba・JRA・デイリーなどに接続できないときは、環境のネットワーク設定が制限されている。ユーザーに「フルアクセス」に変えてもらう。
+- netkeiba はクラウドからは 403 で拒否される（仕様。回避しない）。成績・出走予定・馬名・抹消は `tools/pog.py` が JRA 公式から取るのでクラウドでも動く。故障・放牧・次走はデイリー（`news`）や WebSearch で調べる。
+- JRA・デイリーにも接続できないときは、環境のネットワーク設定が制限されている。
 - 確認なしで commit・push まで進め、最後に変更内容の一覧を報告する。
 
 ## data.json の形
@@ -77,7 +82,7 @@
 - `finish` は「N着」「中止」「取消」「除外」のいずれか。中止は着外に数え、取消・除外は数えない。
 
 ## 「成績を更新して」と頼まれたとき
-1. `updatedAt` の翌日から今日までに、指名馬80頭のうち出走した馬を netkeiba などで調べる。
+1. `updatedAt` の翌日から今日までに、指名馬80頭のうち出走した馬を調べる。基本は `python3 tools/pog.py results 開始日 終了日 --write`（JRA 公式）。以下は手で調べるときの参考（netkeiba は Mac からのみ）。
 2. 新しいレースを `races` の先頭に追加する（同じ日付・レース名が既にあれば追加しない）。人気（`pop`）も入れる。
    - 結果ページ `race.netkeiba.com/race/result.html?race_id=...` の `OddsPeople` が人気、`RaceData02` の「本賞金:」が1〜5着の本賞金。
    - 馬ID が分かっている馬は `db.netkeiba.com/horse/result/<ID>/` の成績表でも確認できる。
@@ -98,6 +103,7 @@
 - `date` が `updatedAt` 以前のものは消す（成績更新で日付を越えたら終わり）。
 
 ### 確定（JRA 出馬表）— 木曜の夕方以降に実施
+0. 基本は `python3 tools/pog.py entries` で確認し、書き込みは自動更新（`auto`）に任せてよい。以下は手で調べるときの参考。
 1. 今週末（土日、祝日開催があればその日も）の netkeiba 出馬表 `race.netkeiba.com/race/shutuba.html?race_id=...` を全レース見て、指名馬80頭の名前を探す（レース一覧は `race.netkeiba.com/top/race_list_sub.html?kaisai_date=YYYYMMDD`）。
 2. 見つかった馬を `type: "確定"` で入れる。`race` は「場+R レース名」。`url` は JRA の出馬表ページ（`accessD.html` 側。分からなければ netkeiba 出馬表の URL でよい）。
 3. その馬の `予定` を消す。
@@ -112,7 +118,7 @@
 
 ### 馬の状態（出走予定を集めるときに一緒に確認）
 - 馬名：仮名（`provisional: true`）の馬は `netkeibaId` で netkeiba に登録済み（名前が決まるまで「母名の2024」と表示）。`python3 tools/pog.py status`（と自動更新の `auto`）が正式名を見つけると、`name` を新しい名前に、`formerName` に仮名を入れ、`provisional` を消し、schedule・info の馬名も書き換え、info に kind "馬名決定" を足す。
-- 抹消：netkeiba の馬ページ `db.netkeiba.com/horse/<ID>/` の `<p class="txt_01">` が「抹消」なら `status.label = "抹消"`（「現役」は問題なし。未登録の馬は性別だけが出る）。
+- 抹消：JRA の抹消一覧（`status`・`auto` が自動で確認）。Mac なら netkeiba の馬ページ `db.netkeiba.com/horse/<ID>/` の `<p class="txt_01">` が「抹消」なら `status.label = "抹消"`（「現役」は問題なし。未登録の馬は性別だけが出る）。
 - 故障・放牧：ニュースや掲示板、クラブの近況で「骨折」「故障」「放牧」「休養」などが出ていれば入れる。`note` に内容、`source`・`checkedAt`・分かれば `url`。
 - 放牧から帰厩した、復帰した、などで状態が終わったら `status` を消し、`info` に kind "復帰" で記録する。
 - status を付けたときも `info` に同じ内容を1件足す。
