@@ -502,7 +502,7 @@ admin.querySelector('.admin-acts').addEventListener('click', e => {
   if (!b) return;
   const extra = document.getElementById('adminExtra').value.trim();
   if (b.dataset.job === 'free' && !extra) { adminMsg.textContent = '追加の条件を入力してください。'; return; }
-  const text = ADMIN_JOBS[b.dataset.job] + (extra ? (b.dataset.job === 'free' ? extra : `\n追加の条件：${extra}`) : '');
+  const text = ADMIN_JOBS[b.dataset.job] + (extra ? (b.dataset.job === 'free' ? extra : `\n追加の条件：${extra}`) : '') + '\n公開して大丈夫なので、確認なしで commit・push まで進めて、最後に変更内容を教えて。';
   const open = () => { location.href = 'https://claude.ai/code'; };
   const fallback = () => {
     adminCopy.hidden = false; adminCopy.value = text; adminCopy.focus(); adminCopy.select();
