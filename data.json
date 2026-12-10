@@ -485,7 +485,7 @@
     "label": "抹消",
     "note": "JRA登録抹消",
     "source": "netkeiba",
-    "checkedAt": "2026-12-07",
+    "checkedAt": "2026-12-10",
     "url": "https://db.netkeiba.com/horse/2024106494/"
    }
   },
@@ -806,7 +806,7 @@
     "label": "抹消",
     "note": "JRA登録抹消",
     "source": "netkeiba",
-    "checkedAt": "2026-12-07",
+    "checkedAt": "2026-12-10",
     "url": "https://db.netkeiba.com/horse/2024106139/"
    }
   },
@@ -1427,7 +1427,7 @@
     "label": "故障",
     "note": "右前脚の骨折で全治6カ月以上（シルク発表）",
     "source": "デイリースポーツ",
-    "checkedAt": "2026-12-07",
+    "checkedAt": "2026-12-10",
     "url": "https://www.daily.co.jp/umaya/news/2026/11/04/0021000059.shtml"
    }
   },
@@ -1597,7 +1597,14 @@
      "jra": "pw01sde1010202602060520260712/28"
     }
    ],
-   "netkeibaId": "2024106314"
+   "netkeibaId": "2024106314",
+   "status": {
+    "label": "故障",
+    "note": "右前脚膝の橈骨遠位端骨折・全治6カ月以上（東スポ杯2歳S回避後に判明）",
+    "source": "デイリースポーツ",
+    "checkedAt": "2026-12-10",
+    "url": "https://www.daily.co.jp/umaya/news/2026/11/13/0021028009.shtml"
+   }
   },
   {
    "name": "オンユアマークス",
