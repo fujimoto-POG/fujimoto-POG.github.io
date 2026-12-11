@@ -59,6 +59,10 @@ header .wrap { position: relative; }
 }
 .admin-acts button.sub { background: var(--cream); color: var(--green); border: 1px solid var(--line); }
 .admin-msg { font-size: 12px; color: var(--green); min-height: 1.4em; }
+.admin-share { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.admin-share .row { display: flex; gap: 8px; }
+.admin-share input { flex: 1; min-width: 0; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; color: var(--fg); background: var(--bg); }
+.admin-share button { appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 0; border-radius: 8px; padding: 8px 14px; background: var(--green); color: var(--cream); white-space: nowrap; }
 .admin-copy { width: 100%; font: inherit; font-size: 12px; border: 1px dashed var(--line); border-radius: 8px; padding: 8px; color: var(--fg2); background: var(--bg); }
 header .wrap { padding-block: calc(env(safe-area-inset-top, 0px) + 18px) 16px; }
 .eyebrow { font-size: 11px; letter-spacing: .14em; color: var(--gold); font-weight: 700; }
@@ -215,6 +219,14 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
     </div>
     <div class="admin-msg" id="adminMsg" aria-live="polite"></div>
     <textarea class="admin-copy" id="adminCopy" readonly hidden></textarea>
+    <div class="admin-share">
+      <label for="siteUrl">閲覧用のURL（だれでも開けます）</label>
+      <div class="row">
+        <input id="siteUrl" type="text" readonly value="https://fujimoto-pog.github.io/">
+        <button type="button" id="siteUrlCopy">コピー</button>
+      </div>
+      <div class="admin-msg" id="siteUrlMsg" aria-live="polite"></div>
+    </div>
   </div>
 </div>
 <nav class="bar">
@@ -558,6 +570,23 @@ admin.querySelector('.admin-acts').addEventListener('click', e => {
     }, fallback);
   } catch (err) { fallback(); }
 });
+
+// ---- 管理: 閲覧用URLをコピー ----
+document.getElementById('siteUrlCopy').addEventListener('click', () => {
+  const input = document.getElementById('siteUrl');
+  const msg = document.getElementById('siteUrlMsg');
+  const done = 'URLをコピーしました。LINEなどに貼り付けて送れます。';
+  const fallback = () => {
+    input.focus(); input.select(); input.setSelectionRange(0, input.value.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    msg.textContent = ok ? done : '自動コピーできませんでした。選択されたURLを長押しでコピーしてください。';
+  };
+  try {
+    navigator.clipboard.writeText(input.value).then(() => { msg.textContent = done; }, fallback);
+  } catch (err) { fallback(); }
+});
+document.getElementById('adminOpen').addEventListener('click', () => { document.getElementById('siteUrlMsg').textContent = ''; });
 
 state.view = viewFromHash();
 fetch('data.json', { cache: 'no-cache' })
