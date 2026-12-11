@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#14473a">
+<meta name="robots" content="noindex, nofollow">
 <title>みんなのPOG改</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +70,21 @@ header .wrap { padding-block: calc(env(safe-area-inset-top, 0px) + 18px) 16px; }
 h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; line-height: 1.25; text-wrap: balance; }
 .meta { margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; }
 .meta b { color: var(--gold); font-weight: 700; margin-right: 6px; }
+.meta .flash { animation: dateFlash 1s ease-out; border-radius: 4px; }
+@keyframes dateFlash {
+  0%, 60% { background: var(--gold); color: var(--green); box-shadow: 0 0 0 3px var(--gold), 0 0 14px 4px var(--gold); }
+  100% { background: transparent; color: inherit; box-shadow: 0 0 0 3px transparent; }
+}
+.news-bg { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(15, 30, 25, .35); transition: opacity .4s; cursor: pointer; }
+.news-bg.out { opacity: 0; }
+.news {
+  background: var(--green); color: var(--cream); border: 3px solid var(--gold); border-radius: 18px;
+  padding: 22px 30px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.3); animation: newsIn .35s ease-out;
+}
+.news .t { font-size: 12px; letter-spacing: .14em; color: var(--gold); font-weight: 700; }
+.news .l { font-size: 30px; font-weight: 900; line-height: 1.35; letter-spacing: .04em; }
+.news .d { font-size: 12px; color: color-mix(in srgb, var(--cream) 70%, transparent); margin-top: 6px; }
+@keyframes newsIn { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .bar {
   position: sticky; top: 0; z-index: 5; background: var(--bg);
@@ -588,6 +604,41 @@ document.getElementById('siteUrlCopy').addEventListener('click', () => {
 });
 document.getElementById('adminOpen').addEventListener('click', () => { document.getElementById('siteUrlMsg').textContent = ''; });
 
+// ---- 更新のお知らせ: 前に開いたときからデータが変わっていたら大きく表示し、更新日を光らせる ----
+function announceUpdates(d) {
+  const h = v => { const t = JSON.stringify(v ?? null); let x = 5381; for (let i = 0; i < t.length; i++) x = (x * 33 + t.charCodeAt(i)) >>> 0; return x.toString(36); };
+  const now = {
+    results: h((d.horses || []).map(x => [x.name, x.prize, x.races])),
+    schedule: h(d.schedule),
+    info: h([d.info, (d.horses || []).map(x => [x.name, x.status])]),
+    updatedAt: d.updatedAt || '', infoUpdatedAt: d.infoUpdatedAt || '',
+  };
+  const KEY = 'pog-seen-v1';
+  let prev = null;
+  try { prev = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+  if (!prev) return;  // はじめて開いた人には出さない
+  const lines = [];
+  if (prev.results !== now.results) lines.push('成績更新');
+  if (prev.schedule !== now.schedule) lines.push('出走予定更新');
+  if (prev.info !== now.info) lines.push('出走情報更新');
+  const flash = id => { const el = document.getElementById(id); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+  const flashDates = () => {
+    if (prev.results !== now.results || prev.updatedAt !== now.updatedAt) flash('updated');
+    if (prev.schedule !== now.schedule || prev.info !== now.info || prev.infoUpdatedAt !== now.infoUpdatedAt) flash('infoUpdated');
+  };
+  if (!lines.length) { flashDates(); return; }
+  const bg = document.createElement('div');
+  bg.className = 'news-bg';
+  bg.setAttribute('role', 'status');
+  bg.innerHTML = '<div class="news"><div class="t">UPDATE</div>' + lines.map(l => `<div class="l">${l}</div>`).join('') + '<div class="d">タップで閉じる</div></div>';
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; bg.classList.add('out'); setTimeout(() => { bg.remove(); flashDates(); }, 400); };
+  bg.addEventListener('click', close);
+  document.body.appendChild(bg);
+  setTimeout(close, 2800);
+}
+
 state.view = viewFromHash();
 fetch('data.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -598,6 +649,7 @@ fetch('data.json', { cache: 'no-cache' })
     document.getElementById('updated').textContent = md(d.updatedAt);
     document.getElementById('infoUpdated').textContent = md(d.infoUpdatedAt);
     render();
+    announceUpdates(d);
   })
   .catch(() => {
     document.getElementById('list').innerHTML = '<div class="msg">データを読み込めませんでした。時間をおいて再読み込みしてください。</div>';
