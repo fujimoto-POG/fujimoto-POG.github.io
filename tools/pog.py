@@ -69,6 +69,7 @@ VENUE = {'01': '札幌', '02': '函館', '03': '福島', '04': '新潟', '05': '
          '06': '中山', '07': '中京', '08': '京都', '09': '阪神', '10': '小倉'}
 GRADE = {'g1': '（GI）', 'g2': '（GII）', 'g3': '（GIII）', 'listed': '（L）'}
 _jra = {}
+_unfinished = {}  # 日付 -> 結果がまだ出ていないレース数（出馬表からたどったときに分かる）
 
 
 def jra(cname, kind='S'):
@@ -120,31 +121,45 @@ def jra_result_days(d8):
     return []
 
 
+def jra_result_races(d8):
+    """その日の全レースの結果ページの cname。
+    JRA の「結果一覧」にその日が載るのは夜遅く（土曜21時半の時点で未掲載だったことがある）。
+    出馬表の日別ページ（pw01drl..）には各レースの結果ページへのリンクが当日から付くので、一覧に無ければそちらからたどる。"""
+    codes = set()
+    for dc in jra_result_days(d8):
+        codes.update(jcodes(jra(dc), 'pw01sde10'))
+    if not codes:
+        for dc in jcodes(jra('pw01dli00/F3', 'D'), 'pw01drl'):
+            if dc[19:27] == d8:
+                codes.update(jcodes(jra(dc, 'D'), 'pw01sde10'))
+    return sorted(codes)
+
+
 def jra_results(day):
     """その日の全レースの結果: [{raceId, jra, venue, rno, title, prizes, rows:[{horse, place, pop}]}]"""
     d8 = day.replace('-', '')
     out = []
-    for dc in jra_result_days(d8):
-        for rc in jcodes(jra(dc), 'pw01sde10'):
-            m = re.match(r'pw01sde10(\d\d)(\d{4})(\d\d)(\d\d)(\d\d)(\d{8})/', rc)
-            if not m or m.group(6) != d8:
-                continue
-            pp, yy, kk, dd, rr = m.group(1, 2, 3, 4, 5)
-            s = jra(rc)
-            if '<td class="place">' not in s:
-                continue
-            pu = re.search(r'<ul class="prize">(.*?)</ul>\s*</div>', s, re.S)
-            prizes = [int(x.replace(',', '')) * 10000 for x in re.findall(r'<span class="num">([\d,]+)</span>', pu.group(1))][:5] if pu else []
-            rows = []
-            for tr in re.findall(r'<tr>\s*<td class="place">.*?</tr>', s, re.S):
-                hn = re.search(r'<td class="horse">.*?>([^<>]+)</a>', tr, re.S)
-                pl = re.search(r'<td class="place">\s*(.*?)\s*</td>', tr, re.S)
-                po = re.search(r'<td class="pop">\s*(\d+)', tr)
-                if hn:
-                    rows.append({'horse': N(hn.group(1)).strip(), 'place': N(re.sub(r'<[^>]+>', '', pl.group(1))).strip() if pl else '',
-                                 'pop': int(po.group(1)) if po else None})
-            out.append({'raceId': f'{yy}{pp}{kk}{dd}{rr}', 'jra': rc, 'venue': VENUE.get(pp, pp), 'rno': int(rr),
-                        'title': jra_title(s), 'prizes': prizes, 'rows': rows})
+    for rc in jra_result_races(d8):
+        m = re.match(r'pw01sde10(\d\d)(\d{4})(\d\d)(\d\d)(\d\d)(\d{8})/', rc)
+        if not m or m.group(6) != d8:
+            continue
+        pp, yy, kk, dd, rr = m.group(1, 2, 3, 4, 5)
+        s = jra(rc)
+        if '<td class="place">' not in s:
+            _unfinished[day] = _unfinished.get(day, 0) + 1
+            continue
+        pu = re.search(r'<ul class="prize">(.*?)</ul>\s*</div>', s, re.S)
+        prizes = [int(x.replace(',', '')) * 10000 for x in re.findall(r'<span class="num">([\d,]+)</span>', pu.group(1))][:5] if pu else []
+        rows = []
+        for tr in re.findall(r'<tr>\s*<td class="place">.*?</tr>', s, re.S):
+            hn = re.search(r'<td class="horse">.*?>([^<>]+)</a>', tr, re.S)
+            pl = re.search(r'<td class="place">\s*(.*?)\s*</td>', tr, re.S)
+            po = re.search(r'<td class="pop">\s*(\d+)', tr)
+            if hn:
+                rows.append({'horse': N(hn.group(1)).strip(), 'place': N(re.sub(r'<[^>]+>', '', pl.group(1))).strip() if pl else '',
+                             'pop': int(po.group(1)) if po else None})
+        out.append({'raceId': f'{yy}{pp}{kk}{dd}{rr}', 'jra': rc, 'venue': VENUE.get(pp, pp), 'rno': int(rr),
+                    'title': jra_title(s), 'prizes': prizes, 'rows': rows})
     return out
 
 
@@ -198,9 +213,9 @@ def cmd_results(a, b, write=False):
     recent = (now_jst().date() - dt.timedelta(days=1)).isoformat()
     for day in days(a, b):
         races = jra_results(day)
-        print(f'{day}: {len(races)} races', file=sys.stderr)
-        if not races and day >= recent and (
-                dt.date.fromisoformat(day).weekday() >= 5 or day in sched_days):
+        print(f'{day}: {len(races)} races' + (f'（結果未確定 {_unfinished[day]}）' if _unfinished.get(day) else ''), file=sys.stderr)
+        if day >= recent and (_unfinished.get(day) or not races and (
+                dt.date.fromisoformat(day).weekday() >= 5 or day in sched_days)):
             nb = (dt.date.fromisoformat(day) - dt.timedelta(days=1)).isoformat()
             if nb < b:
                 print(f'{day}: 開催日のはずが結果が未掲載のため、updatedAt は {nb} までにする', file=sys.stderr)
