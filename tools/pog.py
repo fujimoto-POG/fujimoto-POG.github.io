@@ -192,9 +192,19 @@ def cmd_results(a, b, write=False):
     d = load()
     by = {h['name']: h for h in d['horses']}
     found = []
+    # 開催があるはずの直近の日（土日か出走予定のある日で、昨日以降）に結果が 0 件なら、JRA の掲載待ちとみなして
+    # updatedAt をその前日までに留める（進めてしまうと、その日の結果が以後取り込まれなくなるため）
+    sched_days = {s['date'] for s in d.get('schedule', [])}
+    recent = (now_jst().date() - dt.timedelta(days=1)).isoformat()
     for day in days(a, b):
         races = jra_results(day)
         print(f'{day}: {len(races)} races', file=sys.stderr)
+        if not races and day >= recent and (
+                dt.date.fromisoformat(day).weekday() >= 5 or day in sched_days):
+            nb = (dt.date.fromisoformat(day) - dt.timedelta(days=1)).isoformat()
+            if nb < b:
+                print(f'{day}: 開催日のはずが結果が未掲載のため、updatedAt は {nb} までにする', file=sys.stderr)
+                b = nb
         for r in races:
             for row in r['rows']:
                 if row['horse'] in by:
