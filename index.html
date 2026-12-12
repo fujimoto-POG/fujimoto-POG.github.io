@@ -53,14 +53,26 @@ header .wrap { position: relative; }
 .admin-panel p { margin: 0; font-size: 12px; color: var(--fg2); }
 .admin-panel label { font-size: 12px; font-weight: 700; color: var(--fg2); }
 .admin-panel textarea { width: 100%; min-height: 64px; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; margin-top: 4px; }
-.admin-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.admin-acts { display: flex; flex-direction: column; gap: 8px; }
+.admin-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; align-items: center; }
+.admin-row .note { font-size: 12px; color: var(--fg2); line-height: 1.4; }
 .admin-acts button {
   appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   border: 0; border-radius: 10px; padding: 12px 4px; background: var(--green); color: var(--cream);
 }
+.admin-menu { display: flex; flex-direction: column; gap: 8px; }
+.admin-menu-btn {
+  appearance: none; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; text-align: left;
+  display: flex; justify-content: space-between; align-items: center;
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--cream); color: var(--green);
+}
+.admin-menu-btn::after { content: "▾"; font-size: 13px; transition: transform .2s; }
+.admin-menu-btn[aria-expanded="true"] { background: var(--green); color: var(--cream); border-color: var(--green); }
+.admin-menu-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+.admin-sec { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 8px; }
 .admin-acts button.sub { background: var(--cream); color: var(--green); border: 1px solid var(--line); }
 .admin-msg { font-size: 12px; color: var(--green); min-height: 1.4em; }
-.admin-share { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.admin-share { border-bottom: 1px solid var(--line); padding-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
 .admin-share .row { display: flex; gap: 8px; }
 .admin-share input { flex: 1; min-width: 0; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; color: var(--fg); background: var(--bg); }
 .admin-share button { appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 0; border-radius: 8px; padding: 8px 14px; background: var(--green); color: var(--cream); white-space: nowrap; }
@@ -221,20 +233,7 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
 </header>
 <div class="admin-bg" id="admin" hidden>
   <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <h2><span id="adminTitle">管理（Claudeで更新）</span><button class="x" id="adminClose" type="button" aria-label="閉じる">×</button></h2>
-    <p>ボタンを押すと、頼む文章がコピーされて Claude の Code 画面が開きます。入力欄に貼り付けて送信してください（Mac を選ぶか、クラウドなら fujimoto-POG.github.io を選ぶ）。</p>
-    <div>
-      <label for="adminExtra">追加の条件（任意）</label>
-      <textarea id="adminExtra" placeholder="例：ノヴァヴェローチェの次走を詳しく／確認なしで公開して"></textarea>
-    </div>
-    <div class="admin-acts">
-      <button type="button" data-job="schedule">出走予定を更新</button>
-      <button type="button" data-job="results">成績を更新</button>
-      <button type="button" class="sub" data-job="status">馬の状態を確認</button>
-      <button type="button" class="sub" data-job="free">条件だけで頼む</button>
-    </div>
-    <div class="admin-msg" id="adminMsg" aria-live="polite"></div>
-    <textarea class="admin-copy" id="adminCopy" readonly hidden></textarea>
+    <h2><span id="adminTitle">管理</span><button class="x" id="adminClose" type="button" aria-label="閉じる">×</button></h2>
     <div class="admin-share">
       <label for="siteUrl">閲覧用のURL（だれでも開けます）</label>
       <div class="row">
@@ -242,6 +241,25 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
         <button type="button" id="siteUrlCopy">コピー</button>
       </div>
       <div class="admin-msg" id="siteUrlMsg" aria-live="polite"></div>
+    </div>
+    <div class="admin-menu">
+      <button type="button" class="admin-menu-btn" id="editToggle" aria-expanded="false" aria-controls="editBody">結果・予定・馬の状況編集</button>
+      <div class="admin-sec" id="editBody" hidden>
+        <p>ボタンを押すと、頼む文章がコピーされて Claude の Code 画面が開きます。入力欄に貼り付けて送信してください（Mac を選ぶか、クラウドなら fujimoto-POG.github.io を選ぶ）。</p>
+        <div>
+          <label for="adminExtra">追加の条件（任意）</label>
+          <textarea id="adminExtra" placeholder="例：ノヴァヴェローチェの次走を詳しく／確認なしで公開して"></textarea>
+        </div>
+        <div class="admin-acts">
+          <div class="admin-row"><button type="button" data-job="status">馬の状態を確認</button><span class="note">原則全手動</span></div>
+          <div class="admin-row"><button type="button" data-job="results">成績更新</button><span class="note">原則自動、手動用</span></div>
+          <div class="admin-row"><button type="button" data-job="schedule">出走予定更新</button><span class="note">原則自動、手動用</span></div>
+          <div class="admin-row"><button type="button" class="sub" data-job="free">条件のみ</button><span class="note">特別対応のみ</span></div>
+        </div>
+        <div class="admin-msg" id="adminMsg" aria-live="polite"></div>
+        <textarea class="admin-copy" id="adminCopy" readonly hidden></textarea>
+      </div>
+      <!-- メンテナンス用のボタンはこの下に追加していく -->
     </div>
   </div>
 </div>
@@ -566,6 +584,11 @@ const admin = document.getElementById('admin');
 const adminMsg = document.getElementById('adminMsg');
 const adminCopy = document.getElementById('adminCopy');
 document.getElementById('adminOpen').addEventListener('click', () => { admin.hidden = false; adminMsg.textContent = ''; adminCopy.hidden = true; });
+const editToggle = document.getElementById('editToggle');
+const editBody = document.getElementById('editBody');
+const setEdit = open => { editToggle.setAttribute('aria-expanded', String(open)); editBody.hidden = !open; };
+editToggle.addEventListener('click', () => setEdit(editBody.hidden));
+document.getElementById('adminOpen').addEventListener('click', () => setEdit(false));
 document.getElementById('adminClose').addEventListener('click', () => { admin.hidden = true; });
 admin.addEventListener('click', e => { if (e.target === admin) admin.hidden = true; });
 admin.querySelector('.admin-acts').addEventListener('click', e => {
