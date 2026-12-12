@@ -69,6 +69,15 @@ header .wrap { position: relative; }
 .admin-menu-btn::after { content: "▾"; font-size: 13px; transition: transform .2s; }
 .admin-menu-btn[aria-expanded="true"] { background: var(--green); color: var(--cream); border-color: var(--green); }
 .admin-menu-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+.admin-rules { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--fg2); line-height: 1.55; }
+.admin-rules h3 { margin: 0 0 4px; font-size: 13px; font-weight: 900; color: var(--green); }
+.admin-rules h3 + ul { margin-bottom: 10px; }
+.admin-rules ul { margin: 0; padding-left: 1.2em; }
+.admin-rules li { margin: 1px 0; }
+.admin-rules b { color: var(--fg); }
+.admin-rules .human { background: var(--win-bg); border-radius: 8px; padding: 8px 10px; margin-top: 2px; }
+.admin-rules .human h3 { color: var(--win); }
+.admin-rules small { display: block; margin-top: 6px; color: var(--fg3); }
 .admin-sec { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 8px; }
 .admin-acts button.sub { background: var(--cream); color: var(--green); border: 1px solid var(--line); }
 .admin-msg { font-size: 12px; color: var(--green); min-height: 1.4em; }
@@ -245,6 +254,26 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
     <div class="admin-menu">
       <button type="button" class="admin-menu-btn" id="editToggle" aria-expanded="false" aria-controls="editBody">結果・予定・馬の状況編集</button>
       <div class="admin-sec" id="editBody" hidden>
+        <div class="admin-rules">
+          <div class="human">
+            <h3>人がやること</h3>
+            <ul>
+              <li><b>ふだんは何もしなくて大丈夫です</b>（下の自動更新で回ります）。</li>
+              <li>急な故障・回避などを<b>木曜を待たずに</b>反映したいとき → 「馬の状態を確認」</li>
+              <li>自動更新が抜けていたときなど → 「成績更新」「出走予定更新」</li>
+              <li>上のどれにも当てはまらない修正 → 内容を書いて「条件のみ」</li>
+            </ul>
+          </div>
+          <h3 style="margin-top:10px">自動で更新されるもの</h3>
+          <ul>
+            <li><b>成績</b>（着順・本賞金）：土・日 20:30、月 7:00</li>
+            <li><b>出走予定「確定」</b>（JRA出馬表）：木・金 19:30</li>
+            <li><b>出走予定「予定」</b>（JRA特別登録）：上の各回</li>
+            <li><b>出走予定「予定」</b>（ニュース）・<b>故障・放牧</b>：木 19:00</li>
+            <li><b>馬名決定・抹消</b>：上の各回</li>
+          </ul>
+          <small>成績・確定・馬名・抹消は GitHub が JRA 公式から、ニュース・故障・放牧はクラウドの Claude が新聞などから取ります（どちらも Mac 不要）。GitHub の時刻は1時間ほど遅れることがあります。結果の掲載が遅れた日は次の回で取り込みます。</small>
+        </div>
         <p>ボタンを押すと、頼む文章がコピーされて Claude の Code 画面が開きます。入力欄に貼り付けて送信してください（Mac を選ぶか、クラウドなら fujimoto-POG.github.io を選ぶ）。</p>
         <div>
           <label for="adminExtra">追加の条件（任意）</label>
