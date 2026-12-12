@@ -188,6 +188,30 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
   background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--oc); border-radius: 12px;
   padding: 12px 14px 12px 10px; cursor: pointer; width: 100%; font: inherit; color: inherit; text-align: left;
 }
+.rank-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; }
+.intro-btn {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  width: 52px; font-size: 11px; font-weight: 700; line-height: 1.25; text-decoration: none;
+  color: var(--green); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px;
+}
+.intro-btn:active { background: var(--cream); }
+.back { display: inline-block; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
+.pf { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 13px; }
+.pf h4 { margin: 8px 0 4px; font-size: 12px; font-weight: 900; color: var(--green); letter-spacing: .04em; }
+.pf dl { margin: 0; display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 2px 8px; }
+.pf dt { color: var(--fg3); font-size: 12px; }
+.pf dd { margin: 0; overflow-wrap: anywhere; }
+.pf .price { font-weight: 700; color: var(--win); }
+.sibs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sibs li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; gap: 6px; align-items: baseline; }
+.sibs .rel { font-size: 11px; color: var(--fg3); }
+.sibs .nm { font-weight: 700; }
+.sibs .nm small { font-weight: 400; color: var(--fg3); font-size: 11px; margin-left: 6px; white-space: nowrap; }
+.sibs .best { display: block; font-size: 12px; color: var(--fg2); }
+.sibs .best.g { color: var(--win); font-weight: 700; }
+.sibs .rc { font-size: 12px; color: var(--fg2); white-space: nowrap; }
+.pf .src { margin-top: 6px; font-size: 11px; color: var(--fg3); }
+.pf .src a { color: var(--fg3); }
 .rank-no { font-size: 22px; font-weight: 700; text-align: center; color: var(--fg3); }
 .rank-no.top1 { color: #b8860b; } .rank-no.top2 { color: #7d8b96; } .rank-no.top3 { color: #a0612b; }
 .rank-name { font-size: 16px; font-weight: 900; overflow-wrap: anywhere; line-height: 1.3; }
@@ -360,7 +384,7 @@ function renderTabs() {
     else t.removeAttribute('aria-current');
   });
   const grid = document.getElementById('owners');
-  grid.hidden = state.view === 'ranking';
+  grid.hidden = state.view === 'ranking' || state.view === 'profile';
   const btn = (name, label) =>
     `<button class="owner-btn ${name === null ? '' : ownerClass(name)}" aria-pressed="${state.owner === name}" data-owner="${name === null ? '' : esc(name)}">${esc(label)}</button>`;
   grid.innerHTML = btn(null, '全員') + state.data.owners.map(o => btn(o, o)).join('');
@@ -437,7 +461,7 @@ function renderRanking() {
   const top = rows[0].prize;
   document.getElementById('title').textContent = '参加者の順位';
   document.getElementById('stats').textContent = '本賞金の合計順';
-  document.getElementById('list').innerHTML = `<ol class="rank-list">${rows.map(r => `<li>
+  document.getElementById('list').innerHTML = `<ol class="rank-list">${rows.map(r => `<li class="rank-row">
       <button class="rank ${ownerClass(r.name)}" data-owner="${esc(r.name)}">
         <span class="rank-no num ${r.rank <= 3 ? `top${r.rank}` : ''}">${r.rank}</span>
         <span>
@@ -448,8 +472,79 @@ function renderRanking() {
           <span class="val num">${man(r.prize)}</span><small>万円</small><br>
           <span class="gap">${r.prize === top ? 'トップ' : `首位まで ${man(top - r.prize)}万円`}</span>
         </span>
-      </button></li>`).join('')}</ol>
+      </button>
+      <a class="intro-btn" href="#owner/${encodeURIComponent(r.name)}">登録馬<br>紹介</a></li>`).join('')}</ol>
     <p class="note">参加者をタップすると、その人の指名馬を表示します。</p>
+    <div style="height: calc(env(safe-area-inset-bottom, 0px) + 32px)"></div>`;
+}
+
+// ---- 登録馬紹介（参加者ごと）。h.profile は tools/pog.py profile で netkeiba から集める ----
+const ROMAN_G = { 1: 'I', 2: 'II', 3: 'III' };
+function gradeText(t) {
+  return String(t || '').replace(/\((G|Jpn)([123])\)/g, (m, k, n) => `（${k}${ROMAN_G[n]}）`);
+}
+function bestText(b) {
+  const m = /^(\d\d)'(.+)$/.exec(b || '');
+  const t = gradeText(m ? m[2] : b).replace(/\(([^()]*)\)/g, '（$1）');
+  return m ? `${t}　20${m[1]}年` : t;
+}
+function clubText(c) {
+  const m = /1口:([\d,.]+)万円\/([\d,]+)口/.exec(c || '');
+  if (!m) return c;
+  const total = Math.round(parseFloat(m[1].replace(/,/g, '')) * Number(m[2].replace(/,/g, '')));
+  return `募集総額 ${total.toLocaleString('ja-JP')}万円（1口${m[1]}万円×${m[2]}口）`;
+}
+function profileBlock(h) {
+  const p = h.profile;
+  if (!p) return '<div class="pf"><div class="src">紹介情報は準備中です。</div></div>';
+  const rows = [];
+  if (p.trainer) rows.push(['厩舎', `${esc(p.trainer)}${p.center ? `（${esc(p.center)}）` : ''}`]);
+  if (p.ownerName) rows.push(['馬主', esc(p.ownerName)]);
+  if (p.breeder) rows.push(['生産者', `${esc(p.breeder)}${p.area ? `（${esc(p.area)}）` : ''}`]);
+  if (p.birth) rows.push(['生年月日', esc(p.birth)]);
+  if (p.sale) rows.push(['落札額', `<span class="price">${esc(p.sale.replace(/\s*\((.+)\)$/, '（$1）'))}</span>`]);
+  else if (p.club) rows.push(['募集価格', `<span class="price">${esc(clubText(p.club))}</span>`]);
+  else rows.push(['落札額', 'セリ・募集なし（庭先取引など）']);
+  const sibs = (p.siblings || []).map(x => {
+    const rel = (x.sire === h.sire ? '全' : '半') + (x.sex === '牝' ? '姉' : '兄');
+    const g = /\((G|Jpn)[123]\)/.test(x.best || '');
+    return `<li><span class="rel">${rel}</span>
+      <span><span class="nm">${esc(x.name)}<small>父 ${esc(x.sire)}</small></span>${x.best ? `<span class="best ${g ? 'g' : ''}">${esc(bestText(x.best))}</span>` : ''}</span>
+      <span class="rc num">${esc(x.record || '未出走')}</span></li>`;
+  }).join('');
+  const ck = p.checkedAt ? `（${Number(p.checkedAt.slice(5, 7))}/${Number(p.checkedAt.slice(8))}確認）` : '';
+  return `<div class="pf">
+    <h4>デビュー前の情報</h4>
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${p.note ? `<p style="margin:6px 0 0">${esc(p.note)}${p.noteUrl ? ` <a href="${esc(p.noteUrl)}" target="_blank" rel="noopener">${esc(p.noteSource || '情報元')}</a>` : ''}</p>` : ''}
+    <h4>兄弟（母 ${esc(h.dam)} の産駒）<span style="font-weight:400;color:var(--fg3)">　右は通算成績</span></h4>
+    ${sibs ? `<ul class="sibs">${sibs}</ul>` : '<div class="src" style="margin:0">年上の兄弟はいません（初仔など）</div>'}
+    <div class="src">出典：<a href="${esc(p.url)}" target="_blank" rel="noopener">netkeiba</a>${ck}</div>
+  </div>`;
+}
+function renderProfile() {
+  const o = state.profileOwner;
+  const hs = state.data.horses.filter(h => h.owner === o);
+  hs.sort((a, b) => (b.prize || 0) - (a.prize || 0) || record(b)[0] - record(a)[0]);
+  const t = ownerTotals(o);
+  document.getElementById('title').textContent = `${o}の登録馬紹介`;
+  document.getElementById('stats').innerHTML = `${t.count}頭　戦績 <span class="num">${t.rec.join('-')}</span>　本賞金 <span class="num">${man(t.prize)}</span>万円`;
+  document.getElementById('list').innerHTML = `<a class="back" href="#ranking">← 順位に戻る</a>
+    <div class="list">${hs.map(h => {
+      const r = record(h);
+      return `<article class="horse ${ownerClass(h.owner)}">
+        <div class="h-top">
+          <div class="h-main">
+            <h3 class="h-name">${esc(h.name)}${statusChip(h)}${h.provisional ? '<span class="chip">仮名</span>' : ''}</h3>
+            <div class="h-blood">父 ${esc(h.sire)}　母 ${esc(h.dam)}</div>
+            ${statusLine(h)}
+          </div>
+          <div class="h-prize"><div class="label">本賞金</div><div class="val num">${man(h.prize)}<small>万円</small></div></div>
+        </div>
+        <div class="tally"><span class="label">成績</span><span class="rec num">${r.join('-')}</span><span class="runs">1着-2着-3着-4着以下</span></div>
+        ${profileBlock(h)}
+      </article>`;
+    }).join('')}</div>
     <div style="height: calc(env(safe-area-inset-bottom, 0px) + 32px)"></div>`;
 }
 
@@ -579,10 +674,17 @@ function render() {
   else if (state.view === 'results') renderResults();
   else if (state.view === 'schedule') renderSchedule();
   else if (state.view === 'info') renderInfo();
+  else if (state.view === 'profile') renderProfile();
   else renderHorses();
 }
 
-function viewFromHash() { return { '#ranking': 'ranking', '#results': 'results', '#schedule': 'schedule', '#info': 'info' }[location.hash] || 'horses'; }
+function viewFromHash() {
+  if (location.hash.startsWith('#owner/')) {
+    state.profileOwner = decodeURIComponent(location.hash.slice(7));
+    return 'profile';
+  }
+  return { '#ranking': 'ranking', '#results': 'results', '#schedule': 'schedule', '#info': 'info' }[location.hash] || 'horses';
+}
 window.addEventListener('hashchange', () => { state.view = viewFromHash(); if (state.data) render(); window.scrollTo({ top: 0 }); });
 
 document.getElementById('owners').addEventListener('click', e => {

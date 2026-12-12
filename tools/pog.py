@@ -480,6 +480,78 @@ def cmd_findid(name):
     print('候補（2024年生まれは 2024 で始まる。/horse/ped/<ID>/ で父母を確認）:', ids)
 
 
+# ---------- 登録馬紹介（netkeiba。Mac のみ。1回集めれば変わらない情報） ----------
+def _cells(html):
+    return [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', c).replace('&nbsp;', ' ')).strip()
+            for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', html, re.S)]
+
+
+def nk_prof(hid):
+    """netkeiba の馬ページのプロフィール表 {項目: 値}。"""
+    s = get(f'https://db.netkeiba.com/horse/{hid}/')
+    m = re.search(r'<table[^>]*class="db_prof_table.*?</table>', s, re.S)
+    out = {}
+    for th, td in re.findall(r'<th>(.*?)</th>\s*<td[^>]*>(.*?)</td>', m.group(0) if m else '', re.S):
+        out[N(re.sub(r'<[^>]+>', '', th)).strip()] = re.sub(r'\s+', ' ', N(re.sub(r'<[^>]+>', '', td))).strip()
+    return out
+
+
+def nk_profile(h):
+    """data.json の horses[].profile に入れる内容を作る（評判 note は別に Claude が書く）。"""
+    hid = h['netkeibaId']
+    pr = nk_prof(hid)
+    prof = {'checkedAt': now_jst().date().isoformat(), 'url': f'https://db.netkeiba.com/horse/{hid}/'}
+    m = re.match(r'(.+?)\s*\((美浦|栗東|地方|海外)\)', pr.get('調教師', ''))
+    if m:
+        prof['trainer'], prof['center'] = m.group(1), m.group(2)
+    elif pr.get('調教師'):
+        prof['trainer'] = pr['調教師']
+    for k, key in (('馬主', 'ownerName'), ('生産者', 'breeder'), ('産地', 'area'), ('生年月日', 'birth'),
+                   ('セリ取引価格', 'sale'), ('募集情報', 'club')):
+        v = pr.get(k, '')
+        if v and v not in ('-', '−'):
+            prof[key] = v
+    # 兄弟：母の産駒一覧から、この馬より年上で、名前が付いた馬
+    ped = get(f'https://db.netkeiba.com/horse/ped/{hid}/')
+    dam = [i for i, n in re.findall(r'href="(?:https://db\.netkeiba\.com)?/horse/(\w{10})/"[^>]*>\s*([^<]+?)\s*<', ped)
+           if N(n).startswith(N(h['dam']))]
+    sibs = []
+    if dam:
+        mare = get(f'https://db.netkeiba.com/horse/mare/{dam[0]}/')
+        for tr in re.findall(r'<tr.*?</tr>', mare, re.S):
+            c = _cells(tr)
+            sid = re.search(r'/horse/(\d{10})/', tr)
+            if len(c) < 4 or not c[0].isdigit() or not sid or sid.group(1) == hid:
+                continue
+            year, name, sex, sire = c[0], c[1], c[2], c[3]
+            if int(year) >= int(hid[:4]) or name.endswith(year) or 'の' + year in name:
+                continue
+            sp = nk_prof(sid.group(1))
+            rec = re.search(r'\[(\d+-\d+-\d+-\d+)\]', sp.get('通算成績', ''))
+            sibs.append({'name': name, 'year': int(year), 'sex': sex, 'sire': sire,
+                         'record': rec.group(1) if rec else '', 'best': sp.get('主な勝鞍', '').replace('-', '').strip()})
+    prof['siblings'] = sorted(sibs, key=lambda x: -x['year'])
+    return prof
+
+
+def cmd_profile(owner, write=False):
+    """参加者の指名馬の登録馬紹介（厩舎・馬主・生産者・落札額・兄弟）を netkeiba から集める。評判（note）は残す。"""
+    d = load()
+    for h in d['horses']:
+        if h['owner'] != owner or not h.get('netkeibaId'):
+            continue
+        prof = nk_profile(h)
+        old = h.get('profile', {})
+        for k in ('note', 'noteSource', 'noteUrl'):
+            if k in old:
+                prof[k] = old[k]
+        print(h['name'], json.dumps(prof, ensure_ascii=False))
+        h['profile'] = prof
+    if write:
+        save(d)
+        print('書き込みました')
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
     if not args:
@@ -506,6 +578,8 @@ if __name__ == '__main__':
             print(f'netkeiba の確認は省略（{e}）')
     elif c == 'news':
         cmd_news(*rest)
+    elif c == 'profile':
+        cmd_profile(rest[0], '--write' in rest)
     elif c == 'findid':
         cmd_findid(rest[0])
     else:
