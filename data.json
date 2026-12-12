@@ -872,7 +872,60 @@
    "dam": "ジェンティルドンナ",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106381"
+   "netkeibaId": "2024106381",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106381/",
+    "trainer": "斉藤崇史",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年5月12日",
+    "club": "1口:200万円/40口",
+    "siblings": [
+     {
+      "name": "アルジェンテーラ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "ドレフォン",
+      "record": "0-1-0-3",
+      "best": ""
+     },
+     {
+      "name": "エヴァンジェリーナ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "モーリス",
+      "record": "0-0-0-1",
+      "best": ""
+     },
+     {
+      "name": "マリーナドンナ",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "0-0-0-5",
+      "best": ""
+     },
+     {
+      "name": "ジェラルディーナ",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "モーリス",
+      "record": "6-2-3-12",
+      "best": "22'エリザベス女王杯(G1)"
+     },
+     {
+      "name": "モアナアネラ",
+      "year": 2016,
+      "sex": "牝",
+      "sire": "キングカメハメハ",
+      "record": "3-1-1-15",
+      "best": "19'3歳以上2勝クラス"
+     }
+    ]
+   }
   },
   {
    "name": "キングリア",
@@ -898,7 +951,19 @@
      "jra": "pw01sde1009202604070520260921/01"
     }
    ],
-   "netkeibaId": "2024106684"
+   "netkeibaId": "2024106684",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106684/",
+    "trainer": "中内田充",
+    "center": "栗東",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月23日",
+    "club": "1口:20万円/500口",
+    "siblings": []
+   }
   },
   {
    "name": "ダノンダックス",
@@ -932,7 +997,60 @@
      "jra": "pw01sde1004202602020220260726/8A"
     }
    ],
-   "netkeibaId": "2024106662"
+   "netkeibaId": "2024106662",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106662/",
+    "trainer": "田中博康",
+    "center": "美浦",
+    "ownerName": "ダノックス",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月19日",
+    "sale": "3億4,100万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "コニーアイランド",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "コントレイル",
+      "record": "2-0-1-2",
+      "best": "26'3歳以上1勝クラス"
+     },
+     {
+      "name": "マディソンガール",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "3-2-0-4",
+      "best": "26'3歳以上2勝クラス"
+     },
+     {
+      "name": "ダノンモンブラン",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "ロードカナロア",
+      "record": "0-0-0-3",
+      "best": ""
+     },
+     {
+      "name": "リバティアイランド",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "5-3-1-3",
+      "best": "23'優駿牝馬(G1)"
+     },
+     {
+      "name": "ロムネヤ",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ディープインパクト",
+      "record": "2-5-1-18",
+      "best": "23'4歳以上1勝クラス"
+     }
+    ]
+   }
   },
   {
    "name": "ダノンチャンピオン",
@@ -966,7 +1084,67 @@
      "jra": "pw01sde1007202602020220260726/68"
     }
    ],
-   "netkeibaId": "2024105963"
+   "netkeibaId": "2024105963",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024105963/",
+    "trainer": "安田翔伍",
+    "center": "栗東",
+    "ownerName": "ダノックス",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年4月6日",
+    "siblings": [
+     {
+      "name": "ハイタッチ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "0-0-0-1",
+      "best": ""
+     },
+     {
+      "name": "ブレイントゥルー",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "イスラボニータ",
+      "record": "0-1-0-2",
+      "best": ""
+     },
+     {
+      "name": "ダノンデサイル",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "6-0-6-4",
+      "best": "24'日本ダービー(G1)"
+     },
+     {
+      "name": "ディセニウム",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "ダイワメジャー",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "スタティスティクス",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ハーツクライ",
+      "record": "2-2-2-17",
+      "best": "23'3歳以上1勝クラス"
+     },
+     {
+      "name": "トップザビル",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "American Pharoah",
+      "record": "3-2-6-20",
+      "best": "21'3歳以上1勝クラス"
+     }
+    ]
+   }
   },
   {
    "name": "ディヴァインスペル",
@@ -975,7 +1153,36 @@
    "dam": "フローレスマジック",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106553"
+   "netkeibaId": "2024106553",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106553/",
+    "trainer": "木村哲也",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月17日",
+    "club": "1口:200万円/40口",
+    "siblings": [
+     {
+      "name": "マジックパレス",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "サートゥルナーリア",
+      "record": "0-0-0-1",
+      "best": ""
+     },
+     {
+      "name": "ボウウィンドウ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "サートゥルナーリア",
+      "record": "4-2-2-2",
+      "best": "26'ノベンバーS(3勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "ノイエルング",
@@ -993,7 +1200,28 @@
      "jra": "pw01sde1008202604090520261025/56"
     }
    ],
-   "netkeibaId": "2024106292"
+   "netkeibaId": "2024106292",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106292/",
+    "trainer": "斉藤崇史",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月11日",
+    "club": "1口:200万円/40口",
+    "siblings": [
+     {
+      "name": "ベレシート",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "1-3-0-0",
+      "best": "25'2歳新馬"
+     }
+    ]
+   }
   },
   {
    "name": "ミッドナイトフレア",
@@ -1018,6 +1246,34 @@
     "source": "netkeiba",
     "checkedAt": "2026-12-11",
     "url": "https://db.netkeiba.com/horse/2024106494/"
+   },
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106494/",
+    "trainer": "池添学",
+    "center": "栗東",
+    "ownerName": "吉田勝己",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月24日",
+    "siblings": [
+     {
+      "name": "ノチェセラーダ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "ドレフォン",
+      "record": "3-1-2-3",
+      "best": "26'本栖湖特別(2勝クラス)"
+     },
+     {
+      "name": "ウィンターベル",
+      "year": 2022,
+      "sex": "セ",
+      "sire": "バゴ",
+      "record": "2-0-1-5",
+      "best": "25'3歳以上1勝クラス"
+     }
+    ]
    }
   },
   {
@@ -1027,7 +1283,60 @@
    "dam": "ロカ",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106748"
+   "netkeibaId": "2024106748",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106748/",
+    "trainer": "木村哲也",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月30日",
+    "club": "1口:250万円/40口",
+    "siblings": [
+     {
+      "name": "アルガルヴェ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "インディチャンプ",
+      "record": "1-0-1-0",
+      "best": "江東区はすごく今。で賞"
+     },
+     {
+      "name": "セラドピラール",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "シュヴァルグラン",
+      "record": "0-1-0-6",
+      "best": ""
+     },
+     {
+      "name": "レガレイラ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "スワーヴリチャード",
+      "record": "5-0-2-8",
+      "best": "24'有馬記念(G1)"
+     },
+     {
+      "name": "ドゥラドーレス",
+      "year": 2019,
+      "sex": "セ",
+      "sire": "ドゥラメンテ",
+      "record": "5-4-2-5",
+      "best": "25'小倉日経賞(OP)"
+     },
+     {
+      "name": "ロックオブエイジズ",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "スクリーンヒーロー",
+      "record": "1-5-0-3",
+      "best": "C2一"
+     }
+    ]
+   }
   },
   {
    "name": "ラニアケア",
@@ -1053,7 +1362,60 @@
      "jra": "pw01sde1005202604040520261011/EB"
     }
    ],
-   "netkeibaId": "2024105859"
+   "netkeibaId": "2024105859",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024105859/",
+    "trainer": "堀宣行",
+    "center": "美浦",
+    "ownerName": "金子真人ホールディングス",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年4月14日",
+    "sale": "2億9,700万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ステラミラージュ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "ダノンブランニュー",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "ミッキーアイル",
+      "record": "1-2-3-11",
+      "best": "26'4歳以上1勝クラス"
+     },
+     {
+      "name": "ステラデルシエロ",
+      "year": 2020,
+      "sex": "セ",
+      "sire": "ダイワメジャー",
+      "record": "5-6-4-36",
+      "best": "C2一"
+     },
+     {
+      "name": "スターズオンアース",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "3-5-4-3",
+      "best": "22'優駿牝馬(G1)"
+     },
+     {
+      "name": "ベクルックス",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "ロードカナロア",
+      "record": "2-0-2-2",
+      "best": "C2九 十"
+     }
+    ]
+   }
   },
   {
    "name": "フロムザブルー",
@@ -1063,7 +1425,41 @@
    "formerName": "母デロングスター24",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024105962"
+   "netkeibaId": "2024105962",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024105962/",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年2月10日",
+    "sale": "1億6,500万円 (2024年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "インキュナブラ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "ロゴタイプ",
+      "record": "0-0-1-6",
+      "best": ""
+     },
+     {
+      "name": "ラヴァフォール",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "アルアイン",
+      "record": "0-0-3-10",
+      "best": ""
+     },
+     {
+      "name": "パシフィックハイ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "キタサンブラック",
+      "record": "1-2-3-19",
+      "best": "24'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "アルデオリエンス",
@@ -1089,7 +1485,19 @@
      "jra": "pw01sde1008202605060520261122/72"
     }
    ],
-   "netkeibaId": "2024107148"
+   "netkeibaId": "2024107148",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024107148/",
+    "trainer": "藤岡健一",
+    "center": "栗東",
+    "ownerName": "秋元竜弥",
+    "breeder": "レイクヴィラファーム",
+    "area": "洞爺湖町",
+    "birth": "2024年3月19日",
+    "sale": "1億8,150万円 (2025年 セレクトセール)",
+    "siblings": []
+   }
   },
   {
    "name": "ジャスティンモナコ",
@@ -1107,7 +1515,27 @@
      "jra": "pw01sde1007202604030520261212/BF"
     }
    ],
-   "netkeibaId": "2024104316"
+   "netkeibaId": "2024104316",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024104316/",
+    "trainer": "友道康夫",
+    "center": "栗東",
+    "ownerName": "三木正浩",
+    "breeder": "グランド牧場",
+    "area": "新ひだか町",
+    "birth": "2024年2月12日",
+    "siblings": [
+     {
+      "name": "ジャスティンカレラ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "0-0-0-8",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "ジュンキング",
@@ -1125,7 +1553,19 @@
      "jra": "pw01sde1008202604020520261004/C0"
     }
    ],
-   "netkeibaId": "2024106382"
+   "netkeibaId": "2024106382",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106382/",
+    "trainer": "友道康夫",
+    "center": "栗東",
+    "ownerName": "河合純二",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月14日",
+    "sale": "1億4,300万円 (2024年 セレクトセール)",
+    "siblings": []
+   }
   },
   {
    "name": "セントベルナール",
@@ -1134,7 +1574,28 @@
    "dam": "ヴォーセル",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106211"
+   "netkeibaId": "2024106211",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106211/",
+    "trainer": "木村哲也",
+    "center": "美浦",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月7日",
+    "club": "1口:16万円/500口",
+    "siblings": [
+     {
+      "name": "バルフルール",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "Saxon Warrior",
+      "record": "1-1-2-4",
+      "best": "C4組"
+     }
+    ]
+   }
   },
   {
    "name": "フェニックスロール",
@@ -1160,7 +1621,36 @@
      "jra": "pw01sde1005202604080520261024/48"
     }
    ],
-   "netkeibaId": "2024106308"
+   "netkeibaId": "2024106308",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106308/",
+    "trainer": "木村哲也",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月13日",
+    "club": "1口:175万円/40口",
+    "siblings": [
+     {
+      "name": "エピッククイーン",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "1-0-0-2",
+      "best": "25'2歳新馬"
+     },
+     {
+      "name": "スターウェーブ",
+      "year": 2022,
+      "sex": "セ",
+      "sire": "Kingman",
+      "record": "2-0-1-10",
+      "best": "25'南相馬特別(1勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "ブレイクガール",
@@ -1202,7 +1692,36 @@
      "jra": "pw01sde1009202603060520260621/EC"
     }
    ],
-   "netkeibaId": "2024106674"
+   "netkeibaId": "2024106674",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106674/",
+    "trainer": "武幸四郎",
+    "center": "栗東",
+    "ownerName": "藤田晋",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月26日",
+    "sale": "1億5,400万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "セントゴーデンス",
+      "year": 2023,
+      "sex": "セ",
+      "sire": "ロードカナロア",
+      "record": "1-0-0-7",
+      "best": "25'2歳未勝利"
+     },
+     {
+      "name": "マーキュリーダイム",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "Medaglia d'Oro",
+      "record": "1-0-0-5",
+      "best": "25'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "ベラジオパンテーラ",
@@ -1211,7 +1730,44 @@
    "dam": "ダイワダッチェス",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024107026"
+   "netkeibaId": "2024107026",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024107026/",
+    "trainer": "上村洋行",
+    "center": "栗東",
+    "ownerName": "ベラジオレーシング",
+    "breeder": "社台コーポレーション白老ファーム",
+    "area": "白老町",
+    "birth": "2024年4月18日",
+    "sale": "2億900万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ファムマルキーズ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "キタサンブラック",
+      "record": "2-1-0-4",
+      "best": "26'3歳1勝クラス"
+     },
+     {
+      "name": "ドゥーカスコーリ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ダイワメジャー",
+      "record": "1-0-1-9",
+      "best": "24'3歳未勝利"
+     },
+     {
+      "name": "タロントゥーズ",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "ダイワメジャー",
+      "record": "3-3-2-14",
+      "best": "23'3歳以上1勝クラス"
+     }
+    ]
+   }
   },
   {
    "name": "メアグローリア",
@@ -1237,7 +1793,84 @@
      "jra": "pw01sde1009202603030520260613/B3"
     }
    ],
-   "netkeibaId": "2024106969"
+   "netkeibaId": "2024106969",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106969/",
+    "trainer": "斉藤崇史",
+    "center": "栗東",
+    "ownerName": "シルクレーシング",
+    "breeder": "社台コーポレーション白老ファーム",
+    "area": "白老町",
+    "birth": "2024年1月23日",
+    "club": "1口:7万円/500口",
+    "siblings": [
+     {
+      "name": "ラミアスペランツァ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "キタサンブラック",
+      "record": "0-0-1-4",
+      "best": ""
+     },
+     {
+      "name": "グロリアラウス",
+      "year": 2021,
+      "sex": "セ",
+      "sire": "リアルインパクト",
+      "record": "5-1-0-15",
+      "best": "25'フリーウェイS(3勝クラス)"
+     },
+     {
+      "name": "アビークワイア",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ジャスタウェイ",
+      "record": "0-0-0-3",
+      "best": ""
+     },
+     {
+      "name": "ローウェル",
+      "year": 2018,
+      "sex": "セ",
+      "sire": "キズナ",
+      "record": "8-5-4-18",
+      "best": "22'4歳以上2勝クラス"
+     },
+     {
+      "name": "ラウダシオン",
+      "year": 2017,
+      "sex": "牡",
+      "sire": "リアルインパクト",
+      "record": "5-2-3-15",
+      "best": "20'NHKマイルC(G1)"
+     },
+     {
+      "name": "アーティファクト",
+      "year": 2016,
+      "sex": "牡",
+      "sire": "キンシャサノキセキ",
+      "record": "0-0-1-1",
+      "best": ""
+     },
+     {
+      "name": "アンブロジオ",
+      "year": 2015,
+      "sex": "セ",
+      "sire": "ローズキングダム",
+      "record": "4-7-5-36",
+      "best": "18'相模湖特別(1000万下)"
+     },
+     {
+      "name": "グラドゥアーレ",
+      "year": 2014,
+      "sex": "牡",
+      "sire": "ダノンシャンティ",
+      "record": "2-7-2-22",
+      "best": "17'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "ラガリーガ",
@@ -1271,7 +1904,44 @@
      "jra": "pw01sde1005202603060520260621/C4"
     }
    ],
-   "netkeibaId": "2024106670"
+   "netkeibaId": "2024106670",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106670/",
+    "trainer": "手塚貴久",
+    "center": "美浦",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月3日",
+    "club": "1口:25万円/400口",
+    "siblings": [
+     {
+      "name": "サンライズメジェド",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "リアルスティール",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "ミッキーラサルダン",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "サートゥルナーリア",
+      "record": "0-0-0-4",
+      "best": ""
+     },
+     {
+      "name": "モンジュイック",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "Justify",
+      "record": "0-0-0-0",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "レジューノワール",
@@ -1289,7 +1959,36 @@
      "jra": "pw01sde1005202605080620261129/5A"
     }
    ],
-   "netkeibaId": "2024106164"
+   "netkeibaId": "2024106164",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106164/",
+    "trainer": "木村哲也",
+    "center": "美浦",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月12日",
+    "club": "1口:20万円/500口",
+    "siblings": [
+     {
+      "name": "プロメサアルムンド",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "1-0-0-0",
+      "best": "25'2歳新馬"
+     },
+     {
+      "name": "アロンズロッド",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "2-5-2-3",
+      "best": "25'3歳以上1勝クラス"
+     }
+    ]
+   }
   },
   {
    "name": "ウィクフォード",
@@ -1315,7 +2014,44 @@
      "jra": "pw01sde1003202602060520260712/DD"
     }
    ],
-   "netkeibaId": "2024106183"
+   "netkeibaId": "2024106183",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106183/",
+    "trainer": "高野友和",
+    "center": "栗東",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月14日",
+    "club": "1口:16万円/500口",
+    "siblings": [
+     {
+      "name": "ペルウィクトール",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "サートゥルナーリア",
+      "record": "0-1-1-2",
+      "best": ""
+     },
+     {
+      "name": "ウィクトルウェルス",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "リアルスティール",
+      "record": "5-2-1-0",
+      "best": "26'大阪ーハンブルクC(OP)"
+     },
+     {
+      "name": "アリスヴィクトリア",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "0-0-0-6",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "ヴェルバーニア",
@@ -1356,6 +2092,35 @@
     "source": "netkeiba",
     "checkedAt": "2026-12-11",
     "url": "https://db.netkeiba.com/horse/2024106139/"
+   },
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106139/",
+    "trainer": "手塚貴久",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月7日",
+    "club": "1口:200万円/40口",
+    "siblings": [
+     {
+      "name": "ポイズンオーク",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "0-0-0-4",
+      "best": ""
+     },
+     {
+      "name": "グレッソネイ",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "1-0-3-9",
+      "best": "風神賞"
+     }
+    ]
    }
   },
   {
@@ -1389,6 +2154,59 @@
     "source": "デイリースポーツ",
     "checkedAt": "2026-12-11",
     "url": "https://www.daily.co.jp/umaya/news/2026/11/18/0021045374.shtml"
+   },
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106316/",
+    "trainer": "福永祐一",
+    "center": "栗東",
+    "ownerName": "藤田晋",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月22日",
+    "sale": "1億8,700万円 (2024年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ダノンヒストリー",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "3-0-1-1",
+      "best": "26'阿寒湖特別(2勝クラス)"
+     },
+     {
+      "name": "スティレセイル",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "0-0-0-5",
+      "best": ""
+     },
+     {
+      "name": "ボンドガール",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ダイワメジャー",
+      "record": "1-7-1-9",
+      "best": "23'2歳新馬"
+     },
+     {
+      "name": "コスタレイ",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "2-2-2-1",
+      "best": "24'4歳以上1勝クラス"
+     },
+     {
+      "name": "ダノンベルーガ",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "ハーツクライ",
+      "record": "2-1-2-11",
+      "best": "22'共同通信杯(G3)"
+     }
+    ]
    }
   },
   {
@@ -1415,7 +2233,60 @@
      "jra": "pw01sde1008202604020520261004/C0"
     }
    ],
-   "netkeibaId": "2024106422"
+   "netkeibaId": "2024106422",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106422/",
+    "trainer": "福永祐一",
+    "center": "栗東",
+    "ownerName": "田畑利彦",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月12日",
+    "sale": "4億5,100万円 (2024年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ジーティーライオン",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "シュネルケーニヒ",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "キズナ",
+      "record": "1-0-0-1",
+      "best": "25'3歳未勝利"
+     },
+     {
+      "name": "シュネルラウフェン",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "1-0-0-4",
+      "best": "24'3歳未勝利"
+     },
+     {
+      "name": "ナヴォーナ",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "ロードカナロア",
+      "record": "3-0-1-14",
+      "best": "24'名古屋日刊スポーツ杯(2勝クラス)"
+     },
+     {
+      "name": "シュネルマイスター",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "Kingman",
+      "record": "5-3-3-6",
+      "best": "21'NHKマイルC(G1)"
+     }
+    ]
+   }
   },
   {
    "name": "ジャンゴッド",
@@ -1465,7 +2336,44 @@
      "jra": "pw01sde1010202602040520260705/1F"
     }
    ],
-   "netkeibaId": "2024106624"
+   "netkeibaId": "2024106624",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106624/",
+    "trainer": "杉山晴紀",
+    "center": "栗東",
+    "ownerName": "藤田晋",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月21日",
+    "sale": "3億1,900万円 (2024年 ノーザンファームミックスセール)",
+    "siblings": [
+     {
+      "name": "ジャスティンミラノ",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "キズナ",
+      "record": "3-1-0-0",
+      "best": "24'皐月賞(G1)"
+     },
+     {
+      "name": "インザーギ",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "ハーツクライ",
+      "record": "0-0-0-2",
+      "best": ""
+     },
+     {
+      "name": "ピエトラサンタ",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "Frankel",
+      "record": "2-0-0-16",
+      "best": "C28組"
+     }
+    ]
+   }
   },
   {
    "name": "タクティシアン",
@@ -1499,7 +2407,60 @@
      "jra": "pw01sde1005202603060420260621/0F"
     }
    ],
-   "netkeibaId": "2024106657"
+   "netkeibaId": "2024106657",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106657/",
+    "trainer": "森一誠",
+    "center": "美浦",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月31日",
+    "club": "1口:7万円/500口",
+    "siblings": [
+     {
+      "name": "ガラベイヤ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "アルアイン",
+      "record": "2-0-2-4",
+      "best": "26'3歳1勝クラス"
+     },
+     {
+      "name": "コーラルクラウン",
+      "year": 2022,
+      "sex": "セ",
+      "sire": "サートゥルナーリア",
+      "record": "3-0-2-4",
+      "best": "26'鈴鹿特別(2勝クラス)"
+     },
+     {
+      "name": "マーシャルテイル",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "ミッキーアイル",
+      "record": "0-3-1-14",
+      "best": ""
+     },
+     {
+      "name": "マローディープ",
+      "year": 2020,
+      "sex": "セ",
+      "sire": "スクリーンヒーロー",
+      "record": "4-3-4-64",
+      "best": "C1"
+     },
+     {
+      "name": "コラリン",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ダイワメジャー",
+      "record": "2-0-1-11",
+      "best": "21'カンナS(OP)"
+     }
+    ]
+   }
   },
   {
    "name": "プロテウス",
@@ -1517,7 +2478,44 @@
      "jra": "pw01sde1004202603020220260823/FF"
     }
    ],
-   "netkeibaId": "2024105729"
+   "netkeibaId": "2024105729",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024105729/",
+    "trainer": "田中博康",
+    "center": "美浦",
+    "ownerName": "社台レースホース",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年2月14日",
+    "club": "1口:150万円/40口",
+    "siblings": [
+     {
+      "name": "アーバリアンジム",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "0-0-0-2",
+      "best": ""
+     },
+     {
+      "name": "セシリエプラージュ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ブリックスアンドモルタル",
+      "record": "4-0-1-11",
+      "best": "26'東山S(3勝クラス)"
+     },
+     {
+      "name": "シーサイドヒロイン",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "スクリーンヒーロー",
+      "record": "0-0-0-4",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "ベルコート",
@@ -1543,7 +2541,60 @@
      "jra": "pw01sde1007202602040320260802/D6"
     }
    ],
-   "netkeibaId": "2024106187"
+   "netkeibaId": "2024106187",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106187/",
+    "trainer": "福永祐一",
+    "center": "栗東",
+    "ownerName": "平田修",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月29日",
+    "sale": "2億6,400万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ウェリントンアーチ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "クイーンズウォーク",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "4-2-2-7",
+      "best": "25'金鯱賞(G2)"
+     },
+     {
+      "name": "ソパーズレーン",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "0-0-0-3",
+      "best": ""
+     },
+     {
+      "name": "アストロフィライト",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ディープインパクト",
+      "record": "2-0-2-6",
+      "best": "24'4歳以上1勝クラス"
+     },
+     {
+      "name": "グレナディアガーズ",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "Frankel",
+      "record": "3-4-2-7",
+      "best": "20'朝日杯フューチュリティS(G1)"
+     }
+    ]
+   }
   },
   {
    "name": "ラトナジャーラ",
@@ -1552,7 +2603,60 @@
    "dam": "シンハライト",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106366"
+   "netkeibaId": "2024106366",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106366/",
+    "trainer": "斉藤崇史",
+    "center": "栗東",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月8日",
+    "club": "1口:17.5万円/400口",
+    "siblings": [
+     {
+      "name": "アランカール",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "2-0-1-3",
+      "best": "25'野路菊S(OP)"
+     },
+     {
+      "name": "セイロンジェムズ",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "レイデオロ",
+      "record": "2-0-0-9",
+      "best": "26'4歳以上1勝クラス"
+     },
+     {
+      "name": "ダンブッラ",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "アルジュナ",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "キングカメハメハ",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "セブンサミット",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "3-3-5-8",
+      "best": "24'浜名湖特別(2勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "クロワゼレドワ",
@@ -1562,7 +2666,36 @@
    "formerName": "ブラインドラックの24",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106923"
+   "netkeibaId": "2024106923",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106923/",
+    "trainer": "友道康夫",
+    "center": "栗東",
+    "ownerName": "G1レーシング",
+    "breeder": "追分ファーム",
+    "area": "安平町",
+    "birth": "2024年4月20日",
+    "club": "1口:150万円/40口",
+    "siblings": [
+     {
+      "name": "インナーパッション",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "キズナ",
+      "record": "2-0-1-4",
+      "best": "26'3歳以上1勝クラス"
+     },
+     {
+      "name": "プルーヴンウィナー",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "1-1-1-11",
+      "best": "24'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "エリカプロヴァンス",
@@ -1571,7 +2704,36 @@
    "dam": "チェロキーメイドン",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024104337"
+   "netkeibaId": "2024104337",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024104337/",
+    "trainer": "杉山晴紀",
+    "center": "栗東",
+    "ownerName": "三木正浩",
+    "breeder": "グランド牧場",
+    "area": "新ひだか町",
+    "birth": "2024年3月3日",
+    "sale": "8,800万円 (2024年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ラコンチャビエン",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "1-1-0-3",
+      "best": "26'3歳未勝利"
+     },
+     {
+      "name": "ミストレス",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "2-1-0-17",
+      "best": "25'宇治川特別(2勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "キトゥンズクラフト",
@@ -1597,7 +2759,68 @@
      "jra": "pw01sde1007202603020220260823/DD"
     }
    ],
-   "netkeibaId": "2024107027"
+   "netkeibaId": "2024107027",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024107027/",
+    "trainer": "池江泰寿",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "社台コーポレーション白老ファーム",
+    "area": "白老町",
+    "birth": "2024年4月19日",
+    "club": "1口:125万円/40口",
+    "siblings": [
+     {
+      "name": "フォンドルレール",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "ルヴァンスレーヴ",
+      "record": "0-0-1-10",
+      "best": ""
+     },
+     {
+      "name": "リンクスティップ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "キタサンブラック",
+      "record": "1-2-1-5",
+      "best": "24'2歳未勝利"
+     },
+     {
+      "name": "デュアルウィルダー",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "ヨシダ",
+      "record": "3-0-3-0",
+      "best": "25'青嵐賞(2勝クラス)"
+     },
+     {
+      "name": "コレクテイニア",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "Collected",
+      "record": "3-6-4-18",
+      "best": "26'清秋ジャンプS(OP)"
+     },
+     {
+      "name": "スエトニウス",
+      "year": 2019,
+      "sex": "セ",
+      "sire": "Carpe Diem",
+      "record": "1-2-2-12",
+      "best": "22'3歳未勝利"
+     },
+     {
+      "name": "キトゥンズワルツ",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "Air Force Blue",
+      "record": "1-0-0-15",
+      "best": "21'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "クロダテ",
@@ -1631,7 +2854,18 @@
      "jra": "pw01sde1003202602030620260704/59"
     }
    ],
-   "netkeibaId": "2024100686"
+   "netkeibaId": "2024100686",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024100686/",
+    "trainer": "田中博康",
+    "center": "美浦",
+    "ownerName": "ゴドルフィン",
+    "breeder": "ダーレー・ジャパン・ファーム",
+    "area": "日高町",
+    "birth": "2024年1月26日",
+    "siblings": []
+   }
   },
   {
    "name": "シェーンリヒト",
@@ -1664,6 +2898,19 @@
     "source": "デイリースポーツ",
     "checkedAt": "2026-12-11",
     "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
+   },
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024105874/",
+    "trainer": "手塚貴久",
+    "center": "美浦",
+    "ownerName": "DMMドリームクラブ",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年2月8日",
+    "sale": "8,580万円 (2025年 セレクトセール)",
+    "club": "1口:4.4万円/2000口",
+    "siblings": []
    }
   },
   {
@@ -1698,7 +2945,28 @@
      "jra": "pw01sde1008202605010620261107/E5"
     }
    ],
-   "netkeibaId": "2024106622"
+   "netkeibaId": "2024106622",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106622/",
+    "trainer": "矢作芳人",
+    "center": "栗東",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月31日",
+    "club": "1口:40万円/400口",
+    "siblings": [
+     {
+      "name": "マルシュボヌール",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "ドレフォン",
+      "record": "0-0-1-6",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "ヒシレガシー",
@@ -1707,7 +2975,44 @@
    "dam": "ラビットラン",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106063"
+   "netkeibaId": "2024106063",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106063/",
+    "trainer": "杉山晴紀",
+    "center": "栗東",
+    "ownerName": "HishiPartners",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年5月1日",
+    "sale": "3億5,200万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ラパンドール",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "コントレイル",
+      "record": "1-0-0-5",
+      "best": "26'3歳未勝利"
+     },
+     {
+      "name": "ファジーロップ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "サートゥルナーリア",
+      "record": "0-0-0-4",
+      "best": ""
+     },
+     {
+      "name": "バニーホップ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "イスラボニータ",
+      "record": "1-0-0-10",
+      "best": "ひだかトロッコ祭り賞"
+     }
+    ]
+   }
   },
   {
    "name": "ポーラールート",
@@ -1733,7 +3038,52 @@
      "jra": "pw01sde1001202602050520260905/A9"
     }
    ],
-   "netkeibaId": "2024106379"
+   "netkeibaId": "2024106379",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106379/",
+    "trainer": "武英智",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年5月6日",
+    "club": "1口:175万円/40口",
+    "siblings": [
+     {
+      "name": "ゴーラッキー",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "キタサンブラック",
+      "record": "4-0-0-2",
+      "best": "26'ウェルカムS(3勝クラス)"
+     },
+     {
+      "name": "シーラスストリーク",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "0-0-2-1",
+      "best": ""
+     },
+     {
+      "name": "ツーネサーン",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "Frankel",
+      "record": "2-4-2-13",
+      "best": "26'4歳以上1勝クラス"
+     },
+     {
+      "name": "ペースセッティング",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "Showcasing",
+      "record": "5-8-3-13",
+      "best": "兵庫ウインターC"
+     }
+    ]
+   }
   },
   {
    "name": "母フューチャーベース24",
@@ -1743,7 +3093,32 @@
    "provisional": true,
    "prize": 0,
    "netkeibaId": "2024106009",
-   "races": []
+   "races": [],
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106009/",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年4月12日",
+    "siblings": [
+     {
+      "name": "ルパピヨンブラン",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "ゴールドドリーム",
+      "record": "1-2-1-11",
+      "best": "バーボン賞"
+     },
+     {
+      "name": "グレイルクエスト",
+      "year": 2022,
+      "sex": "セ",
+      "sire": "リアルインパクト",
+      "record": "2-3-2-6",
+      "best": "26'4歳以上1勝クラス"
+     }
+    ]
+   }
   },
   {
    "name": "ログポーズ",
@@ -1753,7 +3128,36 @@
    "formerName": "母プティフォリー24",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106564"
+   "netkeibaId": "2024106564",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106564/",
+    "trainer": "宮田敬介",
+    "center": "美浦",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月16日",
+    "club": "1口:14万円/500口",
+    "siblings": [
+     {
+      "name": "アルバンヌ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "アドマイヤマーズ",
+      "record": "2-1-0-2",
+      "best": "25'サフラン賞(1勝クラス)"
+     },
+     {
+      "name": "タイセイプランセス",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "リアルスティール",
+      "record": "3-0-2-7",
+      "best": "26'月岡温泉特別(2勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "マルケジーナ",
@@ -1763,7 +3167,52 @@
    "formerName": "母マルケッサ24",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106620"
+   "netkeibaId": "2024106620",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106620/",
+    "trainer": "杉山晴紀",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月11日",
+    "club": "1口:175万円/40口",
+    "siblings": [
+     {
+      "name": "ヴィスコンテッサ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "シルバーステート",
+      "record": "1-1-2-3",
+      "best": "25'2歳未勝利"
+     },
+     {
+      "name": "マリアイリダータ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "5-3-1-1",
+      "best": "26'福島記念(G3)"
+     },
+     {
+      "name": "バロネッサ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "3-3-1-7",
+      "best": "24'3歳以上2勝クラス"
+     },
+     {
+      "name": "ドゥラエレーデ",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "ドゥラメンテ",
+      "record": "2-4-4-17",
+      "best": "22'ホープフルS(G1)"
+     }
+    ]
+   }
   },
   {
    "name": "イルリサット",
@@ -1781,7 +3230,36 @@
      "jra": "pw01sde1001202602040520260830/18"
     }
    ],
-   "netkeibaId": "2024106115"
+   "netkeibaId": "2024106115",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106115/",
+    "trainer": "菊沢隆徳",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月23日",
+    "club": "1口:175万円/40口",
+    "siblings": [
+     {
+      "name": "アエログラム",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "シルバーステート",
+      "record": "0-1-1-4",
+      "best": ""
+     },
+     {
+      "name": "コンドライト",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "ドゥラメンテ",
+      "record": "0-2-1-4",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "エターナルバラード",
@@ -1807,7 +3285,28 @@
      "jra": "pw01sde1009202604090520260927/55"
     }
    ],
-   "netkeibaId": "2024106505"
+   "netkeibaId": "2024106505",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106505/",
+    "trainer": "武幸四郎",
+    "center": "栗東",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月4日",
+    "club": "1口:10万円/500口",
+    "siblings": [
+     {
+      "name": "カヴァレリッツォ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "サートゥルナーリア",
+      "record": "3-1-0-2",
+      "best": "25'朝日杯フューチュリティS(G1)"
+     }
+    ]
+   }
   },
   {
    "name": "オールシティキング",
@@ -1816,7 +3315,19 @@
    "dam": "セルフレスリー",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106425"
+   "netkeibaId": "2024106425",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106425/",
+    "trainer": "手塚貴久",
+    "center": "美浦",
+    "ownerName": "藤田晋",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月29日",
+    "sale": "2億900万円 (2025年 セレクトセール)",
+    "siblings": []
+   }
   },
   {
    "name": "ダイナマイク",
@@ -1842,7 +3353,28 @@
      "jra": "pw01sde1009202603040520260614/E3"
     }
    ],
-   "netkeibaId": "2024106368"
+   "netkeibaId": "2024106368",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106368/",
+    "trainer": "中内田充",
+    "center": "栗東",
+    "ownerName": "藤田晋",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月11日",
+    "sale": "2億6,400万円 (2024年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ラヴィニール",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "1-0-0-4",
+      "best": "26'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "ハッピーダイフゴー",
@@ -1851,7 +3383,52 @@
    "dam": "リリーズキャンドル",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106704"
+   "netkeibaId": "2024106704",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106704/",
+    "trainer": "斎藤誠",
+    "center": "美浦",
+    "ownerName": "米原恭淳",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月20日",
+    "sale": "2億5,300万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "リスレジャンデール",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "1-2-0-3",
+      "best": "25'2歳未勝利"
+     },
+     {
+      "name": "ダノングレイ",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "1-0-1-19",
+      "best": "C3三"
+     },
+     {
+      "name": "ミッキーキャンドル",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "0-2-5-6",
+      "best": ""
+     },
+     {
+      "name": "ダズリングブレイヴ",
+      "year": 2020,
+      "sex": "セ",
+      "sire": "Saxon Warrior",
+      "record": "3-1-4-7",
+      "best": "25'皆生特別(2勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "ホウオウモノポリー",
@@ -1877,7 +3454,28 @@
      "jra": "pw01sde1004202602030220260801/13"
     }
    ],
-   "netkeibaId": "2024106175"
+   "netkeibaId": "2024106175",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106175/",
+    "trainer": "友道康夫",
+    "center": "栗東",
+    "ownerName": "小笹芳央",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月29日",
+    "sale": "2億2,000万円 (2024年 ノーザンファームミックスセール)",
+    "siblings": [
+     {
+      "name": "ハイランドパレス",
+      "year": 2023,
+      "sex": "セ",
+      "sire": "Palace Pier",
+      "record": "0-0-0-3",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "マルスレジーナ",
@@ -1911,7 +3509,60 @@
      "jra": "pw01sde1004202602080420260816/C7"
     }
    ],
-   "netkeibaId": "2024106621"
+   "netkeibaId": "2024106621",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106621/",
+    "trainer": "森一誠",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月28日",
+    "club": "1口:100万円/40口",
+    "siblings": [
+     {
+      "name": "マルサーラ",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "ロードカナロア",
+      "record": "0-0-0-1",
+      "best": ""
+     },
+     {
+      "name": "サツキノジョウ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "レイデオロ",
+      "record": "2-1-2-12",
+      "best": "24'3歳以上1勝クラス"
+     },
+     {
+      "name": "グロッターリエ",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "ハービンジャー",
+      "record": "0-0-0-1",
+      "best": ""
+     },
+     {
+      "name": "エリカヴィータ",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "キングカメハメハ",
+      "record": "2-0-0-21",
+      "best": "22'フローラS(G2)"
+     },
+     {
+      "name": "フラワリングナイト",
+      "year": 2017,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "2-0-2-16",
+      "best": "22'北斗特別(1勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "リボンロード",
@@ -1937,7 +3588,52 @@
      "jra": "pw01sde1004202602070320260815/E2"
     }
    ],
-   "netkeibaId": "2024107154"
+   "netkeibaId": "2024107154",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024107154/",
+    "trainer": "上原佑紀",
+    "center": "美浦",
+    "ownerName": "藤田晋",
+    "breeder": "レイクヴィラファーム",
+    "area": "洞爺湖町",
+    "birth": "2024年4月18日",
+    "sale": "7,920万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ポートデラメール",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "ナダル",
+      "record": "3-3-0-4",
+      "best": "26'3歳以上2勝クラス"
+     },
+     {
+      "name": "アルナシーム",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "7-2-0-19",
+      "best": "25'中山金杯(G3)"
+     },
+     {
+      "name": "ナローパス",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "ハービンジャー",
+      "record": "5-5-3-23",
+      "best": "C8組"
+     },
+     {
+      "name": "ロジマジェスティ",
+      "year": 2017,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "0-0-2-5",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "レッジェランツァ",
@@ -1963,7 +3659,19 @@
      "jra": "pw01sde1003202602020520260628/5E"
     }
    ],
-   "netkeibaId": "2024106982"
+   "netkeibaId": "2024106982",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106982/",
+    "trainer": "田中博康",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "社台コーポレーション白老ファーム",
+    "area": "白老町",
+    "birth": "2024年1月24日",
+    "club": "1口:90万円/40口",
+    "siblings": []
+   }
   },
   {
    "name": "エムズビヨンド",
@@ -1973,7 +3681,89 @@
    "formerName": "母モシーン24",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106655"
+   "netkeibaId": "2024106655",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106655/",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月25日",
+    "sale": "4億6,200万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "モートンアイランド",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "モーリス",
+      "record": "2-1-1-2",
+      "best": "26'3歳以上1勝クラス"
+     },
+     {
+      "name": "コジオスコ",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "0-1-2-1",
+      "best": ""
+     },
+     {
+      "name": "ダノンエアズロック",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "3-1-2-8",
+      "best": "24'プリンシパルS(L)"
+     },
+     {
+      "name": "カーペンタリア",
+      "year": 2019,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "3-0-2-7",
+      "best": "23'石和特別(2勝クラス)"
+     },
+     {
+      "name": "リバースレー",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "0-0-0-4",
+      "best": ""
+     },
+     {
+      "name": "モーソンピーク",
+      "year": 2017,
+      "sex": "牡",
+      "sire": "ディープインパクト",
+      "record": "3-3-3-13",
+      "best": "23'4歳以上2勝クラス"
+     },
+     {
+      "name": "パロネラ",
+      "year": 2016,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "0-4-1-3",
+      "best": ""
+     },
+     {
+      "name": "プリモシーン",
+      "year": 2015,
+      "sex": "牝",
+      "sire": "ディープインパクト",
+      "record": "4-3-1-11",
+      "best": "18'関屋記念(G3)"
+     },
+     {
+      "name": "キャリコ",
+      "year": 2014,
+      "sex": "牝",
+      "sire": "ディープインパクト",
+      "record": "0-0-0-5",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "エウゲニオス",
@@ -1991,7 +3781,76 @@
      "jra": "pw01sde1005202605020520261108/82"
     }
    ],
-   "netkeibaId": "2024106757"
+   "netkeibaId": "2024106757",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106757/",
+    "trainer": "鹿戸雄一",
+    "center": "美浦",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月8日",
+    "club": "1口:12.5万円/400口",
+    "siblings": [
+     {
+      "name": "プリヴィマーク",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "バゴ",
+      "record": "0-0-0-8",
+      "best": ""
+     },
+     {
+      "name": "スペードギニー",
+      "year": 2022,
+      "sex": "セ",
+      "sire": "リオンディーズ",
+      "record": "2-3-2-8",
+      "best": "天秤ひなみ6thAnniversary杯"
+     },
+     {
+      "name": "ラントリサント",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ドレフォン",
+      "record": "3-7-7-22",
+      "best": "B7組"
+     },
+     {
+      "name": "ミントマーク",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "ルーラーシップ",
+      "record": "2-4-0-11",
+      "best": "25'3歳以上1勝クラス"
+     },
+     {
+      "name": "シュプールロイヤル",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "0-0-0-10",
+      "best": ""
+     },
+     {
+      "name": "ジュビリーヘッド",
+      "year": 2017,
+      "sex": "牡",
+      "sire": "ロードカナロア",
+      "record": "5-9-5-27",
+      "best": "23'カーバンクルS(OP)"
+     },
+     {
+      "name": "ノーブルワークス",
+      "year": 2016,
+      "sex": "牝",
+      "sire": "ワークフォース",
+      "record": "2-0-4-4",
+      "best": "20'喜多方特別(1勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "エクアトーレ",
@@ -2016,6 +3875,59 @@
     "source": "デイリースポーツ",
     "checkedAt": "2026-12-11",
     "url": "https://www.daily.co.jp/umaya/news/2026/11/04/0021000059.shtml"
+   },
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106349/",
+    "trainer": "田中博康",
+    "center": "美浦",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月7日",
+    "club": "1口:20万円/500口",
+    "siblings": [
+     {
+      "name": "イクシード",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "キタサンブラック",
+      "record": "2-0-2-0",
+      "best": "26'カーネーションC(1勝クラス)"
+     },
+     {
+      "name": "ガルサブランカ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "2-1-2-7",
+      "best": "25'4歳以上1勝クラス"
+     },
+     {
+      "name": "イクイノックス",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "キタサンブラック",
+      "record": "8-2-0-0",
+      "best": "23'ジャパンC(G1)"
+     },
+     {
+      "name": "ヴァイスメテオール",
+      "year": 2018,
+      "sex": "牡",
+      "sire": "キングカメハメハ",
+      "record": "4-0-0-4",
+      "best": "21'ラジオNIKKEI賞(G3)"
+     },
+     {
+      "name": "ミスビアンカ",
+      "year": 2017,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "3-2-1-12",
+      "best": "21'3歳以上2勝クラス"
+     }
+    ]
    }
   },
   {
@@ -2025,7 +3937,75 @@
    "dam": "アパパネ",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106142"
+   "netkeibaId": "2024106142",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106142/",
+    "trainer": "蛯名正義",
+    "center": "美浦",
+    "ownerName": "金子真人ホールディングス",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月5日",
+    "siblings": [
+     {
+      "name": "アマキヒ",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "ブラックタイド",
+      "record": "4-1-2-5",
+      "best": "26'松籟S(3勝クラス)"
+     },
+     {
+      "name": "バードウォッチャー",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "ブラックタイド",
+      "record": "2-1-1-19",
+      "best": "25'4歳以上1勝クラス"
+     },
+     {
+      "name": "アスパルディーコ",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "ブラックタイド",
+      "record": "1-0-0-5",
+      "best": "22'2歳未勝利"
+     },
+     {
+      "name": "アカイトリノムスメ",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "ディープインパクト",
+      "record": "4-1-0-3",
+      "best": "21'秋華賞(G1)"
+     },
+     {
+      "name": "ラインベック",
+      "year": 2017,
+      "sex": "セ",
+      "sire": "ディープインパクト",
+      "record": "5-3-3-28",
+      "best": "23'東風S(L)"
+     },
+     {
+      "name": "ジナンボー",
+      "year": 2015,
+      "sex": "牡",
+      "sire": "ディープインパクト",
+      "record": "4-2-2-8",
+      "best": "19'ジューンS(3勝クラス)"
+     },
+     {
+      "name": "モクレレ",
+      "year": 2014,
+      "sex": "セ",
+      "sire": "ディープインパクト",
+      "record": "4-4-3-16",
+      "best": "21'阿賀野川特別(2勝クラス)"
+     }
+    ]
+   }
   },
   {
    "name": "ジェニスタ",
@@ -2034,7 +4014,84 @@
    "dam": "キラーグレイシス",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106266"
+   "netkeibaId": "2024106266",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106266/",
+    "trainer": "宮田敬介",
+    "center": "美浦",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月30日",
+    "club": "1口:15万円/400口",
+    "siblings": [
+     {
+      "name": "ヘイジュード",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "キタサンブラック",
+      "record": "1-1-2-3",
+      "best": "26'3歳未勝利"
+     },
+     {
+      "name": "キラーチューン",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "ドゥラメンテ",
+      "record": "0-0-0-3",
+      "best": ""
+     },
+     {
+      "name": "ジェイパームス",
+      "year": 2020,
+      "sex": "セ",
+      "sire": "ジャスタウェイ",
+      "record": "6-0-1-10",
+      "best": "25'ペルセウスS(OP)"
+     },
+     {
+      "name": "キラーアビリティ",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "ディープインパクト",
+      "record": "3-2-0-13",
+      "best": "21'ホープフルS(G1)"
+     },
+     {
+      "name": "フィリポナ",
+      "year": 2017,
+      "sex": "牝",
+      "sire": "ブラックタイド",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "キラープレゼンス",
+      "year": 2016,
+      "sex": "牝",
+      "sire": "ハーツクライ",
+      "record": "1-1-5-3",
+      "best": "18'2歳未勝利"
+     },
+     {
+      "name": "グロンフォール",
+      "year": 2015,
+      "sex": "牡",
+      "sire": "ハーツクライ",
+      "record": "8-5-2-16",
+      "best": "19'4歳以上500万下"
+     },
+     {
+      "name": "キラービューティ",
+      "year": 2014,
+      "sex": "牝",
+      "sire": "ゼンノロブロイ",
+      "record": "4-3-1-16",
+      "best": "19'3歳以上2勝クラス"
+     }
+    ]
+   }
   },
   {
    "name": "スターリーフライト",
@@ -2043,7 +4100,28 @@
    "dam": "ヤングスター",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024106663"
+   "netkeibaId": "2024106663",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106663/",
+    "trainer": "安田翔伍",
+    "center": "栗東",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月19日",
+    "club": "1口:17.5万円/400口",
+    "siblings": [
+     {
+      "name": "エリキング",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "キズナ",
+      "record": "4-2-0-2",
+      "best": "25'神戸新聞杯(G2)"
+     }
+    ]
+   }
   },
   {
    "name": "スプレマレイナ",
@@ -2061,7 +4139,28 @@
      "jra": "pw01sde1005202605030620261114/10"
     }
    ],
-   "netkeibaId": "2024106297"
+   "netkeibaId": "2024106297",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106297/",
+    "trainer": "木村哲也",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月4日",
+    "club": "1口:250万円/40口",
+    "siblings": [
+     {
+      "name": "グランマエストロ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "0-2-2-5",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "ダノンデスティニー",
@@ -2079,7 +4178,19 @@
      "jra": "pw01sde1008202605020520261108/60"
     }
    ],
-   "netkeibaId": "2024106313"
+   "netkeibaId": "2024106313",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106313/",
+    "trainer": "中内田充",
+    "center": "栗東",
+    "ownerName": "ダノックス",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月27日",
+    "sale": "3億3,000万円 (2025年 セレクトセール)",
+    "siblings": []
+   }
   },
   {
    "name": "ドラゴンバルド",
@@ -2113,7 +4224,60 @@
      "jra": "pw01sde1007202602060320260809/E7"
     }
    ],
-   "netkeibaId": "2024106649"
+   "netkeibaId": "2024106649",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106649/",
+    "trainer": "福永祐一",
+    "center": "栗東",
+    "ownerName": "窪田芳郎",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月15日",
+    "sale": "2億8,600万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "サトノトリニティ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "サトノダイヤモンド",
+      "record": "2-0-2-11",
+      "best": "3歳C2二組"
+     },
+     {
+      "name": "ダノンフェアレディ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "キズナ",
+      "record": "3-0-1-3",
+      "best": "25'花見小路特別(2勝クラス)"
+     },
+     {
+      "name": "エリカエスティーム",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "モーリス",
+      "record": "1-0-1-5",
+      "best": "23'2歳未勝利"
+     },
+     {
+      "name": "ダイヤモンドハンズ",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "サトノダイヤモンド",
+      "record": "2-1-3-6",
+      "best": "26'4歳以上1勝クラス"
+     },
+     {
+      "name": "ロジモーリス",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "モーリス",
+      "record": "0-1-3-2",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "プルヴィナル",
@@ -2139,7 +4303,60 @@
      "jra": "pw01sde1006202604050520260919/CB"
     }
    ],
-   "netkeibaId": "2024106287"
+   "netkeibaId": "2024106287",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106287/",
+    "trainer": "栗田徹",
+    "center": "美浦",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月1日",
+    "club": "1口:12.5万円/400口",
+    "siblings": [
+     {
+      "name": "レイニング",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "サートゥルナーリア",
+      "record": "4-1-0-6",
+      "best": "26'IFHA杯むらさき賞(3勝クラス)"
+     },
+     {
+      "name": "プレドミナル",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "0-0-2-1",
+      "best": ""
+     },
+     {
+      "name": "アライバル",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "ハービンジャー",
+      "record": "1-2-0-4",
+      "best": "21'2歳新馬"
+     },
+     {
+      "name": "ククナ",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "キングカメハメハ",
+      "record": "3-6-4-7",
+      "best": "23'早春S(3勝クラス)"
+     },
+     {
+      "name": "イルミナル",
+      "year": 2017,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "0-3-1-3",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "ラッキースパークル",
@@ -2157,7 +4374,19 @@
      "jra": "pw01sde1003202602020520260628/5E"
     }
    ],
-   "netkeibaId": "2024106675"
+   "netkeibaId": "2024106675",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106675/",
+    "trainer": "松永幹夫",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年2月19日",
+    "club": "1口:300万円/40口",
+    "siblings": []
+   }
   },
   {
    "name": "アスクレコードモア",
@@ -2166,7 +4395,36 @@
    "dam": "カリーナミア",
    "prize": 0,
    "races": [],
-   "netkeibaId": "2024105811"
+   "netkeibaId": "2024105811",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024105811/",
+    "trainer": "矢作芳人",
+    "center": "栗東",
+    "ownerName": "廣崎利洋HD",
+    "breeder": "社台ファーム",
+    "area": "千歳市",
+    "birth": "2024年3月15日",
+    "sale": "4億700万円 (2024年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "カラペルソナ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "1-0-0-7",
+      "best": "25'2歳未勝利"
+     },
+     {
+      "name": "ソングオブカリーナ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "Uncle Mo",
+      "record": "0-0-0-0",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "エルドボルグ",
@@ -2191,6 +4449,18 @@
     "source": "デイリースポーツ",
     "checkedAt": "2026-12-11",
     "url": "https://www.daily.co.jp/umaya/news/2026/11/13/0021028009.shtml"
+   },
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106314/",
+    "trainer": "斉藤崇史",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月22日",
+    "club": "1口:250万円/40口",
+    "siblings": []
    }
   },
   {
@@ -2225,7 +4495,68 @@
      "jra": "pw01sde1009202603040520260614/E3"
     }
    ],
-   "netkeibaId": "2024104698"
+   "netkeibaId": "2024104698",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024104698/",
+    "trainer": "松永幹夫",
+    "center": "栗東",
+    "ownerName": "前田幸大",
+    "breeder": "千代田牧場",
+    "area": "新ひだか町",
+    "birth": "2024年3月30日",
+    "sale": "6,600万円 (2024年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "インヴォーグ",
+      "year": 2022,
+      "sex": "牝",
+      "sire": "ロードカナロア",
+      "record": "4-1-1-8",
+      "best": "26'仲秋S(3勝クラス)"
+     },
+     {
+      "name": "チアーズ",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "ルーラーシップ",
+      "record": "2-0-2-6",
+      "best": "C1二"
+     },
+     {
+      "name": "メイプルリズム",
+      "year": 2018,
+      "sex": "牝",
+      "sire": "モーリス",
+      "record": "1-2-1-9",
+      "best": "21'3歳未勝利"
+     },
+     {
+      "name": "アイネバーフェイル",
+      "year": 2015,
+      "sex": "牝",
+      "sire": "ノヴェリスト",
+      "record": "1-0-1-11",
+      "best": "18'3歳未勝利"
+     },
+     {
+      "name": "エンパイアブレイク",
+      "year": 2013,
+      "sex": "牝",
+      "sire": "エンパイアメーカー",
+      "record": "2-1-2-9",
+      "best": "17'4歳以上500万下"
+     },
+     {
+      "name": "トウシンハンター",
+      "year": 2012,
+      "sex": "牝",
+      "sire": "エンパイアメーカー",
+      "record": "1-0-1-14",
+      "best": "15'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "チェスティーノ",
@@ -2243,7 +4574,52 @@
      "jra": "pw01sde1004202603040420260830/72"
     }
    ],
-   "netkeibaId": "2024106452"
+   "netkeibaId": "2024106452",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106452/",
+    "trainer": "鹿戸雄一",
+    "center": "美浦",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月11日",
+    "club": "1口:300万円/40口",
+    "siblings": [
+     {
+      "name": "チェルヴァーラ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "3-1-2-0",
+      "best": "26'清滝特別(2勝クラス)"
+     },
+     {
+      "name": "アルレッキーノ",
+      "year": 2022,
+      "sex": "セ",
+      "sire": "ブリックスアンドモルタル",
+      "record": "1-3-0-4",
+      "best": "24'2歳未勝利"
+     },
+     {
+      "name": "チェルヴィニア",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "ハービンジャー",
+      "record": "4-2-0-10",
+      "best": "24'優駿牝馬(G1)"
+     },
+     {
+      "name": "ノッキングポイント",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "3-1-1-6",
+      "best": "23'新潟記念(G3)"
+     }
+    ]
+   }
   },
   {
    "name": "チャランダマルツ",
@@ -2261,7 +4637,28 @@
      "jra": "pw01sde1003202602080620260719/A3"
     }
    ],
-   "netkeibaId": "2024106609"
+   "netkeibaId": "2024106609",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106609/",
+    "trainer": "上原佑紀",
+    "center": "美浦",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月12日",
+    "club": "1口:7万円/500口",
+    "siblings": [
+     {
+      "name": "シャインアルプス",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "シルバーステート",
+      "record": "0-3-0-0",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "トゥーレジット",
@@ -2279,7 +4676,76 @@
      "jra": "pw01sde1007202602040320260802/D6"
     }
    ],
-   "netkeibaId": "2024106741"
+   "netkeibaId": "2024106741",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106741/",
+    "trainer": "池江泰寿",
+    "center": "栗東",
+    "ownerName": "金子真人ホールディングス",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年3月17日",
+    "sale": "1億4,300万円 (2025年 セレクトセール)",
+    "siblings": [
+     {
+      "name": "ペガサスジルシ",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "ブリックスアンドモルタル",
+      "record": "0-1-2-5",
+      "best": ""
+     },
+     {
+      "name": "タンテドヴィーヴル",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "ルヴァンスレーヴ",
+      "record": "2-2-1-10",
+      "best": "26'4歳以上1勝クラス"
+     },
+     {
+      "name": "トルタディメーレ",
+      "year": 2021,
+      "sex": "牝",
+      "sire": "モーリス",
+      "record": "0-0-0-2",
+      "best": ""
+     },
+     {
+      "name": "ヴェイパーウェイヴ",
+      "year": 2020,
+      "sex": "牝",
+      "sire": "サトノクラウン",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "ローシャムパーク",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "ハービンジャー",
+      "record": "7-4-2-11",
+      "best": "23'オールカマー(G2)"
+     },
+     {
+      "name": "ゾディアックサイン",
+      "year": 2018,
+      "sex": "セ",
+      "sire": "モーリス",
+      "record": "1-1-1-6",
+      "best": "20'2歳未勝利"
+     },
+     {
+      "name": "スピッツェンバーグ",
+      "year": 2017,
+      "sex": "牡",
+      "sire": "ハービンジャー",
+      "record": "1-0-2-20",
+      "best": "3歳 200万"
+     }
+    ]
+   }
   },
   {
    "name": "ノヴァルクス",
@@ -2297,7 +4763,28 @@
      "jra": "pw01sde1005202604090520261025/78"
     }
    ],
-   "netkeibaId": "2024106557"
+   "netkeibaId": "2024106557",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106557/",
+    "trainer": "鹿戸雄一",
+    "center": "美浦",
+    "ownerName": "シルクレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月22日",
+    "club": "1口:9万円/500口",
+    "siblings": [
+     {
+      "name": "ブランヴァンダイク",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "1-1-0-6",
+      "best": "26'3歳未勝利"
+     }
+    ]
+   }
   },
   {
    "name": "フォーセブンライズ",
@@ -2315,7 +4802,19 @@
      "jra": "pw01sde1008202605040520261115/69"
     }
    ],
-   "netkeibaId": "2024106489"
+   "netkeibaId": "2024106489",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106489/",
+    "trainer": "友道康夫",
+    "center": "栗東",
+    "ownerName": "エムズレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年1月18日",
+    "sale": "2億900万円 (2024年 ノーザンファームミックスセール)",
+    "siblings": []
+   }
   },
   {
    "name": "リスグロワール",
@@ -2341,7 +4840,36 @@
      "jra": "pw01sde1009202604020520260906/BF"
     }
    ],
-   "netkeibaId": "2024106690"
+   "netkeibaId": "2024106690",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106690/",
+    "trainer": "矢作芳人",
+    "center": "栗東",
+    "ownerName": "キャロットファーム",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月1日",
+    "club": "1口:20万円/400口",
+    "siblings": [
+     {
+      "name": "ジリアート",
+      "year": 2023,
+      "sex": "牝",
+      "sire": "エピファネイア",
+      "record": "0-0-1-5",
+      "best": ""
+     },
+     {
+      "name": "シュヴェルトリリエ",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "0-1-1-4",
+      "best": ""
+     }
+    ]
+   }
   },
   {
    "name": "レイデアルマス",
@@ -2383,7 +4911,60 @@
      "jra": "pw01sde1005202603060520260621/C4"
     }
    ],
-   "netkeibaId": "2024106436"
+   "netkeibaId": "2024106436",
+   "profile": {
+    "checkedAt": "2026-12-13",
+    "url": "https://db.netkeiba.com/horse/2024106436/",
+    "trainer": "杉山佳明",
+    "center": "栗東",
+    "ownerName": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "area": "安平町",
+    "birth": "2024年4月9日",
+    "club": "1口:125万円/40口",
+    "siblings": [
+     {
+      "name": "ゴンファロニエーレ",
+      "year": 2023,
+      "sex": "牡",
+      "sire": "エピファネイア",
+      "record": "1-1-1-3",
+      "best": "26'3歳未勝利"
+     },
+     {
+      "name": "ヴィジョンメーカー",
+      "year": 2022,
+      "sex": "牡",
+      "sire": "ルーラーシップ",
+      "record": "1-2-1-5",
+      "best": "25'3歳未勝利"
+     },
+     {
+      "name": "キーノート",
+      "year": 2021,
+      "sex": "牡",
+      "sire": "モーリス",
+      "record": "0-0-0-0",
+      "best": ""
+     },
+     {
+      "name": "キングズレイン",
+      "year": 2020,
+      "sex": "牡",
+      "sire": "ルーラーシップ",
+      "record": "3-1-2-3",
+      "best": "23'町田特別(2勝クラス)"
+     },
+     {
+      "name": "クロンマクノイズ",
+      "year": 2019,
+      "sex": "牡",
+      "sire": "ロードカナロア",
+      "record": "0-0-2-8",
+      "best": ""
+     }
+    ]
+   }
   }
  ]
 }

@@ -499,6 +499,7 @@ function profileBlock(h) {
   if (!p) return '<div class="pf"><div class="src">紹介情報は準備中です。</div></div>';
   const rows = [];
   if (p.trainer) rows.push(['厩舎', `${esc(p.trainer)}${p.center ? `（${esc(p.center)}）` : ''}`]);
+  else rows.push(['厩舎', '未定（まだ競走馬登録前）']);
   if (p.ownerName) rows.push(['馬主', esc(p.ownerName)]);
   if (p.breeder) rows.push(['生産者', `${esc(p.breeder)}${p.area ? `（${esc(p.area)}）` : ''}`]);
   if (p.birth) rows.push(['生年月日', esc(p.birth)]);
