@@ -253,6 +253,7 @@ def cmd_results(a, b, write=False):
             e['pop'] = f['pop']
         e['raceId'] = f['raceId']
         e['jra'] = f['jra']
+        e['prize'] = prize   # そのレースで得た本賞金（画面の「獲得ポイント」）
         added.append((h, e, prize))
         print(f"追加 {h['owner']} {h['name']} {e['date']} {e['race']} {finish} {e.get('pop', '-')}人気 本賞金+{prize // 10000}万円")
     if write:

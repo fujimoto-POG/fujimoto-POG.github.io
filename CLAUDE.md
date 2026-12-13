@@ -83,7 +83,8 @@
       "checkedAt": "YYYY-MM-DD", "url": "https://db.netkeiba.com/horse/<ID>/" },
     "races": [{ "date": "YYYY-MM-DD", "race": "競馬場 レース名", "finish": "1着", "pop": 3,
                 "raceId": "202605050711",                  // netkeiba の race_id（年4+場2+回2+日2+R2）
-                "jra": "pw01sde1005202605061120261123/CF" }]  // JRA 公式結果ページの CNAME
+                "jra": "pw01sde1005202605061120261123/CF",  // JRA 公式結果ページの CNAME
+                "prize": 15000000 }]                         // そのレースの本賞金（円。6着以下は0）。結果タブに「獲得 +1,500万円」と小さく出す。合計は horses[].prize と一致させる
     // 新しい順。pop は単勝人気
   }]
 }
