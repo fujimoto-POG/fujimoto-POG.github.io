@@ -14,6 +14,7 @@
   - `python3 tools/pog.py news 14` … デイリー「うま屋」の直近14日の記事本文から指名馬の記述を抜き出す（次走・故障・放牧の手がかり）。
   - `python3 tools/pog.py findid 馬名` … netkeiba の馬ID を探す（Mac のみ）。
   - `python3 tools/pog.py profile 参加者名 --write` … 登録馬紹介ページ用に、その参加者の指名馬の厩舎・馬主・生産者・生年月日・落札額（セリ）／募集価格（クラブ）・年上の兄弟（母の産駒の通算成績と主な勝鞍）を netkeiba から集めて `horses[].profile` に書く（Mac のみ。1回集めれば変わらない情報。`note` など手で書いた評判は残す）。
+  - `python3 tools/pog.py stamp status 手動` … 管理画面の「最終更新」（`lastRun`）を今の日時にする（status＝馬の状態、results＝成績、schedule＝出走予定）。Claude が状態・成績・予定の作業をしたら最後に必ず実行する（`results --write` と `auto` は自動で記録する）。
   - `python3 tools/pog.py auto` … 成績・出走予定・馬名・抹消をまとめて自動処理（GitHub Actions が使う）。
   ツールの結果だけで足りないとき（スポニチ・報知・日刊・サンスポ・東スポ、クラブ近況など）は WebSearch で補う。
 
@@ -48,6 +49,9 @@
   "season": "2026-2027",
   "updatedAt": "YYYY-MM-DD",          // 成績を確認した日（画面上部「成績」）
   "infoUpdatedAt": "YYYY-MM-DD",      // 出走予定・馬の状態を確認した日（画面上部「情報」）。情報を確認したら変更がなくても今日にする
+  "lastRun": {                        // 管理画面の各ボタンの右に出す「最終更新」。自動更新（auto）は成績・出走予定を記録。
+    "status": {"at": "YYYY-MM-DD HH:MM", "by": "自動" | "手動"},   // Claude の作業は最後に `python3 tools/pog.py stamp status|results|schedule 自動|手動` を実行する
+    "results": {...}, "schedule": {...} },
   "owners": ["コージマン", ...],       // 参加者8人。参加者ボタンはこの順（ユーザー指定）
   "ownerColors": {"ふじえもん": 0, ...}, // 参加者ごとの色番号（index.html の --o0〜--o7）。並び替えても色は変えない
   "info": [{                           // 「情報」タブの履歴。新しい順。消さずに積み上げる
