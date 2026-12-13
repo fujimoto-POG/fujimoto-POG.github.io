@@ -50,7 +50,21 @@ jobs:
           git config user.name "pog-auto-update"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "自動更新 $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
-          git pull --rebase
-          git push
+          git commit -q -m "自動更新 $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
+          # 同じ時刻に Claude の作業などが data.json を push していたら、ぶつかる。
+          # そのときは最新を取り直して、もう一度 auto をかけてから公開する（最大3回）
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push -q; then
+              echo "公開しました"; break
+            fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 tools/pog.py auto
+            python3 -c "import json; json.load(open('data.json'))"
+            if git diff --quiet -- data.json; then echo "変更なし"; exit 0; fi
+            git add data.json
+            git commit -q -m "自動更新 $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
+            [ "$i" = 3 ] && { echo "公開に失敗"; exit 1; }
+          done
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages の再構築依頼は省略"

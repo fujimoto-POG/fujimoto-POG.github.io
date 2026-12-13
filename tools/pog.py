@@ -362,6 +362,8 @@ def cmd_entries_auto():
     entries = jra_entries()
     entered = {(r['date'], hn) for r in entries for hn in r['horses']}
     for r in entries:
+        if r['date'] <= d['updatedAt']:
+            continue   # 成績を取り込み済みの日（終わったレース）は書かない
         race = f"{r['venue']}{r['rno']}R {r['title']}"
         for hn in r['horses']:
             if hn not in names:
