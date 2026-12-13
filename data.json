@@ -24,6 +24,15 @@
  },
  "schedule": [
   {
+   "horse": "オンユアマークス",
+   "date": "2026-12-26",
+   "race": "中山 ホープフルS（GI）",
+   "type": "予定",
+   "source": "デイリースポーツ",
+   "checkedAt": "2026-12-07",
+   "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
+  },
+  {
    "horse": "ノヴァヴェローチェ",
    "date": "2026-12-26",
    "race": "中山 ホープフルS（GI）",
@@ -34,16 +43,56 @@
    "note": "状態に問題がなければ"
   },
   {
-   "horse": "オンユアマークス",
+   "horse": "ソブリオ",
    "date": "2026-12-26",
-   "race": "中山 ホープフルS（GI）",
+   "race": "中山11R ホープフルステークス（GI）",
    "type": "予定",
-   "source": "デイリースポーツ",
-   "checkedAt": "2026-12-07",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
+   "source": "JRA特別登録",
+   "checkedAt": "2026-12-13",
+   "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000605071120261226/0A"
   }
  ],
  "info": [
+  {
+   "date": "2026-12-13",
+   "horse": "ソブリオ",
+   "kind": "出走予定",
+   "text": "12/26 中山11R ホープフルステークス（GI）へ（特別登録）",
+   "source": "JRA特別登録",
+   "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000605071120261226/0A"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "プルヴィナル",
+   "kind": "確定",
+   "text": "12/13 阪神11R 阪神ジュベナイルフィリーズ（GI）に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605041120261213/97"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "ダノンデスティニー",
+   "kind": "確定",
+   "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "ノイエルング",
+   "kind": "確定",
+   "text": "12/13 阪神4R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605040420261213/64"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "ハッピーダイフゴー",
+   "kind": "確定",
+   "text": "12/13 中山5R 2歳新馬に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605040520261213/3B"
+  },
   {
    "date": "2026-12-12",
    "horse": "ダノンダックス",
