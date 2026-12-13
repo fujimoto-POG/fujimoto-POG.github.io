@@ -8,6 +8,7 @@
   python3 tools/pog.py status                                  # 仮名の馬の正式名・抹消を JRA 一覧で確認して書き込む（Mac なら netkeiba でも確認）
   python3 tools/pog.py news 14                                 # デイリー「うま屋」直近14日の記事から指名馬の記述を抜き出す
   python3 tools/pog.py findid 馬名                              # netkeiba の馬ID を探す
+  python3 tools/pog.py stamp status 手動                         # 管理画面に出す「最終更新」を今の時刻にする（status / results / schedule、自動 or 手動）
   python3 tools/pog.py auto                                    # 自動更新（GitHub Actions 用）：成績・出走予定（確定／特別登録）・抹消を data.json に書き込む
 """
 import datetime as dt
@@ -52,6 +53,17 @@ def load():
 
 def save(d):
     open(DATA, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+
+
+def stamp(key, by=None):
+    """管理画面の「最終更新」用に、lastRun[key] を今の日本時間にする。key は status / results / schedule。"""
+    if key not in ('status', 'results', 'schedule'):
+        raise SystemExit(f'stamp: {key} は status / results / schedule のどれか')
+    by = by or ('自動' if os.environ.get('GITHUB_ACTIONS') else '手動')
+    d = load()
+    d.setdefault('lastRun', {})[key] = {'at': now_jst().strftime('%Y-%m-%d %H:%M'), 'by': by}
+    save(d)
+    print(f'最終更新を記録: {key} {d["lastRun"][key]["at"]}（{by}）')
 
 
 def days(a, b):
@@ -593,10 +605,17 @@ if __name__ == '__main__':
         for step in (cmd_results_auto, cmd_entries_auto, cmd_names_auto, cmd_status_auto):
             try:
                 step()
+                key = {cmd_results_auto: 'results', cmd_entries_auto: 'schedule'}.get(step)
+                if key:
+                    stamp(key)   # 成功した処理だけ「最終更新」を記録
             except Exception as e:  # noqa: BLE001
                 print(f'{step.__name__}: 失敗（{e}）')
     elif c == 'results':
         cmd_results(rest[0], rest[1] if len(rest) > 1 and not rest[1].startswith('--') else rest[0], '--write' in rest)
+        if '--write' in rest:
+            stamp('results')
+    elif c == 'stamp':
+        stamp(rest[0], rest[1] if len(rest) > 1 else None)
     elif c == 'entries':
         cmd_entries()
     elif c == 'status':

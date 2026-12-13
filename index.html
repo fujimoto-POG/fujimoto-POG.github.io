@@ -56,6 +56,8 @@ header .wrap { position: relative; }
 .admin-acts { display: flex; flex-direction: column; gap: 8px; }
 .admin-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; align-items: center; }
 .admin-row .note { font-size: 12px; color: var(--fg2); line-height: 1.4; }
+.admin-row .last { display: block; font-size: 11px; color: var(--fg3); margin-top: 1px; }
+.admin-row .last .num { color: var(--fg2); font-weight: 700; }
 .admin-acts button {
   appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   border: 0; border-radius: 10px; padding: 12px 4px; background: var(--green); color: var(--cream);
@@ -307,9 +309,9 @@ h1 { margin: 2px 0 0; font-size: 28px; font-weight: 900; letter-spacing: .02em; 
           <textarea id="adminExtra" placeholder="例：ノヴァヴェローチェの次走を詳しく／確認なしで公開して"></textarea>
         </div>
         <div class="admin-acts">
-          <div class="admin-row"><button type="button" data-job="status">馬の状態を確認</button><span class="note">原則自動（木曜）、急ぎのとき用</span></div>
-          <div class="admin-row"><button type="button" data-job="results">成績更新</button><span class="note">原則自動、手動用</span></div>
-          <div class="admin-row"><button type="button" data-job="schedule">出走予定更新</button><span class="note">原則自動、手動用</span></div>
+          <div class="admin-row"><button type="button" data-job="status">馬の状態を確認</button><span class="note">原則自動（木曜）、急ぎのとき用<span class="last" data-last="status"></span></span></div>
+          <div class="admin-row"><button type="button" data-job="results">成績更新</button><span class="note">原則自動、手動用<span class="last" data-last="results"></span></span></div>
+          <div class="admin-row"><button type="button" data-job="schedule">出走予定更新</button><span class="note">原則自動、手動用<span class="last" data-last="schedule"></span></span></div>
           <div class="admin-row"><button type="button" class="sub" data-job="free">条件のみ</button><span class="note">特別対応のみ</span></div>
         </div>
         <div class="admin-msg" id="adminMsg" aria-live="polite"></div>
@@ -711,15 +713,28 @@ document.getElementById('list').addEventListener('click', e => {
 
 // ---- 管理: 頼む文章をコピーして Claude Code を開く ----
 const ADMIN_JOBS = {
-  schedule: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の出走予定を更新して。JRA出馬表の確定、ニュースからの予定、故障・放牧・抹消の状態も確認して。',
-  results: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の成績を更新して。',
-  status: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の指名馬の状態（故障・放牧・抹消）と、仮名の馬の正式な馬名が決まったかを確認して更新して。',
+  schedule: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の出走予定を更新して。JRA出馬表の確定、ニュースからの予定、故障・放牧・抹消の状態も確認して。最後に python3 tools/pog.py stamp schedule 手動 を実行して最終更新を記録して。',
+  results: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の成績を更新して。最後に python3 tools/pog.py stamp results 手動 を実行して最終更新を記録して。',
+  status: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）の指名馬の状態（故障・放牧・抹消）と、仮名の馬の正式な馬名が決まったかを確認して更新して。最後に python3 tools/pog.py stamp status 手動 を実行して最終更新を記録して。',
   free: 'POGサイト（GitHub: fujimoto-POG/fujimoto-POG.github.io）について：',
 };
+// 管理：各ボタンの右に「最終更新」（data.json の lastRun。自動更新・Claude の作業が記録する）
+function showLastRun() {
+  const lr = (state.data && state.data.lastRun) || {};
+  const WDS = ['日', '月', '火', '水', '木', '金', '土'];
+  document.querySelectorAll('[data-last]').forEach(el => {
+    const r = lr[el.dataset.last];
+    if (!r || !r.at) { el.textContent = '最終更新：記録なし'; return; }
+    const [ymd, hm] = r.at.split(' ');
+    const [y, m, dd] = ymd.split('-').map(Number);
+    const wd = WDS[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()];
+    el.innerHTML = `最終更新 <span class="num">${m}/${dd}（${wd}）${esc(hm || '')}</span>${r.by ? `（${esc(r.by)}）` : ''}`;
+  });
+}
 const admin = document.getElementById('admin');
 const adminMsg = document.getElementById('adminMsg');
 const adminCopy = document.getElementById('adminCopy');
-document.getElementById('adminOpen').addEventListener('click', () => { admin.hidden = false; adminMsg.textContent = ''; adminCopy.hidden = true; });
+document.getElementById('adminOpen').addEventListener('click', () => { admin.hidden = false; adminMsg.textContent = ''; adminCopy.hidden = true; showLastRun(); });
 const editToggle = document.getElementById('editToggle');
 const editBody = document.getElementById('editBody');
 const setEdit = open => { editToggle.setAttribute('aria-expanded', String(open)); editBody.hidden = !open; };
