@@ -104,7 +104,8 @@ def jra_title(block):
 
 def jra_result_days(d8):
     """その日の開催（場ごと）の結果一覧ページの cname。直近は一覧から、古い日は月別ページからたどる。"""
-    found = [c for c in jcodes(jra('pw01sli00/AF'), 'pw01srl10') if c[19:27] == d8]
+    # 当日（最新の開催日）のページは srl00 / sde01、翌日以降は srl10 / sde10 になる。どちらも受け付ける
+    found = [c for c in jcodes(jra('pw01sli00/AF'), 'pw01srl') if c[19:27] == d8]
     if found:
         return found
     seen, todo = set(), ['pw01skl00999999/B3']
@@ -114,7 +115,7 @@ def jra_result_days(d8):
             continue
         seen.add(c)
         s = jra(c)
-        found = [x for x in jcodes(s, 'pw01srl10') if x[19:27] == d8]
+        found = [x for x in jcodes(s, 'pw01srl') if x[19:27] == d8]
         if found:
             return found
         todo += [x for x in jcodes(s, 'pw01skl') if x[9:15] == d8[:6] and x not in seen]
@@ -125,14 +126,18 @@ def jra_result_races(d8):
     """その日の全レースの結果ページの cname。
     JRA の「結果一覧」にその日が載るのは夜遅く（土曜21時半の時点で未掲載だったことがある）。
     出馬表の日別ページ（pw01drl..）には各レースの結果ページへのリンクが当日から付くので、一覧に無ければそちらからたどる。"""
-    codes = set()
+    codes = {}
+    def add(page):
+        for c in jcodes(page, 'pw01sde'):
+            if re.match(r'pw01sde(01|10)\d{20}/', c):
+                codes.setdefault(c[9:29], c)   # 同じレースは1つに
     for dc in jra_result_days(d8):
-        codes.update(jcodes(jra(dc), 'pw01sde10'))
+        add(jra(dc))
     if not codes:
         for dc in jcodes(jra('pw01dli00/F3', 'D'), 'pw01drl'):
             if dc[19:27] == d8:
-                codes.update(jcodes(jra(dc, 'D'), 'pw01sde10'))
-    return sorted(codes)
+                add(jra(dc, 'D'))
+    return sorted(codes.values())
 
 
 def jra_results(day):
@@ -140,7 +145,7 @@ def jra_results(day):
     d8 = day.replace('-', '')
     out = []
     for rc in jra_result_races(d8):
-        m = re.match(r'pw01sde10(\d\d)(\d{4})(\d\d)(\d\d)(\d\d)(\d{8})/', rc)
+        m = re.match(r'pw01sde(?:01|10)(\d\d)(\d{4})(\d\d)(\d\d)(\d\d)(\d{8})/', rc)
         if not m or m.group(6) != d8:
             continue
         pp, yy, kk, dd, rr = m.group(1, 2, 3, 4, 5)
@@ -298,8 +303,32 @@ def add_info(d, date, horse, kind, text, source=None, url=None):
     info.sort(key=lambda x: x['date'], reverse=True)
 
 
+def fix_sameday_links():
+    """当日に取り込んだ結果の JRA リンクは当日用（pw01sde01..）なので、翌日以降に通常の（pw01sde10..）へ差し替える。"""
+    d = load()
+    today = now_jst().date().isoformat()
+    todo = {e['date'] for h in d['horses'] for e in h['races']
+            if e.get('jra', '').startswith('pw01sde01') and e['date'] < today}
+    n = 0
+    for day in sorted(todo):
+        new = {c[9:29]: c for c in jra_result_races(day.replace('-', '')) if c.startswith('pw01sde10')}
+        for h in d['horses']:
+            for e in h['races']:
+                c = e.get('jra', '')
+                if e['date'] == day and c.startswith('pw01sde01') and c[9:29] in new:
+                    e['jra'] = new[c[9:29]]
+                    n += 1
+    if n:
+        save(d)
+    print(f'JRAリンク: 当日用 {n} 件を通常のリンクに差し替え' if n else 'JRAリンク: 差し替えなし')
+
+
 def cmd_results_auto():
     """updatedAt の翌日から、今日（17時以降）または昨日までを取り込んで書き込む。"""
+    try:
+        fix_sameday_links()
+    except Exception as ex:
+        print('JRAリンクの差し替えに失敗:', ex)
     d = load()
     n = now_jst()
     end = n.date() if n.hour >= 17 else n.date() - dt.timedelta(days=1)
