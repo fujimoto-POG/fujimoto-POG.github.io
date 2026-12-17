@@ -1,18 +1,18 @@
 {
  "season": "2026-2027",
  "updatedAt": "2026-12-13",
- "infoUpdatedAt": "2026-12-16",
+ "infoUpdatedAt": "2026-12-17",
  "lastRun": {
   "status": {
-   "at": "2026-12-16 09:16",
-   "by": "手動"
+   "at": "2026-12-17 19:08",
+   "by": "自動"
   },
   "results": {
    "at": "2026-12-14 07:58",
    "by": "自動"
   },
   "schedule": {
-   "at": "2026-12-14 07:59",
+   "at": "2026-12-17 19:08",
    "by": "自動"
   }
  },
@@ -38,13 +38,54 @@
  },
  "schedule": [
   {
+   "horse": "セントベルナール",
+   "date": "2026-12-19",
+   "race": "中山5R 2歳新馬",
+   "type": "確定",
+   "checkedAt": "2026-12-17",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605050520261219/1C"
+  },
+  {
+   "horse": "ラッキースパークル",
+   "date": "2026-12-19",
+   "race": "阪神7R 2歳未勝利",
+   "type": "確定",
+   "checkedAt": "2026-12-17",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605050720261219/64"
+  },
+  {
+   "horse": "プロテウス",
+   "date": "2026-12-20",
+   "race": "中山2R 2歳未勝利",
+   "type": "確定",
+   "checkedAt": "2026-12-17",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605060220261220/25"
+  },
+  {
+   "horse": "アンベールフォート",
+   "date": "2026-12-20",
+   "race": "中山7R 2歳未勝利",
+   "type": "確定",
+   "checkedAt": "2026-12-17",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605060720261220/AE"
+  },
+  {
+   "horse": "レイデアルマス",
+   "date": "2026-12-20",
+   "race": "阪神4R 2歳未勝利",
+   "type": "確定",
+   "checkedAt": "2026-12-17",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605060420261220/6D"
+  },
+  {
    "horse": "オンユアマークス",
    "date": "2026-12-26",
    "race": "中山 ホープフルS（GI）",
    "type": "予定",
    "source": "デイリースポーツ",
-   "checkedAt": "2026-12-07",
-   "url": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
+   "checkedAt": "2026-12-17",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
+   "note": "12/17 栗東CWで1週前追い切り（特別登録済み）"
   },
   {
    "horse": "ノヴァヴェローチェ",
@@ -67,6 +108,54 @@
   }
  ],
  "info": [
+  {
+   "date": "2026-12-17",
+   "horse": "オンユアマークス",
+   "kind": "出走予定",
+   "text": "12/26 中山 ホープフルS（GI）へ1週前追い切り（栗東CW 6F79秒1）。松永幹師「スタートが鍵」",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "レイデアルマス",
+   "kind": "確定",
+   "text": "12/20 阪神4R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605060420261220/6D"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "ラッキースパークル",
+   "kind": "確定",
+   "text": "12/19 阪神7R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605050720261219/64"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "アンベールフォート",
+   "kind": "確定",
+   "text": "12/20 中山7R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605060720261220/AE"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "プロテウス",
+   "kind": "確定",
+   "text": "12/20 中山2R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605060220261220/25"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "セントベルナール",
+   "kind": "確定",
+   "text": "12/19 中山5R 2歳新馬に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605050520261219/1C"
+  },
   {
    "date": "2026-12-13",
    "horse": "ソブリオ",
