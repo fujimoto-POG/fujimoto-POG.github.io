@@ -12,8 +12,8 @@
    "by": "自動"
   },
   "schedule": {
-   "at": "2026-12-19 20:58",
-   "by": "自動"
+   "at": "2026-12-20 08:03",
+   "by": "手動"
   }
  },
  "owners": [
@@ -89,9 +89,27 @@
    "source": "JRA特別登録",
    "checkedAt": "2026-12-13",
    "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000605071120261226/0A"
+  },
+  {
+   "horse": "ダノンダックス",
+   "date": "2027-01-04",
+   "race": "中山 ジュニアC",
+   "type": "予定",
+   "source": "デイリースポーツ",
+   "checkedAt": "2026-12-20",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/18/0021147481.shtml",
+   "note": "戸崎圭太騎手と再コンビ（芝1600m）"
   }
  ],
  "info": [
+  {
+   "date": "2026-12-20",
+   "horse": "ダノンダックス",
+   "kind": "出走予定",
+   "text": "1/4 中山 ジュニアC（芝1600m）へ。戸崎圭太騎手と再コンビ",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/18/0021147481.shtml"
+  },
   {
    "date": "2026-12-17",
    "horse": "オンユアマークス",
