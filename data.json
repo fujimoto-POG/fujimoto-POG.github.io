@@ -1,18 +1,18 @@
 {
  "season": "2026-2027",
  "updatedAt": "2026-12-20",
- "infoUpdatedAt": "2026-12-22",
+ "infoUpdatedAt": "2026-12-24",
  "lastRun": {
   "status": {
-   "at": "2026-12-22 08:28",
-   "by": "手動"
+   "at": "2026-12-24 19:13",
+   "by": "自動"
   },
   "results": {
    "at": "2026-12-21 07:39",
    "by": "自動"
   },
   "schedule": {
-   "at": "2026-12-21 07:39",
+   "at": "2026-12-24 19:13",
    "by": "自動"
   }
  },
@@ -40,40 +40,66 @@
   {
    "horse": "オンユアマークス",
    "date": "2026-12-26",
-   "race": "中山 ホープフルS（GI）",
-   "type": "予定",
-   "source": "デイリースポーツ",
-   "checkedAt": "2026-12-17",
-   "url": "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
-   "note": "12/17 栗東CWで1週前追い切り（特別登録済み）"
-  },
-  {
-   "horse": "ノヴァヴェローチェ",
-   "date": "2026-12-26",
-   "race": "中山 ホープフルS（GI）",
-   "type": "予定",
-   "source": "デイリースポーツ",
-   "checkedAt": "2026-12-07",
-   "url": "https://www.daily.co.jp/umaya/news/2026/12/02/0021094556.shtml",
-   "note": "状態に問題がなければ"
+   "race": "中山11R ホープフルステークス（GI）",
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605071120261226/A3"
   },
   {
    "horse": "ソブリオ",
    "date": "2026-12-26",
    "race": "中山11R ホープフルステークス（GI）",
-   "type": "予定",
-   "source": "JRA特別登録",
-   "checkedAt": "2026-12-13",
-   "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000605071120261226/0A"
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605071120261226/A3"
+  },
+  {
+   "horse": "ノヴァヴェローチェ",
+   "date": "2026-12-26",
+   "race": "中山11R ホープフルステークス（GI）",
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605071120261226/A3"
+  },
+  {
+   "horse": "ラニアケア",
+   "date": "2026-12-26",
+   "race": "中山4R 2歳未勝利",
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605070420261226/70"
+  },
+  {
+   "horse": "ジーティーギャング",
+   "date": "2026-12-26",
+   "race": "阪神4R 2歳未勝利",
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605070420261226/4E"
   },
   {
    "horse": "サンタンジェロ",
    "date": "2026-12-26",
-   "race": "阪神9R 万両賞（1勝クラス）",
-   "type": "予定",
-   "source": "JRA特別登録",
-   "checkedAt": "2026-12-20",
-   "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000905070920261226/81"
+   "race": "阪神8R 万両賞（1勝クラス）",
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605070820261226/22"
+  },
+  {
+   "horse": "オールシティキング",
+   "date": "2026-12-27",
+   "race": "中山6R 2歳新馬",
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605080620261227/0A"
+  },
+  {
+   "horse": "ディヴァインスペル",
+   "date": "2026-12-27",
+   "race": "中山6R 2歳新馬",
+   "type": "確定",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605080620261227/0A"
   },
   {
    "horse": "ダノンダックス",
@@ -84,9 +110,91 @@
    "checkedAt": "2026-12-20",
    "url": "https://www.daily.co.jp/umaya/news/2026/12/18/0021147481.shtml",
    "note": "戸崎圭太騎手と再コンビ（芝1600m）"
+  },
+  {
+   "horse": "ドラゴンバルド",
+   "date": "2027-02-07",
+   "race": "京都 きさらぎ賞（GIII）",
+   "type": "予定",
+   "source": "デイリースポーツ",
+   "checkedAt": "2026-12-24",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/24/0021167013.shtml",
+   "note": "京都2歳S7着後（芝1800m）"
   }
  ],
  "info": [
+  {
+   "date": "2026-12-24",
+   "horse": "ドラゴンバルド",
+   "kind": "出走予定",
+   "text": "2/7 京都 きさらぎ賞（GIII・芝1800m）を予定",
+   "source": "デイリースポーツ",
+   "url": "https://www.daily.co.jp/umaya/news/2026/12/24/0021167013.shtml"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "サンタンジェロ",
+   "kind": "確定",
+   "text": "12/26 阪神8R 万両賞（1勝クラス）に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605070820261226/22"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "ジーティーギャング",
+   "kind": "確定",
+   "text": "12/26 阪神4R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0109202605070420261226/4E"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "ディヴァインスペル",
+   "kind": "確定",
+   "text": "12/27 中山6R 2歳新馬に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605080620261227/0A"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "オールシティキング",
+   "kind": "確定",
+   "text": "12/27 中山6R 2歳新馬に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605080620261227/0A"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "ソブリオ",
+   "kind": "確定",
+   "text": "12/26 中山11R ホープフルステークス（GI）に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605071120261226/A3"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "オンユアマークス",
+   "kind": "確定",
+   "text": "12/26 中山11R ホープフルステークス（GI）に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605071120261226/A3"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "ノヴァヴェローチェ",
+   "kind": "確定",
+   "text": "12/26 中山11R ホープフルステークス（GI）に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605071120261226/A3"
+  },
+  {
+   "date": "2026-12-24",
+   "horse": "ラニアケア",
+   "kind": "確定",
+   "text": "12/26 中山4R 2歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605070420261226/70"
+  },
   {
    "date": "2026-12-20",
    "horse": "サンタンジェロ",
