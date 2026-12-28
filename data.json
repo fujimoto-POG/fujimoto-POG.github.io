@@ -12,8 +12,8 @@
    "by": "自動"
   },
   "schedule": {
-   "at": "2026-12-28 07:29",
-   "by": "自動"
+   "at": "2026-12-28 09:27",
+   "by": "手動"
   }
  },
  "owners": [
@@ -40,12 +40,12 @@
   {
    "horse": "ダノンダックス",
    "date": "2027-01-04",
-   "race": "中山 ジュニアC",
+   "race": "中山10R ジュニアカップ（L）",
    "type": "予定",
-   "source": "デイリースポーツ",
-   "checkedAt": "2026-12-20",
-   "url": "https://www.daily.co.jp/umaya/news/2026/12/18/0021147481.shtml",
-   "note": "戸崎圭太騎手と再コンビ（芝1600m）"
+   "source": "JRA特別登録",
+   "checkedAt": "2026-12-28",
+   "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000601011020270104/E1",
+   "note": "戸崎圭太騎手と再コンビ予定（芝1600m）・登録15頭"
   },
   {
    "horse": "ドラゴンバルド",
@@ -59,6 +59,14 @@
   }
  ],
  "info": [
+  {
+   "date": "2026-12-28",
+   "horse": "ダノンダックス",
+   "kind": "出走予定",
+   "text": "1/4 中山10R ジュニアカップ（L）へ（特別登録）",
+   "source": "JRA特別登録",
+   "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000601011020270104/E1"
+  },
   {
    "date": "2026-12-24",
    "horse": "ドラゴンバルド",
