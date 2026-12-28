@@ -4,7 +4,7 @@
  "infoUpdatedAt": "2026-12-28",
  "lastRun": {
   "status": {
-   "at": "2026-12-28 09:24",
+   "at": "2026-12-28 09:28",
    "by": "手動"
   },
   "results": {
@@ -12,7 +12,7 @@
    "by": "自動"
   },
   "schedule": {
-   "at": "2026-12-28 09:27",
+   "at": "2026-12-28 09:28",
    "by": "手動"
   }
  },
@@ -48,6 +48,36 @@
    "note": "戸崎圭太騎手と再コンビ予定（芝1600m）・登録15頭"
   },
   {
+   "horse": "シェーンリヒト",
+   "date": "2027-01-05",
+   "race": "中山6R 3歳1勝クラス",
+   "type": "予定",
+   "source": "netkeiba次走想定",
+   "checkedAt": "2026-12-28",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556",
+   "note": "芝2000m"
+  },
+  {
+   "horse": "ラガリーガ",
+   "date": "2027-01-09",
+   "race": "中山9R 黒竹賞（1勝クラス）",
+   "type": "予定",
+   "source": "netkeiba次走想定",
+   "checkedAt": "2026-12-28",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556",
+   "note": "ダート1800m"
+  },
+  {
+   "horse": "リスグロワール",
+   "date": "2027-02-06",
+   "race": "京都10R エルフィンS（L）",
+   "type": "予定",
+   "source": "netkeiba次走想定",
+   "checkedAt": "2026-12-28",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556",
+   "note": "芝1600m"
+  },
+  {
    "horse": "ドラゴンバルド",
    "date": "2027-02-07",
    "race": "京都 きさらぎ賞（GIII）",
@@ -56,9 +86,75 @@
    "checkedAt": "2026-12-24",
    "url": "https://www.daily.co.jp/umaya/news/2026/12/24/0021167013.shtml",
    "note": "京都2歳S7着後（芝1800m）"
+  },
+  {
+   "horse": "ジャスティンモナコ",
+   "date": "2027-02-14",
+   "race": "東京11R 共同通信杯（GIII）",
+   "type": "予定",
+   "source": "netkeiba次走想定",
+   "checkedAt": "2026-12-28",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556",
+   "note": "芝1800m"
   }
  ],
  "info": [
+  {
+   "date": "2026-12-28",
+   "horse": "キトゥンズクラフト",
+   "kind": "その他",
+   "text": "次走は京都の自己条件（1勝クラス）の予定。日付は未発表",
+   "source": "netkeiba次走想定",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
+  },
+  {
+   "date": "2026-12-28",
+   "horse": "セントベルナール",
+   "kind": "放牧",
+   "text": "12/19中山の新馬勝ち後に放牧。次走は未発表",
+   "source": "netkeiba次走想定",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
+  },
+  {
+   "date": "2026-12-28",
+   "horse": "シェーンリヒト",
+   "kind": "復帰",
+   "text": "次走が1/5 中山に決まったため「放牧」の表示を終了",
+   "source": "netkeiba次走想定",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
+  },
+  {
+   "date": "2026-12-28",
+   "horse": "ジャスティンモナコ",
+   "kind": "出走予定",
+   "text": "2/14 東京11R 共同通信杯（GIII・芝1800m）へ",
+   "source": "netkeiba次走想定",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
+  },
+  {
+   "date": "2026-12-28",
+   "horse": "リスグロワール",
+   "kind": "出走予定",
+   "text": "2/6 京都10R エルフィンS（L・芝1600m）へ",
+   "source": "netkeiba次走想定",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
+  },
+  {
+   "date": "2026-12-28",
+   "horse": "ラガリーガ",
+   "kind": "出走予定",
+   "text": "1/9 中山9R 黒竹賞（1勝クラス・ダート1800m）へ",
+   "source": "netkeiba次走想定",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
+  },
+  {
+   "date": "2026-12-28",
+   "horse": "シェーンリヒト",
+   "kind": "出走予定",
+   "text": "1/5 中山6R 3歳1勝クラス（芝2000m）へ",
+   "source": "netkeiba次走想定",
+   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
+  },
   {
    "date": "2026-12-28",
    "horse": "ダノンダックス",
@@ -1830,6 +1926,13 @@
       "best": "C4組"
      }
     ]
+   },
+   "status": {
+    "label": "放牧",
+    "note": "12/19中山の新馬勝ち後に放牧。次走は未発表",
+    "source": "netkeiba次走想定",
+    "checkedAt": "2026-12-28",
+    "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556"
    }
   },
   {
@@ -3193,13 +3296,6 @@
     }
    ],
    "netkeibaId": "2024105874",
-   "status": {
-    "label": "放牧",
-    "note": "山元トレセンへ放牧、次は年明けの予定",
-    "source": "デイリースポーツ",
-    "checkedAt": "2026-12-13",
-    "url": "https://www.daily.co.jp/umaya/news/2026/11/12/0021024479.shtml"
-   },
    "profile": {
     "checkedAt": "2026-12-13",
     "url": "https://db.netkeiba.com/horse/2024105874/",
