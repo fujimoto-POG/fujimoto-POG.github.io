@@ -1,18 +1,18 @@
 {
  "season": "2026-2027",
  "updatedAt": "2027-01-01",
- "infoUpdatedAt": "2027-01-02",
+ "infoUpdatedAt": "2027-01-03",
  "lastRun": {
   "status": {
    "at": "2026-12-31 19:13",
    "by": "自動"
   },
   "results": {
-   "at": "2027-01-02 03:22",
+   "at": "2027-01-03 02:29",
    "by": "自動"
   },
   "schedule": {
-   "at": "2027-01-02 03:22",
+   "at": "2027-01-03 02:30",
    "by": "自動"
   }
  },
@@ -41,21 +41,41 @@
    "horse": "ダノンダックス",
    "date": "2027-01-04",
    "race": "中山10R ジュニアカップ（L）",
-   "type": "予定",
-   "source": "JRA特別登録",
-   "checkedAt": "2026-12-28",
-   "url": "https://www.jra.go.jp/JRADB/accessT.html?CNAME=pw03tde000601011020270104/E1",
-   "note": "戸崎圭太騎手と再コンビ予定（芝1600m）・登録15頭"
+   "type": "確定",
+   "checkedAt": "2027-01-03",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202701011020270104/BE"
+  },
+  {
+   "horse": "ククイプカ",
+   "date": "2027-01-04",
+   "race": "中山6R 3歳新馬",
+   "type": "確定",
+   "checkedAt": "2027-01-03",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202701010620270104/AA"
   },
   {
    "horse": "シェーンリヒト",
    "date": "2027-01-05",
    "race": "中山6R 3歳1勝クラス",
-   "type": "予定",
-   "source": "netkeiba次走想定",
-   "checkedAt": "2026-12-28",
-   "url": "https://dir.netkeiba.com/keibamatome/detail.html?no=5556",
-   "note": "芝2000m"
+   "type": "確定",
+   "checkedAt": "2027-01-03",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202701020620270105/DA"
+  },
+  {
+   "horse": "ウィクフォード",
+   "date": "2027-01-05",
+   "race": "京都12R 3歳未勝利",
+   "type": "確定",
+   "checkedAt": "2027-01-03",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0108202701021220270105/EC"
+  },
+  {
+   "horse": "ベルコート",
+   "date": "2027-01-05",
+   "race": "京都12R 3歳未勝利",
+   "type": "確定",
+   "checkedAt": "2027-01-03",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0108202701021220270105/EC"
   },
   {
    "horse": "ラガリーガ",
@@ -99,6 +119,46 @@
   }
  ],
  "info": [
+  {
+   "date": "2027-01-03",
+   "horse": "ベルコート",
+   "kind": "確定",
+   "text": "1/5 京都12R 3歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0108202701021220270105/EC"
+  },
+  {
+   "date": "2027-01-03",
+   "horse": "ウィクフォード",
+   "kind": "確定",
+   "text": "1/5 京都12R 3歳未勝利に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0108202701021220270105/EC"
+  },
+  {
+   "date": "2027-01-03",
+   "horse": "シェーンリヒト",
+   "kind": "確定",
+   "text": "1/5 中山6R 3歳1勝クラスに出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202701020620270105/DA"
+  },
+  {
+   "date": "2027-01-03",
+   "horse": "ダノンダックス",
+   "kind": "確定",
+   "text": "1/4 中山10R ジュニアカップ（L）に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202701011020270104/BE"
+  },
+  {
+   "date": "2027-01-03",
+   "horse": "ククイプカ",
+   "kind": "確定",
+   "text": "1/4 中山6R 3歳新馬に出走確定（JRA出馬表）",
+   "source": "JRA出馬表",
+   "url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202701010620270104/AA"
+  },
   {
    "date": "2026-12-28",
    "horse": "キトゥンズクラフト",
